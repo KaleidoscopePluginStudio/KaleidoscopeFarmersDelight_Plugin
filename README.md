@@ -14,6 +14,7 @@
 <p align="center">
   <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E5%8F%91%E5%B8%83%E7%89%88-2563eb?style=flat" alt="下载发布版" /></a>
   <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeCookery_Plugin"><img src="https://img.shields.io/badge/%E6%A0%B8%E5%BF%83%E5%8E%A8%E6%88%BF%E6%A1%86%E6%9E%B6-64748b?style=flat" alt="核心厨房框架" /></a>
+  <a href="https://www.minebbs.com/resources/kaleidoscope-farmer-s-delight.19458/"><img src="https://img.shields.io/badge/MineBBS-64748b?style=flat" alt="MineBBS" /></a>
   <a href="https://www.mcmod.cn/class/2026.html"><img src="https://img.shields.io/badge/MC%E7%99%BE%E7%A7%91-64748b?style=flat" alt="MC百科" /></a>
   <a href="https://modrinth.com/mod/farmers-delight"><img src="https://img.shields.io/badge/Modrinth-64748b?style=flat" alt="Modrinth" /></a>
   <a href="https://github.com/vectorwing/FarmersDelight"><img src="https://img.shields.io/badge/%E4%B8%8A%E6%B8%B8%E6%BA%90%E7%A0%81-64748b?style=flat" alt="上游源码" /></a>
