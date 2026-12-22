@@ -1,22 +1,84 @@
-# 森罗物语：农夫乐事（KaleidoscopeFarmersDelightPlugin）
+<p align="center">
+  <img src="docs/assets/banner.jpg" alt="森罗物语 · 农夫乐事" width="100%" />
+</p>
 
-基于 CraftEngine 26.11 与 `kaleidoscope-lib`（API 14）打造的 [Farmer's Delight](https://github.com/vectorwing/FarmersDelight)（v1.3.4，MIT License）完整移植附属插件，全面支持 Paper / Folia 与 Minecraft `1.21.1–26.3`，并与森罗厨房（`KaleidoscopeCookeryPlugin`）深度双向互通。
+<p align="center">
+  <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases"><img src="https://img.shields.io/github/v/release/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin?logo=github&label=Release&color=1bd96a" alt="Release" /></a>
+  <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases"><img src="https://img.shields.io/github/downloads/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/total?logo=github&label=Downloads&color=6366f1" alt="Downloads" /></a>
+  <img src="https://img.shields.io/badge/Paper%20%2F%20Folia-1.21.1%E2%80%9326.3-orange" alt="Paper & Folia 1.21.1-26.3" />
+  <img src="https://img.shields.io/badge/CraftEngine-26.11%2B-4c8bf5" alt="CraftEngine 26.11+" />
+  <img src="https://img.shields.io/badge/License-MIT-blue" alt="License MIT" />
+  <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=rzHoizd0h%2BAuWJN7lwcG3o2ieMDa9maHpgJz%2FdN%2FHTm4il746sC%2FbXaWkqIcxLhv&busi_data=eyJncm91cENvZGUiOiI3MTM3NDc0NDMiLCJ0b2tlbiI6IlpJUnY3aDJqZG5nQW1wb1dTQ0NRQ1ZzeFdWTU9ORTZxS0JmWXNKa0kveDh0a2JKc1Q4TjdnaE1UbjJkTHAyejgiLCJ1aW4iOiI0MzQ5NTAxNzkifQ%3D%3D&data=dQuaM0mZNOJwbKHC59aPMnwt1lSEKDOqkdczg9aPVj1FAbnVqHm-IXs5e0Lc6XUWayEUNTlsURh2ZSFG4_76NA&svctype=4&tempid=h5_group_info"><img src="https://img.shields.io/badge/QQ%20%E4%BA%A4%E6%B5%81%E7%BE%A4-713747443-12B7F5?logo=tencentqq&logoColor=white" alt="QQ 交流群 713747443" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E5%8F%91%E5%B8%83%E7%89%88-2563eb?style=flat" alt="下载发布版" /></a>
+  <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeCookery_Plugin"><img src="https://img.shields.io/badge/%E6%A0%B8%E5%BF%83%E5%8E%A8%E6%88%BF%E6%A1%86%E6%9E%B6-64748b?style=flat" alt="核心厨房框架" /></a>
+  <a href="https://www.mcmod.cn/class/2026.html"><img src="https://img.shields.io/badge/MC%E7%99%BE%E7%A7%91-64748b?style=flat" alt="MC百科" /></a>
+  <a href="https://modrinth.com/mod/farmers-delight"><img src="https://img.shields.io/badge/Modrinth-64748b?style=flat" alt="Modrinth" /></a>
+  <a href="https://github.com/vectorwing/FarmersDelight"><img src="https://img.shields.io/badge/%E4%B8%8A%E6%B8%B8%E6%BA%90%E7%A0%81-64748b?style=flat" alt="上游源码" /></a>
+</p>
+
+---
+
+## 简介
+
+本项目（`KaleidoscopeFarmersDelightPlugin` / `kaleidoscope_farmersdelight`）基于 **CraftEngine `26.11+`** 与 **`kaleidoscope-lib`（API 14）** 打造，将经典模组 **[Farmer's Delight（农夫乐事）](https://github.com/vectorwing/FarmersDelight)**（`v1.3.4`，MIT License）的厨具、沃土农作、佳肴盛宴与建筑装饰完整迁移至 **Paper / Folia** 服务端，并与森罗厨房（`KaleidoscopeCookeryPlugin`）深度双向互通。
+
+玩家仅使用原版客户端配合服务端资源包即可零门槛直连体验；如需原版级状态效果 HUD、方块注视卡片与精确方块选框同步，可选装统一客户端增强模组。
 
 ## 核心特性
 
-- **完整厨具与仓储**：炉灶（6 格灶面炙烤）、厨锅（6 格食材 + 容器槽 + 盛出交互界面与手持容器直盛）、煎锅（块态煎烤 + 手持武器击退）、砧板（105 条切配与拆解配方，支持工具立插与时运加成）、木篮与竹篮（6 方向物品吸附 + 27 格仓储）、11 种木质橱柜（27 格仓储与开关门动画）。
-- **农业、堆肥与沃土生态**：有机堆肥（8 阶段环境加速腐熟为沃土）、沃土与防踩踏沃土耕地（加速上方作物生长与催生蘑菇菌落）、棕/红蘑菇菌落（剪刀采收）、卷心菜、洋葱、番茄藤（可攀爬绳索）、水稻与稻穗，以及 8 种野生作物世界生成。
-- **美食、派、盛宴与自定义效果**：完整收录 184 件农夫乐事物品与 303 条配方（4 种可切分派、6 种多份盛宴、汤羹、主菜、饮品、宠物粮），内置 `Nourishment`（滋养）与 `Comfort`（舒适）自定义状态效果，接入统一 HUD 与原版炖菜联动。
-- **建筑与低状态开销画布告示牌**：绳索（向下续接、攀爬、拉响钟声）、安全网（防摔弹跳）、草捆与稻捆（80% 摔落减伤）、绳栅栏与栅栏门、画布地毯、榻榻米、全 17 色立式/墙面/悬挂/墙挂画布告示牌（34 套 CraftEngine 家具零方块状态开销，支持铁砧编辑文本、染料变色、荧光墨囊与蜜脾涂蜡）。
-- **森罗厨房双向互通**：农夫菜刀与厨房砧板互通、农夫炉灶可加热厨房炒锅与高汤锅、番茄/稻米/卷心菜↔生菜等食材别名互通，所有厨锅与砧板配方统一接入 `/kcrecipe` 与 `/kfdrecipe`。
+- **完整厨具与仓储体系**：炉灶（6 格灶面炙烤）、厨锅（6 格食材 + 容器槽 + 盛出交互界面与手持容器直盛）、煎锅（块态煎烤 + 手持武器击退）、砧板（105 条切配与拆解配方，支持工具立插与时运加成）、木篮与竹篮（6 方向物品吸附 + 27 格仓储）、11 种木质橱柜（27 格仓储与开关门动画）。
+- **农业、堆肥与沃土生态**：有机堆肥（8 阶段环境加速腐熟为沃土）、沃土与防踩踏沃土耕地（加速上方作物生长与催生蘑菇菌落）、棕/红蘑菇菌落（剪刀采收）、卷心菜、洋葱、番茄藤（可攀爬绳索）、水稻与稻穗，以及 8 种野生作物世界生成与农民/流浪商人交易扩展。
+- **美食、派、盛宴与自定义效果**：完整收录 **184 件**农夫乐事物品与 **303 条**配方（4 种可切分派、6 种多份盛宴、汤羹、主菜、饮品、宠物粮），内置 `Nourishment`（滋养）与 `Comfort`（舒适）自定义状态效果及原版炖菜滋养联动，全面接入统一状态效果 HUD。
+- **建筑与低状态开销画布告示牌**：绳索（向下续接、攀爬、拉响钟声）、安全网（防摔弹跳）、草捆与稻捆（80% 摔落减伤）、绳栅栏与栅栏门、画布地毯、榻榻米，以及全 17 色立式/墙面/悬挂/墙挂画布告示牌（34 套 CraftEngine 家具零方块状态开销，支持铁砧编辑文本、染料变色、荧光墨囊与蜜脾涂蜡）。
+- **森罗厨房深度双向互通**：农夫菜刀与厨房砧板互通、农夫炉灶可加热厨房炒锅与高汤锅、番茄/稻米/卷心菜↔生菜等食材别名互通，所有厨锅、砧板与炙烤配方统一接入 `/kcrecipe` 与 `/kfdrecipe`。
 
-## 许可证与致谢
+## 依赖与安装
 
-- 上游模组资源、数值与玩法设计源自 [vectorwing/FarmersDelight](https://github.com/vectorwing/FarmersDelight)（MIT License），完整许可证见 [licenses/FARMERS_DELIGHT_MIT.txt](licenses/FARMERS_DELIGHT_MIT.txt)。
+| 依赖项 | 类型 | 版本要求 | 说明 |
+| --- | --- | --- | --- |
+| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **必需前置** | `26.11+` | 自定义方块、物品与资源包核心框架 |
+| [KaleidoscopeCookery_Plugin](https://github.com/KaleidoscopePluginStudio/KaleidoscopeCookery_Plugin) | **必需前置** | **与本插件同版本**（`kaleidoscope-lib` API 14+） | 森罗物语厨房核心插件，提供共享库与厨具双向互通 |
+| [KaleidoscopeClientEnhanced_Mod](https://github.com/KaleidoscopePluginStudio/KaleidoscopeClientEnhanced_Mod) | 可选增强 | MC `1.21–26.3` | 统一 Fabric 客户端增强模组（状态效果 HUD、方块注视卡片与精确选框同步，无需 Fabric API） |
 
-## 运行时开关与兼容边界
+**安装方式**：
 
-- `config.yml` 的 `features.knife-scavenging` 同时控制草/灌木稻草掉落以及猪、疣猪、鸡、牛的刀具战利品。
-- `kaleidoscope_farmersdelight:backstabbing` 遵循厨房核心的 `features.custom-enchantments` 与 `enchantments.yml` 快照；关闭后保留已有附魔数据，但不再产生背刺加成。
-- 厨锅 GUI 禁止 shift-click、数字键换位、副手换位和双击收集写入受控槽位；请使用普通点击放入食材和合法容器。
-- 本模块已发布到公开仓库 `KaleidoscopeFarmersDelight_Plugin`；根仓库通过正式 Git submodule 接入。
+1. 从 [Releases](https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases) 下载 `KaleidoscopeFarmersDelightPlugin-<版本>.jar`（内置 CraftEngine 资源包），与上述必需前置一同放入 `plugins/` 后重启服务端即可（Releases 同时附带独立 `pack.zip` 供外置托管或查阅）。
+2. 若需不含内置资源包的精简 JAR，可在本地构建时传入 `-PincludeResourcePack=false`，并将独立资源包解压至 `plugins/CraftEngine/resources/`。
+
+> 多款森罗插件联装时，建议在 `plugins/CraftEngine/config.yml` 中将 `block.serverside-blocks` 调至 `16000` 及以上并冷启动（已有更高值请勿下调）。
+
+## 常用指令、权限与配置
+
+- **指令**：
+  - `/kfd status|recipes|give|reload`：查看模块状态、列出配方、发放物品或重载配置。
+  - `/kfdrecipe`（亦集成于厨房核心 `/kcrecipe` / `/kcfood`）：打开农夫乐事专属食谱浏览器（厨锅烹煮、砧板切配、炉灶与熔炼炙烤）。
+- **权限**（默认 `op`）：
+  - `kaleidoscope_farmersdelight.recipe.browse`：浏览农夫乐事配方（若已向玩家组授予厨房全局 `kaleidoscopecookery.recipe.browse.all` 则自动继承）。
+  - `kaleidoscope_farmersdelight.admin`：使用 `/kfd` 管理子命令。
+- **配置文件**（`plugins/KaleidoscopeFarmersDelightPlugin/`）：
+  - `config.yml`：控制 `features.*`（`food-effects`、`vanilla-soup-nourishment`、`wild-crop-worldgen`、`knife-scavenging`、`villager-trades`、`cookery-interop`、`rich-soil-boost`）、`passives.*`（沃土加速概率、堆肥腐熟概率、背刺附魔每级加成）、`metrics` 与 `update-checker`。
+  - `items.yml`、`effects.yml`、`recipes.yml`：首次加载 CraftEngine 后自动生成，分别控制单件物品、食用效果与配方开关；修改后执行 `/ce reload all` 生效。
+- **运行时开关与兼容边界**：
+  - `config.yml` 的 `features.knife-scavenging` 同时控制草/灌木稻草掉落以及猪、疣猪、鸡、牛的刀具战利品。
+  - `kaleidoscope_farmersdelight:backstabbing` 遵循厨房核心的 `features.custom-enchantments` 与 `enchantments.yml` 快照；关闭后保留已有附魔数据，但不再产生背刺加成。
+  - 厨锅 GUI 禁止 shift-click、数字键换位、副手换位和双击收集写入受控槽位；请使用普通点击放入食材和合法容器。
+
+## 版本与构建
+
+- **运行要求**：Minecraft **`1.21.1–26.3`**（Paper / Folia）、Java **21+**（构建使用 **JDK 25**，统一输出 Java 21 `major 65` 字节码）。
+- **对标上游版本**：`Farmer's Delight` **`1.3.4`**（MIT License）。
+- **本地构建**：
+  ```sh
+  ./gradlew build -PserverDir=/path/to/initialized-26.3-server
+  ```
+  - Windows 请使用 `gradlew.bat`，构建产物位于 `build/libs/`；传入 `-PincludeResourcePack=false` 可构建不含资源包的精简版 JAR。
+  - 独立构建前需在本地 Maven 仓库安装同版本 `net.kaleidoscope:kaleidoscope-lib` 与 `net.kaleidoscope:kaleidoscope-cookery`。
+
+## 版权、许可与致谢
+
+- **服务端移植维护**：[KaleidoscopePluginStudio](https://github.com/KaleidoscopePluginStudio)（`MineSunshineOne`）
+- **原版模组与版权归属**：[**Farmer's Delight（农夫乐事）**](https://modrinth.com/mod/farmers-delight) · 作者：`vectorwing` · [上游源码](https://github.com/vectorwing/FarmersDelight) · [MC百科 #2026](https://www.mcmod.cn/class/2026.html)
+- **许可协议**：上游模组资源、数值与玩法设计采用 **`MIT License`**，完整许可证见 [`licenses/FARMERS_DELIGHT_MIT.txt`](licenses/FARMERS_DELIGHT_MIT.txt)。
