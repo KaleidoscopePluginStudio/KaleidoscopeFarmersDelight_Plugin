@@ -1,0 +1,171 @@
+name: CI & Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version override (e.g. 26.12.21; defaults to repo version)'
+        required: false
+        default: ''
+      create_release:
+        description: 'Publish an existing v<version> tag (requires matching dependency tags)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-release-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Resolve build version & release mode
+        id: meta
+        shell: bash
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+          CREATE_RELEASE: ${{ inputs.create_release }}
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            VER="${GITHUB_REF_NAME#v}"
+            if [[ "$GITHUB_REF_NAME" != "v${VER}" || ( -n "$REQUESTED_VERSION" && "$REQUESTED_VERSION" != "$VER" ) ]]; then
+              echo "::error::Version must match the selected v<version> tag"
+              exit 1
+            fi
+          elif [[ -n "$REQUESTED_VERSION" ]]; then
+            VER="$REQUESTED_VERSION"
+          else
+            VER=$(grep -E "orElse\('[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?'\)" build.gradle | head -n1 | sed -E "s/.*orElse\('([^']+)'\).*/\1/")
+          fi
+          if [[ ! "$VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Invalid version"
+            exit 1
+          fi
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF_TYPE" == tag || "$CREATE_RELEASE" == true ]]; then
+            # A manual release from a branch must also build the tagged source.
+            git checkout --detach "refs/tags/v${VER}"
+            echo "dependency_ref=refs/tags/v${VER}" >> "$GITHUB_OUTPUT"
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "dependency_ref=refs/heads/main" >> "$GITHUB_OUTPUT"
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cache Paper 26.3 + relocated CraftEngine libs
+        id: cache-ci-server
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/ci-server
+          key: ci-server-paper-26.3-273-ce-26.11-v1
+
+      - name: Prepare Paper 26.3 + CraftEngine libs
+        if: steps.cache-ci-server.outputs.cache-hit != 'true'
+        run: python3 .github/scripts/prepare_ci_server.py "${{ runner.temp }}/ci-server"
+
+      - name: Checkout KaleidoscopeCookery
+        uses: actions/checkout@v7
+        with:
+          repository: KaleidoscopePluginStudio/KaleidoscopeCookery_Plugin
+          ref: ${{ steps.meta.outputs.dependency_ref }}
+          path: .ci-deps/kitchen
+          persist-credentials: false
+
+      - name: Install KaleidoscopeCookery dependencies
+        working-directory: .ci-deps/kitchen
+        run: |
+          VER="${{ steps.meta.outputs.version }}"
+          chmod +x gradlew
+          ./gradlew :lib:publishToMavenLocal :plugin:publishToMavenLocal \
+            -PserverDir="${{ runner.temp }}/ci-server" \
+            -Pversion="${VER}" \
+            -PlibVersion="${VER}" \
+            --no-daemon --no-configuration-cache
+
+      - name: Build bundled & slim JARs
+        run: |
+          chmod +x gradlew
+          VER="${{ steps.meta.outputs.version }}"
+          mkdir -p dist-release
+          ./gradlew build \
+            -PserverDir="${{ runner.temp }}/ci-server" \
+            -Pversion="${VER}" \
+            -PkaleidoscopeLibVersion="${VER}" \
+            -PkaleidoscopeCookeryVersion="${VER}" \
+            -PincludeResourcePack=true \
+            --no-daemon --no-configuration-cache
+          cp "build/libs/KaleidoscopeFarmersDelightPlugin-${VER}.jar" "dist-release/KaleidoscopeFarmersDelightPlugin-${VER}.jar"
+
+          ./gradlew jar \
+            -PserverDir="${{ runner.temp }}/ci-server" \
+            -Pversion="${VER}" \
+            -PkaleidoscopeLibVersion="${VER}" \
+            -PkaleidoscopeCookeryVersion="${VER}" \
+            -PincludeResourcePack=false \
+            --no-daemon --no-configuration-cache
+          cp "build/libs/KaleidoscopeFarmersDelightPlugin-${VER}.jar" "dist-release/KaleidoscopeFarmersDelightPlugin-${VER}-slim.jar"
+
+      - name: Verify Java 21 bytecode, resourcepacks & generate changelog
+        run: |
+          python3 .github/scripts/verify_and_notes.py \
+            dist-release \
+            "Kaleidoscope Farmer's Delight" \
+            "${{ steps.meta.outputs.version }}" \
+            'pack.zip' \
+            '需先安装同版本 `KaleidoscopeCookeryPlugin`（内置 `kaleidoscope-lib` API 14+）与 `CraftEngine`。'
+
+      - name: Upload CI build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: KaleidoscopeFarmersDelightPlugin-${{ steps.meta.outputs.version }}
+          path: |
+            dist-release/*.jar
+            dist-release/*-resourcepack.zip
+            dist-release/SHA256SUMS.txt
+            dist-release/release-notes.md
+          retention-days: 3
+
+      - name: Publish GitHub Release
+        if: steps.meta.outputs.should_release == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VER="${{ steps.meta.outputs.version }}"
+          TAG="v${VER}"
+          TITLE="Kaleidoscope Farmer's Delight ${TAG}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release edit "${TAG}" --title "${TITLE}" --notes-file dist-release/release-notes.md
+            gh release upload "${TAG}" dist-release/*.jar dist-release/*-resourcepack.zip dist-release/SHA256SUMS.txt --clobber
+          else
+            gh release create "${TAG}" dist-release/*.jar dist-release/*-resourcepack.zip dist-release/SHA256SUMS.txt \
+              --title "${TITLE}" \
+              --notes-file dist-release/release-notes.md \
+              --verify-tag
+          fi

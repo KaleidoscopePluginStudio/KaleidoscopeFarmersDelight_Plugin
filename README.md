@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/actions/workflows/ci-release.yml"><img src="https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/actions/workflows/ci-release.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases"><img src="https://img.shields.io/github/v/release/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin?logo=github&label=Release&color=1bd96a" alt="Release" /></a>
   <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases"><img src="https://img.shields.io/github/downloads/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/total?logo=github&label=Downloads&color=6366f1" alt="Downloads" /></a>
   <img src="https://img.shields.io/badge/Paper%20%2F%20Folia-1.21.1%E2%80%9326.3-orange" alt="Paper & Folia 1.21.1-26.3" />
@@ -44,10 +45,10 @@
 | [KaleidoscopeCookery_Plugin](https://github.com/KaleidoscopePluginStudio/KaleidoscopeCookery_Plugin) | **必需前置** | **与本插件同版本**（`kaleidoscope-lib` API 14+） | 森罗物语厨房核心插件，提供共享库与厨具双向互通 |
 | [KaleidoscopeClientEnhanced_Mod](https://github.com/KaleidoscopePluginStudio/KaleidoscopeClientEnhanced_Mod) | 可选增强 | MC `1.21–26.3` | 统一 Fabric 客户端增强模组（状态效果 HUD、方块注视卡片与精确选框同步，无需 Fabric API） |
 
-**安装方式**：
+**安装方式（二选一）**：
 
-1. 从 [Releases](https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases) 下载 `KaleidoscopeFarmersDelightPlugin-<版本>.jar`（内置 CraftEngine 资源包），与上述必需前置一同放入 `plugins/` 后重启服务端即可（Releases 同时附带独立 `pack.zip` 供外置托管或查阅）。
-2. 若需不含内置资源包的精简 JAR，可在本地构建时传入 `-PincludeResourcePack=false`，并将独立资源包解压至 `plugins/CraftEngine/resources/`。
+1. **完整版（推荐，开箱即用）**：从 [Releases](https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases) 下载 `KaleidoscopeFarmersDelightPlugin-<版本>.jar`（内置 CraftEngine 资源包），与上述必需前置一同放入 `plugins/` 重启即可。
+2. **精简版 + 外置资源包**：从 [Releases](https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases) 同版本下载 `KaleidoscopeFarmersDelightPlugin-<版本>-slim.jar` 与 `KaleidoscopeFarmersDelightPlugin-<版本>-resourcepack.zip`，将 `-slim.jar` 放入 `plugins/`，并将资源包直接解压至 `plugins/CraftEngine/resources/`（压缩包内已自带 `kaleidoscope_farmersdelight/resourcepack/` 目录前缀），随后执行 `/ce reload all`。
 
 > 多款森罗插件联装时，建议在 `plugins/CraftEngine/config.yml` 中将 `block.serverside-blocks` 调至 `16000` 及以上并冷启动（已有更高值请勿下调）。
 
