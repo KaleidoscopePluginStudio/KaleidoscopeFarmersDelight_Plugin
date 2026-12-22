@@ -48,8 +48,6 @@ item_tags:
     - craftengine:kaleidoscope_farmersdelight:tomato
     - craftengine:kaleidoscope_farmersdelight:rice
     - craftengine:kaleidoscope_farmersdelight:rice_panicle
-  c:crops/tomato:
-    - craftengine:kaleidoscope_farmersdelight:tomato
   c:crops/cabbage:
     - craftengine:kaleidoscope_farmersdelight:cabbage
     - craftengine:kaleidoscope_farmersdelight:cabbage_leaf

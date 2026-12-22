@@ -22,7 +22,6 @@ import org.bukkit.block.Block;
  */
 public final class CookeryInterop implements AutoCloseable {
     private static final Map<String, String> FD_TO_COOKERY_ALIASES = Map.ofEntries(
-            Map.entry(FarmersDelightIds.NAMESPACE + ":tomato", "kaleidoscopecookery:tomato"),
             Map.entry(FarmersDelightIds.NAMESPACE + ":rice", "kaleidoscopecookery:rice"),
             Map.entry(FarmersDelightIds.NAMESPACE + ":cabbage", "kaleidoscopecookery:lettuce"),
             Map.entry(FarmersDelightIds.NAMESPACE + ":cabbage_leaf", "kaleidoscopecookery:lettuce"),
@@ -39,7 +38,6 @@ public final class CookeryInterop implements AutoCloseable {
     public static Map<String, Set<String>> reverseAliases() {
         Map<String, Set<String>> reverse = new LinkedHashMap<>();
         // KaleidoscopeCookery -> Farmer's Delight
-        reverse.put("kaleidoscopecookery:tomato", Set.of(FarmersDelightIds.NAMESPACE + ":tomato"));
         reverse.put("kaleidoscopecookery:rice", Set.of(FarmersDelightIds.NAMESPACE + ":rice"));
         reverse.put("kaleidoscopecookery:lettuce", Set.of(FarmersDelightIds.NAMESPACE + ":cabbage", FarmersDelightIds.NAMESPACE + ":cabbage_leaf"));
         reverse.put("kaleidoscopecookery:fried_egg", Set.of(FarmersDelightIds.NAMESPACE + ":fried_egg"));

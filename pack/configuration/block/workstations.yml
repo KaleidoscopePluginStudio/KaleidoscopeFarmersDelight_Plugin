@@ -920,66 +920,14 @@ blocks:
           type: 4-direction
           default: north
         open:
-          type: boolean
+          type: kaleidoscope_farmersdelight:cabinet_door
           default: false
       appearances:
-        'facing=north,open=false':
+        closed:
           state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/oak_closed
-            yaw: 0
-        'facing=north,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/oak_open
-            yaw: 0
-        'facing=east,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/oak_closed
-            yaw: 90
-        'facing=east,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/oak_open
-            yaw: 90
-        'facing=south,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/oak_closed
-            yaw: 180
-        'facing=south,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/oak_open
-            yaw: 180
-        'facing=west,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/oak_closed
-            yaw: 270
-        'facing=west,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/oak_open
-            yaw: 270
       variants:
-        'facing=north,open=false':
-          appearance: 'facing=north,open=false'
-        'facing=north,open=true':
-          appearance: 'facing=north,open=true'
-        'facing=east,open=false':
-          appearance: 'facing=east,open=false'
-        'facing=east,open=true':
-          appearance: 'facing=east,open=true'
-        'facing=south,open=false':
-          appearance: 'facing=south,open=false'
-        'facing=south,open=true':
-          appearance: 'facing=south,open=true'
-        'facing=west,open=false':
-          appearance: 'facing=west,open=false'
-        'facing=west,open=true':
-          appearance: 'facing=west,open=true'
+        open=false:
+          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1013,66 +961,14 @@ blocks:
           type: 4-direction
           default: north
         open:
-          type: boolean
+          type: kaleidoscope_farmersdelight:cabinet_door
           default: false
       appearances:
-        'facing=north,open=false':
+        closed:
           state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/spruce_closed
-            yaw: 0
-        'facing=north,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/spruce_open
-            yaw: 0
-        'facing=east,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/spruce_closed
-            yaw: 90
-        'facing=east,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/spruce_open
-            yaw: 90
-        'facing=south,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/spruce_closed
-            yaw: 180
-        'facing=south,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/spruce_open
-            yaw: 180
-        'facing=west,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/spruce_closed
-            yaw: 270
-        'facing=west,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/spruce_open
-            yaw: 270
       variants:
-        'facing=north,open=false':
-          appearance: 'facing=north,open=false'
-        'facing=north,open=true':
-          appearance: 'facing=north,open=true'
-        'facing=east,open=false':
-          appearance: 'facing=east,open=false'
-        'facing=east,open=true':
-          appearance: 'facing=east,open=true'
-        'facing=south,open=false':
-          appearance: 'facing=south,open=false'
-        'facing=south,open=true':
-          appearance: 'facing=south,open=true'
-        'facing=west,open=false':
-          appearance: 'facing=west,open=false'
-        'facing=west,open=true':
-          appearance: 'facing=west,open=true'
+        open=false:
+          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1106,66 +1002,14 @@ blocks:
           type: 4-direction
           default: north
         open:
-          type: boolean
+          type: kaleidoscope_farmersdelight:cabinet_door
           default: false
       appearances:
-        'facing=north,open=false':
+        closed:
           state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/birch_closed
-            yaw: 0
-        'facing=north,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/birch_open
-            yaw: 0
-        'facing=east,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/birch_closed
-            yaw: 90
-        'facing=east,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/birch_open
-            yaw: 90
-        'facing=south,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/birch_closed
-            yaw: 180
-        'facing=south,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/birch_open
-            yaw: 180
-        'facing=west,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/birch_closed
-            yaw: 270
-        'facing=west,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/birch_open
-            yaw: 270
       variants:
-        'facing=north,open=false':
-          appearance: 'facing=north,open=false'
-        'facing=north,open=true':
-          appearance: 'facing=north,open=true'
-        'facing=east,open=false':
-          appearance: 'facing=east,open=false'
-        'facing=east,open=true':
-          appearance: 'facing=east,open=true'
-        'facing=south,open=false':
-          appearance: 'facing=south,open=false'
-        'facing=south,open=true':
-          appearance: 'facing=south,open=true'
-        'facing=west,open=false':
-          appearance: 'facing=west,open=false'
-        'facing=west,open=true':
-          appearance: 'facing=west,open=true'
+        open=false:
+          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1199,66 +1043,14 @@ blocks:
           type: 4-direction
           default: north
         open:
-          type: boolean
+          type: kaleidoscope_farmersdelight:cabinet_door
           default: false
       appearances:
-        'facing=north,open=false':
+        closed:
           state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/jungle_closed
-            yaw: 0
-        'facing=north,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/jungle_open
-            yaw: 0
-        'facing=east,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/jungle_closed
-            yaw: 90
-        'facing=east,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/jungle_open
-            yaw: 90
-        'facing=south,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/jungle_closed
-            yaw: 180
-        'facing=south,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/jungle_open
-            yaw: 180
-        'facing=west,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/jungle_closed
-            yaw: 270
-        'facing=west,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/jungle_open
-            yaw: 270
       variants:
-        'facing=north,open=false':
-          appearance: 'facing=north,open=false'
-        'facing=north,open=true':
-          appearance: 'facing=north,open=true'
-        'facing=east,open=false':
-          appearance: 'facing=east,open=false'
-        'facing=east,open=true':
-          appearance: 'facing=east,open=true'
-        'facing=south,open=false':
-          appearance: 'facing=south,open=false'
-        'facing=south,open=true':
-          appearance: 'facing=south,open=true'
-        'facing=west,open=false':
-          appearance: 'facing=west,open=false'
-        'facing=west,open=true':
-          appearance: 'facing=west,open=true'
+        open=false:
+          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1292,66 +1084,14 @@ blocks:
           type: 4-direction
           default: north
         open:
-          type: boolean
+          type: kaleidoscope_farmersdelight:cabinet_door
           default: false
       appearances:
-        'facing=north,open=false':
+        closed:
           state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/acacia_closed
-            yaw: 0
-        'facing=north,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/acacia_open
-            yaw: 0
-        'facing=east,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/acacia_closed
-            yaw: 90
-        'facing=east,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/acacia_open
-            yaw: 90
-        'facing=south,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/acacia_closed
-            yaw: 180
-        'facing=south,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/acacia_open
-            yaw: 180
-        'facing=west,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/acacia_closed
-            yaw: 270
-        'facing=west,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/acacia_open
-            yaw: 270
       variants:
-        'facing=north,open=false':
-          appearance: 'facing=north,open=false'
-        'facing=north,open=true':
-          appearance: 'facing=north,open=true'
-        'facing=east,open=false':
-          appearance: 'facing=east,open=false'
-        'facing=east,open=true':
-          appearance: 'facing=east,open=true'
-        'facing=south,open=false':
-          appearance: 'facing=south,open=false'
-        'facing=south,open=true':
-          appearance: 'facing=south,open=true'
-        'facing=west,open=false':
-          appearance: 'facing=west,open=false'
-        'facing=west,open=true':
-          appearance: 'facing=west,open=true'
+        open=false:
+          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1385,66 +1125,14 @@ blocks:
           type: 4-direction
           default: north
         open:
-          type: boolean
+          type: kaleidoscope_farmersdelight:cabinet_door
           default: false
       appearances:
-        'facing=north,open=false':
+        closed:
           state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_closed
-            yaw: 0
-        'facing=north,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_open
-            yaw: 0
-        'facing=east,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_closed
-            yaw: 90
-        'facing=east,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_open
-            yaw: 90
-        'facing=south,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_closed
-            yaw: 180
-        'facing=south,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_open
-            yaw: 180
-        'facing=west,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_closed
-            yaw: 270
-        'facing=west,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_open
-            yaw: 270
       variants:
-        'facing=north,open=false':
-          appearance: 'facing=north,open=false'
-        'facing=north,open=true':
-          appearance: 'facing=north,open=true'
-        'facing=east,open=false':
-          appearance: 'facing=east,open=false'
-        'facing=east,open=true':
-          appearance: 'facing=east,open=true'
-        'facing=south,open=false':
-          appearance: 'facing=south,open=false'
-        'facing=south,open=true':
-          appearance: 'facing=south,open=true'
-        'facing=west,open=false':
-          appearance: 'facing=west,open=false'
-        'facing=west,open=true':
-          appearance: 'facing=west,open=true'
+        open=false:
+          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1478,66 +1166,14 @@ blocks:
           type: 4-direction
           default: north
         open:
-          type: boolean
+          type: kaleidoscope_farmersdelight:cabinet_door
           default: false
       appearances:
-        'facing=north,open=false':
+        closed:
           state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_closed
-            yaw: 0
-        'facing=north,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_open
-            yaw: 0
-        'facing=east,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_closed
-            yaw: 90
-        'facing=east,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_open
-            yaw: 90
-        'facing=south,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_closed
-            yaw: 180
-        'facing=south,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_open
-            yaw: 180
-        'facing=west,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_closed
-            yaw: 270
-        'facing=west,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_open
-            yaw: 270
       variants:
-        'facing=north,open=false':
-          appearance: 'facing=north,open=false'
-        'facing=north,open=true':
-          appearance: 'facing=north,open=true'
-        'facing=east,open=false':
-          appearance: 'facing=east,open=false'
-        'facing=east,open=true':
-          appearance: 'facing=east,open=true'
-        'facing=south,open=false':
-          appearance: 'facing=south,open=false'
-        'facing=south,open=true':
-          appearance: 'facing=south,open=true'
-        'facing=west,open=false':
-          appearance: 'facing=west,open=false'
-        'facing=west,open=true':
-          appearance: 'facing=west,open=true'
+        open=false:
+          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1571,66 +1207,14 @@ blocks:
           type: 4-direction
           default: north
         open:
-          type: boolean
+          type: kaleidoscope_farmersdelight:cabinet_door
           default: false
       appearances:
-        'facing=north,open=false':
+        closed:
           state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/cherry_closed
-            yaw: 0
-        'facing=north,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/cherry_open
-            yaw: 0
-        'facing=east,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/cherry_closed
-            yaw: 90
-        'facing=east,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/cherry_open
-            yaw: 90
-        'facing=south,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/cherry_closed
-            yaw: 180
-        'facing=south,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/cherry_open
-            yaw: 180
-        'facing=west,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/cherry_closed
-            yaw: 270
-        'facing=west,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/cherry_open
-            yaw: 270
       variants:
-        'facing=north,open=false':
-          appearance: 'facing=north,open=false'
-        'facing=north,open=true':
-          appearance: 'facing=north,open=true'
-        'facing=east,open=false':
-          appearance: 'facing=east,open=false'
-        'facing=east,open=true':
-          appearance: 'facing=east,open=true'
-        'facing=south,open=false':
-          appearance: 'facing=south,open=false'
-        'facing=south,open=true':
-          appearance: 'facing=south,open=true'
-        'facing=west,open=false':
-          appearance: 'facing=west,open=false'
-        'facing=west,open=true':
-          appearance: 'facing=west,open=true'
+        open=false:
+          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1664,66 +1248,14 @@ blocks:
           type: 4-direction
           default: north
         open:
-          type: boolean
+          type: kaleidoscope_farmersdelight:cabinet_door
           default: false
       appearances:
-        'facing=north,open=false':
+        closed:
           state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_closed
-            yaw: 0
-        'facing=north,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_open
-            yaw: 0
-        'facing=east,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_closed
-            yaw: 90
-        'facing=east,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_open
-            yaw: 90
-        'facing=south,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_closed
-            yaw: 180
-        'facing=south,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_open
-            yaw: 180
-        'facing=west,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_closed
-            yaw: 270
-        'facing=west,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_open
-            yaw: 270
       variants:
-        'facing=north,open=false':
-          appearance: 'facing=north,open=false'
-        'facing=north,open=true':
-          appearance: 'facing=north,open=true'
-        'facing=east,open=false':
-          appearance: 'facing=east,open=false'
-        'facing=east,open=true':
-          appearance: 'facing=east,open=true'
-        'facing=south,open=false':
-          appearance: 'facing=south,open=false'
-        'facing=south,open=true':
-          appearance: 'facing=south,open=true'
-        'facing=west,open=false':
-          appearance: 'facing=west,open=false'
-        'facing=west,open=true':
-          appearance: 'facing=west,open=true'
+        open=false:
+          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1757,66 +1289,14 @@ blocks:
           type: 4-direction
           default: north
         open:
-          type: boolean
+          type: kaleidoscope_farmersdelight:cabinet_door
           default: false
       appearances:
-        'facing=north,open=false':
+        closed:
           state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/crimson_closed
-            yaw: 0
-        'facing=north,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/crimson_open
-            yaw: 0
-        'facing=east,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/crimson_closed
-            yaw: 90
-        'facing=east,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/crimson_open
-            yaw: 90
-        'facing=south,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/crimson_closed
-            yaw: 180
-        'facing=south,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/crimson_open
-            yaw: 180
-        'facing=west,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/crimson_closed
-            yaw: 270
-        'facing=west,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/crimson_open
-            yaw: 270
       variants:
-        'facing=north,open=false':
-          appearance: 'facing=north,open=false'
-        'facing=north,open=true':
-          appearance: 'facing=north,open=true'
-        'facing=east,open=false':
-          appearance: 'facing=east,open=false'
-        'facing=east,open=true':
-          appearance: 'facing=east,open=true'
-        'facing=south,open=false':
-          appearance: 'facing=south,open=false'
-        'facing=south,open=true':
-          appearance: 'facing=south,open=true'
-        'facing=west,open=false':
-          appearance: 'facing=west,open=false'
-        'facing=west,open=true':
-          appearance: 'facing=west,open=true'
+        open=false:
+          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1850,66 +1330,14 @@ blocks:
           type: 4-direction
           default: north
         open:
-          type: boolean
+          type: kaleidoscope_farmersdelight:cabinet_door
           default: false
       appearances:
-        'facing=north,open=false':
+        closed:
           state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/warped_closed
-            yaw: 0
-        'facing=north,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/warped_open
-            yaw: 0
-        'facing=east,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/warped_closed
-            yaw: 90
-        'facing=east,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/warped_open
-            yaw: 90
-        'facing=south,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/warped_closed
-            yaw: 180
-        'facing=south,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/warped_open
-            yaw: 180
-        'facing=west,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/warped_closed
-            yaw: 270
-        'facing=west,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/cabinet/warped_open
-            yaw: 270
       variants:
-        'facing=north,open=false':
-          appearance: 'facing=north,open=false'
-        'facing=north,open=true':
-          appearance: 'facing=north,open=true'
-        'facing=east,open=false':
-          appearance: 'facing=east,open=false'
-        'facing=east,open=true':
-          appearance: 'facing=east,open=true'
-        'facing=south,open=false':
-          appearance: 'facing=south,open=false'
-        'facing=south,open=true':
-          appearance: 'facing=south,open=true'
-        'facing=west,open=false':
-          appearance: 'facing=west,open=false'
-        'facing=west,open=true':
-          appearance: 'facing=west,open=true'
+        open=false:
+          appearance: closed
     loot:
       pools:
         - rolls: 1

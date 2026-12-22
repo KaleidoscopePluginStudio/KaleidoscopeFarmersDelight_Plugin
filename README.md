@@ -7,7 +7,7 @@
   <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases"><img src="https://img.shields.io/github/v/release/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin?logo=github&label=Release&color=1bd96a" alt="Release" /></a>
   <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases"><img src="https://img.shields.io/github/downloads/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/total?logo=github&label=Downloads&color=6366f1" alt="Downloads" /></a>
   <img src="https://img.shields.io/badge/Paper%20%2F%20Folia-1.21.1%E2%80%9326.3-orange" alt="Paper & Folia 1.21.1-26.3" />
-  <img src="https://img.shields.io/badge/CraftEngine-26.11%2B-4c8bf5" alt="CraftEngine 26.11+" />
+  <img src="https://img.shields.io/badge/CraftEngine-26.12%2B-4c8bf5" alt="CraftEngine 26.12+" />
   <img src="https://img.shields.io/badge/License-MIT-blue" alt="License MIT" />
   <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=rzHoizd0h%2BAuWJN7lwcG3o2ieMDa9maHpgJz%2FdN%2FHTm4il746sC%2FbXaWkqIcxLhv&busi_data=eyJncm91cENvZGUiOiI3MTM3NDc0NDMiLCJ0b2tlbiI6IlpJUnY3aDJqZG5nQW1wb1dTQ0NRQ1ZzeFdWTU9ORTZxS0JmWXNKa0kveDh0a2JKc1Q4TjdnaE1UbjJkTHAyejgiLCJ1aW4iOiI0MzQ5NTAxNzkifQ%3D%3D&data=dQuaM0mZNOJwbKHC59aPMnwt1lSEKDOqkdczg9aPVj1FAbnVqHm-IXs5e0Lc6XUWayEUNTlsURh2ZSFG4_76NA&svctype=4&tempid=h5_group_info"><img src="https://img.shields.io/badge/QQ%20%E4%BA%A4%E6%B5%81%E7%BE%A4-713747443-12B7F5?logo=tencentqq&logoColor=white" alt="QQ 交流群 713747443" /></a>
 </p>
@@ -25,7 +25,7 @@
 
 ## 简介
 
-本项目（`KaleidoscopeFarmersDelightPlugin` / `kaleidoscope_farmersdelight`）基于 **CraftEngine `26.11+`** 与 **`kaleidoscope-lib`（API 14）** 打造，将经典模组 **[Farmer's Delight（农夫乐事）](https://github.com/vectorwing/FarmersDelight)**（`v1.3.4`，MIT License）的厨具、沃土农作、佳肴盛宴与建筑装饰完整迁移至 **Paper / Folia** 服务端，并与森罗厨房（`KaleidoscopeCookeryPlugin`）深度双向互通。
+本项目（`KaleidoscopeFarmersDelightPlugin` / `kaleidoscope_farmersdelight`）基于 **CraftEngine `26.12+`** 与 **`kaleidoscope-lib`（API 14）** 打造，将经典模组 **[Farmer's Delight（农夫乐事）](https://github.com/vectorwing/FarmersDelight)**（`v1.3.4`，MIT License）的厨具、沃土农作、佳肴盛宴与建筑装饰完整迁移至 **Paper / Folia** 服务端，并与森罗厨房（`KaleidoscopeCookeryPlugin`）深度双向互通。
 
 玩家仅使用原版客户端配合服务端资源包即可零门槛直连体验；如需原版级状态效果 HUD、方块注视卡片与精确方块选框同步，可选装统一客户端增强模组。
 
@@ -34,14 +34,31 @@
 - **完整厨具与仓储体系**：炉灶（6 格灶面炙烤）、厨锅（6 格食材 + 容器槽 + 盛出交互界面与手持容器直盛）、煎锅（块态煎烤 + 手持武器击退）、砧板（105 条切配与拆解配方，支持工具立插与时运加成）、木篮与竹篮（6 方向物品吸附 + 27 格仓储）、11 种木质橱柜（27 格仓储与开关门动画）。
 - **农业、堆肥与沃土生态**：有机堆肥（8 阶段环境加速腐熟为沃土）、沃土与防踩踏沃土耕地（加速上方作物生长与催生蘑菇菌落）、棕/红蘑菇菌落（剪刀采收）、卷心菜、洋葱、番茄藤（可攀爬绳索）、水稻与稻穗，以及 8 种野生作物世界生成与农民/流浪商人交易扩展。
 - **美食、派、盛宴与自定义效果**：完整收录 **184 件**农夫乐事物品与 **303 条**配方（4 种可切分派、6 种多份盛宴、汤羹、主菜、饮品、宠物粮），内置 `Nourishment`（滋养）与 `Comfort`（舒适）自定义状态效果及原版炖菜滋养联动，全面接入统一状态效果 HUD。
-- **建筑与低状态开销画布告示牌**：绳索（向下续接、攀爬、拉响钟声）、安全网（防摔弹跳）、草捆与稻捆（80% 摔落减伤）、绳栅栏与栅栏门、画布地毯、榻榻米，以及全 17 色立式/墙面/悬挂/墙挂画布告示牌（34 套 CraftEngine 家具零方块状态开销，支持铁砧编辑文本、染料变色、荧光墨囊与蜜脾涂蜡）。
-- **森罗厨房深度双向互通**：农夫菜刀与厨房砧板互通、农夫炉灶可加热厨房炒锅与高汤锅、番茄/稻米/卷心菜↔生菜等食材别名互通，所有厨锅、砧板与炙烤配方统一接入 `/kcrecipe` 与 `/kfdrecipe`。
+- **建筑与低状态开销画布告示牌**：绳索（持绳右键向下续接、潜行按面放置、潜行空手从底端回收、攀爬、24 格内拉响正上方的钟）、安全网（防摔弹跳）、草捆与稻捆（80% 摔落减伤）、绳栅栏与栅栏门、画布地毯、榻榻米，以及全 17 色立式/墙面/悬挂/墙挂画布告示牌（34 套 CraftEngine 家具零方块状态开销，支持铁砧编辑文本、染料变色、荧光墨囊与蜜脾涂蜡）。
+- **森罗厨房深度双向互通**：农夫菜刀与厨房砧板互通、农夫炉灶可加热厨房炒锅与高汤锅、稻米、卷心菜↔生菜等食材别名互通（两种番茄不再互替），所有厨锅、砧板与炙烤配方统一接入 `/kcrecipe` 与 `/kfdrecipe`。
+- **村庄堆肥小屋**：平原、雪原、热带草原、沙漠和针叶林村庄的房屋池分别加入权重 5、3、4、3、4 的官方模板。只影响新生成区域，并非每村必有。`features.village-compost` 在重启时读取。
+- **背刺 I–III**：五种农夫刀可在附魔台获得，也可以在铁砧上使用附魔书。不会把承载刀具的普通原版剑也加入匹配范围。默认从背后攻击时伤害为 1.4、1.6、1.8 倍。
+- **种植与厨锅**：洋葱与卷心菜需要耕地或沃土耕地。厨锅左侧六格投料，下方五格显示进度；右侧依次为锅内食物与成品，盛菜容器放在锅内食物下方。
+
+## 从灰度农夫乐事迁移
+
+**已经在用森罗农夫乐事？** 直接按下方升级，不需要转换世界。
+
+从灰度 `Farmersdelight-Plugin 1.0.3` 迁入时，先停服并完整备份。MC 26.3、CE 26.12、森罗八插件默认配置可直接下载 [KFD-Migrate.jar](https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases/download/v26.12.22/KFD-Migrate.jar)，用 Java 21+ 双击，选中含 `level.dat` 的**世界副本**，点「开始迁移」。成功后在旁边生成 `世界名-KFD`，先在测试服验收。它不是插件，不放进 `plugins/`。
+
+[迁移指南：其他配置、无桌面运行、支持范围和回滚](docs/MIGRATION.md)
+
+## 状态与升级
+
+- 默认配置下，11 种橱柜从 88 个状态减至 44 个，农夫乐事在全新 CE 缓存中的有效方块状态从 543 个减至 499 个。每种橱柜保留四向的 `open=false` 旧键。开关动画由库存查看者驱动，不再通过换方块开关。旧版打开状态在重新加载时归为关闭，库存存储格式不变。CE 保留历史键，不要删缓存或据此下调服务器容量。
+- 绳子和绳栅栏在打包时合并连接模型。请用同版本完整 JAR 或外置资源包，重启并更新客户端资源包。若修改过托管文件，请对照更新提示一起合并方块、展示物品和模型配置。
+- 仅限目标服控制台：CE 加载完成后执行 `kfd migration-export`，输出当前 Minecraft DataVersion、有效方块状态和物品模板至插件目录下 `migration-target.tsv`。只导出定义，不读取或改写世界，不会自动迁移。
 
 ## 依赖与安装
 
 | 依赖项 | 类型 | 版本要求 | 说明 |
 | --- | --- | --- | --- |
-| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **必需前置** | `26.11+` | 自定义方块、物品与资源包核心框架 |
+| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **必需前置** | `26.12+` | 自定义方块、物品与资源包核心框架 |
 | [KaleidoscopeCookery_Plugin](https://github.com/KaleidoscopePluginStudio/KaleidoscopeCookery_Plugin) | **必需前置** | **与本插件同版本**（`kaleidoscope-lib` API 14+） | 森罗物语厨房核心插件，提供共享库与厨具双向互通 |
 | [KaleidoscopeClientEnhanced_Mod](https://github.com/KaleidoscopePluginStudio/KaleidoscopeClientEnhanced_Mod) | 可选增强 | MC `1.21–26.3` | 统一 Fabric 客户端增强模组（状态效果 HUD、方块注视卡片与精确选框同步，无需 Fabric API） |
 
@@ -61,8 +78,9 @@
   - `kaleidoscope_farmersdelight.recipe.browse`：浏览农夫乐事配方（若已向玩家组授予厨房全局 `kaleidoscopecookery.recipe.browse.all` 则自动继承）。
   - `kaleidoscope_farmersdelight.admin`：使用 `/kfd` 管理子命令。
 - **配置文件**（`plugins/KaleidoscopeFarmersDelightPlugin/`）：
-  - `config.yml`：控制 `features.*`（`food-effects`、`vanilla-soup-nourishment`、`wild-crop-worldgen`、`knife-scavenging`、`villager-trades`、`cookery-interop`、`rich-soil-boost`）、`passives.*`（沃土加速概率、堆肥腐熟概率、背刺附魔每级加成）、`metrics` 与 `update-checker`。
+  - `config.yml`：控制 `features.*`（`food-effects`、`vanilla-soup-nourishment`、`wild-crop-worldgen`、`village-compost`、`knife-scavenging`、`villager-trades`、`cookery-interop`、`rich-soil-boost`）、`passives.*`（沃土加速概率、堆肥腐熟概率、背刺首级加成，后续每级追加首级的一半）、`metrics` 与 `update-checker`。
   - `items.yml`、`effects.yml`、`recipes.yml`：首次加载 CraftEngine 后自动生成，分别控制单件物品、食用效果与配方开关；修改后执行 `/ce reload all` 生效。
+- **数据包**：不支持 Paper 数据包自动发现的旧版本请按启动日志手动安装 `.generated/enchantment-data.zip` 和 `.generated/village-data.zip`，之后完整重启。更新旧服的资源包后也要让客户端重新下载。
 - **运行时开关与兼容边界**：
   - `config.yml` 的 `features.knife-scavenging` 同时控制草/灌木稻草掉落以及猪、疣猪、鸡、牛的刀具战利品。
   - `kaleidoscope_farmersdelight:backstabbing` 遵循厨房核心的 `features.custom-enchantments` 与 `enchantments.yml` 快照；关闭后保留已有附魔数据，但不再产生背刺加成。

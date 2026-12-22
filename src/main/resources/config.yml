@@ -7,6 +7,8 @@ features:
   vanilla-soup-nourishment: true
   # 野生作物与蘑菇菌落世界生成。
   wild-crop-worldgen: true
+  # 新生成的五种原版村庄加入堆肥小屋（重启生效）。
+  village-compost: true
   # 菜刀采集稻草、猪/疣猪火腿掉落与战利品修饰。
   knife-scavenging: true
   # 农民村民与流浪商人新增农夫乐事作物交易。
@@ -26,4 +28,5 @@ update-checker:
 passives:
   rich-soil-bonus-chance: 0.20
   organic-compost-base-chance: 0.05
+  # 背刺首级加成，此后每级追加该值的一半。
   backstabbing-bonus-per-level: 0.40

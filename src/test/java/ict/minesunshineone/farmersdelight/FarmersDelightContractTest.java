@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.zip.ZipFile;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
 final class FarmersDelightContractTest {
@@ -44,8 +45,10 @@ final class FarmersDelightContractTest {
                 List.of("minecraft:potato", "minecraft:apple", "minecraft:carrot"),
                 beefStew, aliases));
 
-        // Bidirectional interop alias match (Cookery tomato + FD tomato)
         assertTrue(CookingPotMatcher.matchesUnordered(
+                List.of("kaleidoscope_farmersdelight:tomato", "kaleidoscope_farmersdelight:tomato"), tomatoSauce, aliases));
+        // Concrete tomatoes have separate recipe identities.
+        assertFalse(CookingPotMatcher.matchesUnordered(
                 List.of("kaleidoscopecookery:tomato", "kaleidoscope_farmersdelight:tomato"),
                 tomatoSauce, aliases));
 
@@ -59,6 +62,92 @@ final class FarmersDelightContractTest {
         assertTrue(aliases.containsKey("kaleidoscope_nether:ham"));
         assertTrue(aliases.containsKey("kaleidoscope_nether:roasted_ham"));
         assertFalse(aliases.containsKey("kaleidoscope_chinesefood:eggplant"));
+    }
+
+    @Test
+    void connectedPartsAndGateModelsCoverEveryState() throws Exception {
+        var data = new YamlConfiguration();
+        data.load(Path.of("pack/configuration/block/storage_and_building.yml").toFile());
+        String blocks = "blocks.kaleidoscope_farmersdelight:";
+        for (String name : List.of("rope", "rope_fence")) {
+            boolean rope = name.equals("rope");
+            String states = blocks + name + ".states.";
+            for (int mask = 0; mask < 16; mask++) {
+                for (int bell = 0; bell <= (rope ? 1 : 0); bell++) {
+                    String key = "links=" + mask + (rope ? ",tied_to_bell=" + (bell == 1) : "");
+                    assertEquals(key, data.getString(states + "variants." + key + ".appearance"));
+                    int id = mask + 16 * bell;
+                    String renderer = states + "appearances." + key + ".entity_renderer";
+                    assertEquals("show:kaleidoscope_farmersdelight/" + name + "/links_" + id, data.getString(renderer + ".item"));
+                    var path = Path.of("build/generated/connected", name + "_" + id + ".json");
+                    var elements = com.google.gson.JsonParser.parseString(Files.readString(path))
+                            .getAsJsonObject().getAsJsonArray("elements");
+                    assertEquals(1 + bell + Integer.bitCount(mask), elements.size());
+                    if (bell == 1) assertEquals(22, elements.get(1).getAsJsonObject().getAsJsonArray("to").get(1).getAsInt());
+                    int index = 1 + bell;
+                    for (int side = 0; side < 4; side++) {
+                        if ((mask & (1 << side)) == 0) continue;
+                        var arm = elements.get(index++).getAsJsonObject();
+                        int axis = side % 2 == 0 ? 2 : 0;
+                        boolean positive = side == 0 || side == 3;
+                        assertEquals(positive ? 9 : 0, arm.getAsJsonArray("from").get(axis).getAsInt());
+                        assertEquals(positive ? 16 : 7, arm.getAsJsonArray("to").get(axis).getAsInt());
+                        assertEquals(axis == 2 ? Set.of("east", "west") : Set.of("north", "south"), arm.getAsJsonObject("faces").keySet());
+                    }
+                }
+            }
+        }
+        for (String dir : List.of("north", "east", "south", "west")) {
+            for (boolean open : List.of(true, false)) for (boolean wall : List.of(true, false)) {
+                String key = "facing=" + dir + ",open=" + open + ",in_wall=" + wall;
+                String states = blocks + "rope_fence_gate.states.";
+                assertEquals(key, data.getString(states + "variants." + key + ".appearance"));
+                String app = states + "appearances." + key;
+                assertEquals(!open, "minecraft:barrier".equals(data.getString(app + ".state")));
+                assertEquals("show:kaleidoscope_farmersdelight/rope_fence_gate/" + (wall ? "wall_" : "") + (open ? "open" : "closed"),
+                        data.getString(app + ".entity_renderer.item"));
+            }
+        }
+        String pool = blocks + "full_tatami_mat.loot.pools";
+        assertFalse(data.getMapList(pool).getFirst().toString().contains("part=foot"));
+    }
+
+    @Test
+    void cabinetsReuseLegacyClosedKeysAndKeepBothModels() throws Exception {
+        var blocks = new YamlConfiguration();
+        blocks.load(Path.of("pack/configuration/block/workstations.yml").toFile());
+        var models = new YamlConfiguration();
+        models.load(Path.of("pack/configuration/item/display_models.yml").toFile());
+        for (String cabinet : FarmersDelightIds.CABINETS) {
+            String states = "blocks." + cabinet + ".states.";
+            assertEquals("4-direction", blocks.getString(states + "properties.facing.type"));
+            assertEquals("kaleidoscope_farmersdelight:cabinet_door", blocks.getString(states + "properties.open.type"));
+            assertEquals(Set.of("open=false"), blocks.getConfigurationSection(states + "variants").getKeys(false));
+            assertFalse(blocks.contains(states + "appearances.closed.entity_renderer"));
+            String wood = cabinet.substring(cabinet.indexOf(':') + 1, cabinet.length() - "_cabinet".length());
+            for (String suffix : List.of("closed", "open")) {
+                assertTrue(models.contains("items.show:kaleidoscope_farmersdelight/cabinet/" + wood + "_" + suffix));
+            }
+        }
+    }
+
+    @Test
+    void villageTemplatesAndKnifeAllowlistArePackaged() throws Exception {
+        try (var zip = new ZipFile("src/main/resources/village-data.zip")) {
+            for (String biome : List.of("plains", "snowy", "taiga", "savanna", "desert")) {
+                var entry = zip.getEntry("data/kaleidoscope_farmersdelight/structure/village/houses/" + biome + "_compost_pile.nbt");
+                assertNotNull(entry, biome);
+                try (var input = new java.util.zip.GZIPInputStream(zip.getInputStream(entry))) {
+                    String nbt = new String(input.readAllBytes(), java.nio.charset.StandardCharsets.ISO_8859_1);
+                    assertTrue(nbt.contains("minecraft:building_entrance"));
+                    assertFalse(nbt.contains("farmersdelight:"));
+                }
+            }
+        }
+        var tags = new YamlConfiguration();
+        tags.load(Path.of("pack/configuration/tag/enchantable_knives.yml").toFile());
+        assertEquals(FarmersDelightIds.KNIVES.stream().map(id -> "craftengine:" + id).toList(),
+                tags.getStringList("item_tags.kaleidoscope_farmersdelight:enchantable/backstabbing"));
     }
 
     @Test
@@ -88,6 +177,12 @@ final class FarmersDelightContractTest {
         assertTrue(Files.isRegularFile(encZip));
         try (ZipFile zip = new ZipFile(encZip.toFile())) {
             assertNotNull(zip.getEntry("pack.mcmeta"));
+            for (String tag : List.of("in_enchanting_table", "non_treasure")) {
+                var entry = zip.getEntry("data/minecraft/tags/enchantment/" + tag + ".json");
+                assertNotNull(entry);
+                assertTrue(new String(zip.getInputStream(entry).readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)
+                        .contains("kaleidoscope_farmersdelight:backstabbing"));
+            }
             assertNotNull(zip.getEntry("data/kaleidoscope_farmersdelight/enchantment/backstabbing.json"));
         }
 

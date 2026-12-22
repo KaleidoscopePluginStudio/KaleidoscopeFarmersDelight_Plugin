@@ -16,12 +16,13 @@ entries:
     block: kaleidoscope_farmersdelight:onions
     group: farmland
     pool: tripwire
+    fallback-pool: twisting_vines
     models:
       '0': kaleidoscope_farmersdelight:block/onions_stage0
-      '1': kaleidoscope_farmersdelight:block/onions_stage1
-      '2': kaleidoscope_farmersdelight:block/onions_stage2
-      '3': kaleidoscope_farmersdelight:block/onions_stage3
-      '4': kaleidoscope_farmersdelight:block/onions_stage4
-      '5': kaleidoscope_farmersdelight:block/onions_stage5
-      '6': kaleidoscope_farmersdelight:block/onions_stage6
-      '7': kaleidoscope_farmersdelight:block/onions_stage7
+      '1': kaleidoscope_farmersdelight:block/onions_stage0
+      '2': kaleidoscope_farmersdelight:block/onions_stage1
+      '3': kaleidoscope_farmersdelight:block/onions_stage1
+      '4': kaleidoscope_farmersdelight:block/onions_stage2
+      '5': kaleidoscope_farmersdelight:block/onions_stage2
+      '6': kaleidoscope_farmersdelight:block/onions_stage2
+      '7': kaleidoscope_farmersdelight:block/onions_stage3

@@ -134,9 +134,156 @@ items:
   show:kaleidoscope_farmersdelight/safety_net:
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/safety_net
-  show:kaleidoscope_farmersdelight/rope_fence:
+  show:kaleidoscope_farmersdelight/rope/links_0:
     material: minecraft:paper
-    model: kaleidoscope_farmersdelight:block/rope_fence_inventory
+    model: kaleidoscope_farmersdelight:block/connected/rope_0
+  show:kaleidoscope_farmersdelight/rope/links_1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_1
+  show:kaleidoscope_farmersdelight/rope/links_2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_2
+  show:kaleidoscope_farmersdelight/rope/links_3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_3
+  show:kaleidoscope_farmersdelight/rope/links_4:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_4
+  show:kaleidoscope_farmersdelight/rope/links_5:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_5
+  show:kaleidoscope_farmersdelight/rope/links_6:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_6
+  show:kaleidoscope_farmersdelight/rope/links_7:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_7
+  show:kaleidoscope_farmersdelight/rope/links_8:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_8
+  show:kaleidoscope_farmersdelight/rope/links_9:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_9
+  show:kaleidoscope_farmersdelight/rope/links_10:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_10
+  show:kaleidoscope_farmersdelight/rope/links_11:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_11
+  show:kaleidoscope_farmersdelight/rope/links_12:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_12
+  show:kaleidoscope_farmersdelight/rope/links_13:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_13
+  show:kaleidoscope_farmersdelight/rope/links_14:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_14
+  show:kaleidoscope_farmersdelight/rope/links_15:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_15
+  show:kaleidoscope_farmersdelight/rope/links_16:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_16
+  show:kaleidoscope_farmersdelight/rope/links_17:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_17
+  show:kaleidoscope_farmersdelight/rope/links_18:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_18
+  show:kaleidoscope_farmersdelight/rope/links_19:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_19
+  show:kaleidoscope_farmersdelight/rope/links_20:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_20
+  show:kaleidoscope_farmersdelight/rope/links_21:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_21
+  show:kaleidoscope_farmersdelight/rope/links_22:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_22
+  show:kaleidoscope_farmersdelight/rope/links_23:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_23
+  show:kaleidoscope_farmersdelight/rope/links_24:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_24
+  show:kaleidoscope_farmersdelight/rope/links_25:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_25
+  show:kaleidoscope_farmersdelight/rope/links_26:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_26
+  show:kaleidoscope_farmersdelight/rope/links_27:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_27
+  show:kaleidoscope_farmersdelight/rope/links_28:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_28
+  show:kaleidoscope_farmersdelight/rope/links_29:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_29
+  show:kaleidoscope_farmersdelight/rope/links_30:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_30
+  show:kaleidoscope_farmersdelight/rope/links_31:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_31
+  show:kaleidoscope_farmersdelight/rope_fence/links_0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_0
+  show:kaleidoscope_farmersdelight/rope_fence/links_1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_1
+  show:kaleidoscope_farmersdelight/rope_fence/links_2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_2
+  show:kaleidoscope_farmersdelight/rope_fence/links_3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_3
+  show:kaleidoscope_farmersdelight/rope_fence/links_4:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_4
+  show:kaleidoscope_farmersdelight/rope_fence/links_5:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_5
+  show:kaleidoscope_farmersdelight/rope_fence/links_6:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_6
+  show:kaleidoscope_farmersdelight/rope_fence/links_7:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_7
+  show:kaleidoscope_farmersdelight/rope_fence/links_8:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_8
+  show:kaleidoscope_farmersdelight/rope_fence/links_9:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_9
+  show:kaleidoscope_farmersdelight/rope_fence/links_10:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_10
+  show:kaleidoscope_farmersdelight/rope_fence/links_11:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_11
+  show:kaleidoscope_farmersdelight/rope_fence/links_12:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_12
+  show:kaleidoscope_farmersdelight/rope_fence/links_13:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_13
+  show:kaleidoscope_farmersdelight/rope_fence/links_14:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_14
+  show:kaleidoscope_farmersdelight/rope_fence/links_15:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/connected/rope_fence_15
+  show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rope_fence_gate_wall
+  show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rope_fence_gate_wall_open
   show:kaleidoscope_farmersdelight/rope_fence_gate/closed:
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rope_fence_gate
@@ -707,3 +854,18 @@ items:
   show:kaleidoscope_farmersdelight/canvas_sign/black_wall_hanging:
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/black_wall_hanging
+  show:kaleidoscope_farmersdelight/pot_ui/pot:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/pot
+  show:kaleidoscope_farmersdelight/pot_ui/served:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/served
+  show:kaleidoscope_farmersdelight/pot_ui/bowl:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/bowl
+  show:kaleidoscope_farmersdelight/pot_ui/heat:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/heat
+  show:kaleidoscope_farmersdelight/pot_ui/cold:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/cold

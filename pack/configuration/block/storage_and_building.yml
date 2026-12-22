@@ -347,29 +347,304 @@ blocks:
       type: kaleidoscope_farmersdelight:rope
     states:
       properties:
+        links:
+          type: int
+          min: 0
+          max: 15
+          default: 0
         tied_to_bell:
           type: boolean
           default: false
       appearances:
-        tied_to_bell=false:
+        'links=0,tied_to_bell=false':
           auto_state:
             type: sugar_cane
             id: kaleidoscope/hidden_plant_dry
           transparent: true
           entity_renderer:
-            item: show:kaleidoscope_farmersdelight/rope/post
-        tied_to_bell=true:
+            item: show:kaleidoscope_farmersdelight/rope/links_0
+        'links=1,tied_to_bell=false':
           auto_state:
             type: sugar_cane
             id: kaleidoscope/hidden_plant_dry
           transparent: true
           entity_renderer:
-            item: show:kaleidoscope_farmersdelight/rope/bell
+            item: show:kaleidoscope_farmersdelight/rope/links_1
+        'links=2,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_2
+        'links=3,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_3
+        'links=4,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_4
+        'links=5,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_5
+        'links=6,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_6
+        'links=7,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_7
+        'links=8,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_8
+        'links=9,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_9
+        'links=10,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_10
+        'links=11,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_11
+        'links=12,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_12
+        'links=13,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_13
+        'links=14,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_14
+        'links=15,tied_to_bell=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_15
+        'links=0,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_16
+        'links=1,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_17
+        'links=2,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_18
+        'links=3,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_19
+        'links=4,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_20
+        'links=5,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_21
+        'links=6,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_22
+        'links=7,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_23
+        'links=8,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_24
+        'links=9,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_25
+        'links=10,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_26
+        'links=11,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_27
+        'links=12,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_28
+        'links=13,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_29
+        'links=14,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_30
+        'links=15,tied_to_bell=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/links_31
       variants:
-        tied_to_bell=false:
-          appearance: tied_to_bell=false
-        tied_to_bell=true:
-          appearance: tied_to_bell=true
+        'links=0,tied_to_bell=false':
+          appearance: 'links=0,tied_to_bell=false'
+        'links=1,tied_to_bell=false':
+          appearance: 'links=1,tied_to_bell=false'
+        'links=2,tied_to_bell=false':
+          appearance: 'links=2,tied_to_bell=false'
+        'links=3,tied_to_bell=false':
+          appearance: 'links=3,tied_to_bell=false'
+        'links=4,tied_to_bell=false':
+          appearance: 'links=4,tied_to_bell=false'
+        'links=5,tied_to_bell=false':
+          appearance: 'links=5,tied_to_bell=false'
+        'links=6,tied_to_bell=false':
+          appearance: 'links=6,tied_to_bell=false'
+        'links=7,tied_to_bell=false':
+          appearance: 'links=7,tied_to_bell=false'
+        'links=8,tied_to_bell=false':
+          appearance: 'links=8,tied_to_bell=false'
+        'links=9,tied_to_bell=false':
+          appearance: 'links=9,tied_to_bell=false'
+        'links=10,tied_to_bell=false':
+          appearance: 'links=10,tied_to_bell=false'
+        'links=11,tied_to_bell=false':
+          appearance: 'links=11,tied_to_bell=false'
+        'links=12,tied_to_bell=false':
+          appearance: 'links=12,tied_to_bell=false'
+        'links=13,tied_to_bell=false':
+          appearance: 'links=13,tied_to_bell=false'
+        'links=14,tied_to_bell=false':
+          appearance: 'links=14,tied_to_bell=false'
+        'links=15,tied_to_bell=false':
+          appearance: 'links=15,tied_to_bell=false'
+        'links=0,tied_to_bell=true':
+          appearance: 'links=0,tied_to_bell=true'
+        'links=1,tied_to_bell=true':
+          appearance: 'links=1,tied_to_bell=true'
+        'links=2,tied_to_bell=true':
+          appearance: 'links=2,tied_to_bell=true'
+        'links=3,tied_to_bell=true':
+          appearance: 'links=3,tied_to_bell=true'
+        'links=4,tied_to_bell=true':
+          appearance: 'links=4,tied_to_bell=true'
+        'links=5,tied_to_bell=true':
+          appearance: 'links=5,tied_to_bell=true'
+        'links=6,tied_to_bell=true':
+          appearance: 'links=6,tied_to_bell=true'
+        'links=7,tied_to_bell=true':
+          appearance: 'links=7,tied_to_bell=true'
+        'links=8,tied_to_bell=true':
+          appearance: 'links=8,tied_to_bell=true'
+        'links=9,tied_to_bell=true':
+          appearance: 'links=9,tied_to_bell=true'
+        'links=10,tied_to_bell=true':
+          appearance: 'links=10,tied_to_bell=true'
+        'links=11,tied_to_bell=true':
+          appearance: 'links=11,tied_to_bell=true'
+        'links=12,tied_to_bell=true':
+          appearance: 'links=12,tied_to_bell=true'
+        'links=13,tied_to_bell=true':
+          appearance: 'links=13,tied_to_bell=true'
+        'links=14,tied_to_bell=true':
+          appearance: 'links=14,tied_to_bell=true'
+        'links=15,tied_to_bell=true':
+          appearance: 'links=15,tied_to_bell=true'
     loot:
       pools:
         - rolls: 1
@@ -424,10 +699,111 @@ blocks:
         fall: minecraft:block.wood.fall
     behavior:
       type: kaleidoscope_farmersdelight:rope_fence
-    state:
-      state: minecraft:barrier
-      entity_renderer:
-        item: show:kaleidoscope_farmersdelight/rope_fence
+    states:
+      properties:
+        links:
+          type: int
+          min: 0
+          max: 15
+          default: 0
+      appearances:
+        'links=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_0
+        'links=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_1
+        'links=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_2
+        'links=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_3
+        'links=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_4
+        'links=5':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_5
+        'links=6':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_6
+        'links=7':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_7
+        'links=8':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_8
+        'links=9':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_9
+        'links=10':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_10
+        'links=11':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_11
+        'links=12':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_12
+        'links=13':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_13
+        'links=14':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_14
+        'links=15':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence/links_15
+      variants:
+        'links=0':
+          appearance: 'links=0'
+        'links=1':
+          appearance: 'links=1'
+        'links=2':
+          appearance: 'links=2'
+        'links=3':
+          appearance: 'links=3'
+        'links=4':
+          appearance: 'links=4'
+        'links=5':
+          appearance: 'links=5'
+        'links=6':
+          appearance: 'links=6'
+        'links=7':
+          appearance: 'links=7'
+        'links=8':
+          appearance: 'links=8'
+        'links=9':
+          appearance: 'links=9'
+        'links=10':
+          appearance: 'links=10'
+        'links=11':
+          appearance: 'links=11'
+        'links=12':
+          appearance: 'links=12'
+        'links=13':
+          appearance: 'links=13'
+        'links=14':
+          appearance: 'links=14'
+        'links=15':
+          appearance: 'links=15'
     loot:
       pools:
         - rolls: 1
@@ -462,64 +838,147 @@ blocks:
         open:
           type: boolean
           default: false
+        in_wall:
+          type: boolean
+          default: false
       appearances:
-        'facing=north,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
-            yaw: 0
-        'facing=north,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
-            yaw: 0
-        'facing=east,open=false':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
-            yaw: 90
-        'facing=east,open=true':
-          state: minecraft:barrier
-          entity_renderer:
-            item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
-            yaw: 90
-        'facing=south,open=false':
+        'facing=north,open=false,in_wall=false':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
             yaw: 180
-        'facing=south,open=true':
-          state: minecraft:barrier
+        'facing=north,open=true,in_wall=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
             yaw: 180
-        'facing=west,open=false':
+        'facing=east,open=false,in_wall=false':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
             yaw: 270
-        'facing=west,open=true':
-          state: minecraft:barrier
+        'facing=east,open=true,in_wall=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
             yaw: 270
+        'facing=south,open=false,in_wall=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
+            yaw: 0
+        'facing=south,open=true,in_wall=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
+            yaw: 0
+        'facing=west,open=false,in_wall=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
+            yaw: 90
+        'facing=west,open=true,in_wall=false':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
+            yaw: 90
+        'facing=north,open=false,in_wall=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed
+            yaw: 180
+        'facing=north,open=true,in_wall=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open
+            yaw: 180
+        'facing=east,open=false,in_wall=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed
+            yaw: 270
+        'facing=east,open=true,in_wall=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open
+            yaw: 270
+        'facing=south,open=false,in_wall=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed
+            yaw: 0
+        'facing=south,open=true,in_wall=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open
+            yaw: 0
+        'facing=west,open=false,in_wall=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed
+            yaw: 90
+        'facing=west,open=true,in_wall=true':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open
+            yaw: 90
       variants:
-        'facing=north,open=false':
-          appearance: 'facing=north,open=false'
-        'facing=north,open=true':
-          appearance: 'facing=north,open=true'
-        'facing=east,open=false':
-          appearance: 'facing=east,open=false'
-        'facing=east,open=true':
-          appearance: 'facing=east,open=true'
-        'facing=south,open=false':
-          appearance: 'facing=south,open=false'
-        'facing=south,open=true':
-          appearance: 'facing=south,open=true'
-        'facing=west,open=false':
-          appearance: 'facing=west,open=false'
-        'facing=west,open=true':
-          appearance: 'facing=west,open=true'
+        'facing=north,open=false,in_wall=false':
+          appearance: 'facing=north,open=false,in_wall=false'
+        'facing=north,open=true,in_wall=false':
+          appearance: 'facing=north,open=true,in_wall=false'
+        'facing=east,open=false,in_wall=false':
+          appearance: 'facing=east,open=false,in_wall=false'
+        'facing=east,open=true,in_wall=false':
+          appearance: 'facing=east,open=true,in_wall=false'
+        'facing=south,open=false,in_wall=false':
+          appearance: 'facing=south,open=false,in_wall=false'
+        'facing=south,open=true,in_wall=false':
+          appearance: 'facing=south,open=true,in_wall=false'
+        'facing=west,open=false,in_wall=false':
+          appearance: 'facing=west,open=false,in_wall=false'
+        'facing=west,open=true,in_wall=false':
+          appearance: 'facing=west,open=true,in_wall=false'
+        'facing=north,open=false,in_wall=true':
+          appearance: 'facing=north,open=false,in_wall=true'
+        'facing=north,open=true,in_wall=true':
+          appearance: 'facing=north,open=true,in_wall=true'
+        'facing=east,open=false,in_wall=true':
+          appearance: 'facing=east,open=false,in_wall=true'
+        'facing=east,open=true,in_wall=true':
+          appearance: 'facing=east,open=true,in_wall=true'
+        'facing=south,open=false,in_wall=true':
+          appearance: 'facing=south,open=false,in_wall=true'
+        'facing=south,open=true,in_wall=true':
+          appearance: 'facing=south,open=true,in_wall=true'
+        'facing=west,open=false,in_wall=true':
+          appearance: 'facing=west,open=false,in_wall=true'
+        'facing=west,open=true,in_wall=true':
+          appearance: 'facing=west,open=true,in_wall=true'
     loot:
       pools:
         - rolls: 1
@@ -747,9 +1206,7 @@ blocks:
       pools:
         - rolls: 1
           conditions:
-            - type: match_block_property
-              properties:
-                part: foot
+            - type: survives_explosion
           entries:
             - type: item
               item: kaleidoscope_farmersdelight:full_tatami_mat

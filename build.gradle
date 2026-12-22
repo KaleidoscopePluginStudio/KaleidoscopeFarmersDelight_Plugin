@@ -1,7 +1,7 @@
 plugins { id 'java' }
 
 group = 'ict.minesunshineone'
-version = providers.gradleProperty('version').orElse('26.12.21').get()
+version = providers.gradleProperty('version').orElse('26.12.22').get()
 
 repositories {
     mavenLocal()
@@ -17,9 +17,9 @@ repositories {
     }
 }
 
-def craftEngineVersion = providers.gradleProperty('craftEngineVersion').orElse('26.11').get()
-def kaleidoscopeLibVersion = providers.gradleProperty('kaleidoscopeLibVersion').orElse('26.12.21').get()
-def kaleidoscopeCookeryVersion = providers.gradleProperty('kaleidoscopeCookeryVersion').orElse('26.12.21').get()
+def craftEngineVersion = providers.gradleProperty('craftEngineVersion').orElse('26.12').get()
+def kaleidoscopeLibVersion = providers.gradleProperty('kaleidoscopeLibVersion').orElse('26.12.22').get()
+def kaleidoscopeCookeryVersion = providers.gradleProperty('kaleidoscopeCookeryVersion').orElse('26.12.22').get()
 def serverDir = providers.gradleProperty('serverDir').orElse(providers.environmentVariable('KALEIDOSCOPE_SERVER_DIR'))
 def serverHome = file(serverDir.orElse('local-server').get())
 def detectServerJar = { File home ->
@@ -96,7 +96,7 @@ tasks.named('compileCompatJava') {
     doFirst {
         if (!serverDir.isPresent() || !new File(serverHome, 'plugins/CraftEngine/libs').isDirectory()
                 || nativeRuntimeFile == null || !nativeRuntimeFile.isFile()) {
-            throw new GradleException('Set -PserverDir to an initialized 26.3 server directory with CraftEngine 26.11.')
+            throw new GradleException('Set -PserverDir to an initialized 26.3 server directory with CraftEngine 26.12.')
         }
     }
 }
@@ -118,6 +118,64 @@ def bundleCraftEnginePack = tasks.register('bundleCraftEnginePack', Zip) {
     archiveFileName = 'pack.zip'
     preserveFileTimestamps = false
     reproducibleFileOrder = true
+}
+
+// Bake the four arms into the post in item-display space. A single display can then
+// replace a whole connected multipart block, including its optional bell tie.
+def sourceModels = layout.projectDirectory.dir('pack/resourcepack/assets/kaleidoscope_farmersdelight/models/block')
+def bakedModels = layout.buildDirectory.dir('generated/connected')
+def bakeRopes = tasks.register('bakeConnectedRopes') {
+    inputs.files(sourceModels.asFileTree.matching { include 'rope*.json' })
+    outputs.dir(bakedModels)
+    doLast {
+        def read = { name -> new groovy.json.JsonSlurper().parse(sourceModels.file(name + '.json').asFile, 'UTF-8') }
+        def target = bakedModels.get().asFile
+        target.mkdirs()
+        for (String name : ['rope', 'rope_fence']) {
+            def post = read(name + '_post')
+            def arms = (0..3).collect { side ->
+                def arm = read(name + (side < 2 ? '_side' : '_side_alt')).elements.first()
+                // The previous displays used yaw 180 for NS and 270 for EW. The source
+                // sides are zero-thickness vertical quads with explicit east/west UVs.
+                assert arm.from[0] == 8 && arm.to[0] == 8 && arm.faces.keySet() == ['east', 'west'] as Set
+                assert !arm.rotation?.angle
+                arm.remove('rotation')
+                def lo = arm.from, hi = arm.to
+                if (side % 2 == 0) {
+                    arm.from = [8, lo[1], 16 - hi[2]]
+                    arm.to = [8, hi[1], 16 - lo[2]]
+                    arm.faces = [west: arm.faces.east, east: arm.faces.west]
+                } else {
+                    arm.from = [lo[2], lo[1], 8]
+                    arm.to = [hi[2], hi[1], 8]
+                    arm.faces = [north: arm.faces.east, south: arm.faces.west]
+                }
+                arm
+            }
+            for (int mask = 0; mask < (name == 'rope' ? 32 : 16); mask++) {
+                def parts = new ArrayList(post.elements)
+                if ((mask & 16) != 0) parts.addAll(read('rope_bell_tie').elements)
+                for (int side = 0; side < 4; side++) {
+                    if ((mask & (1 << side)) != 0) parts.add(arms[side])
+                }
+                def model = new LinkedHashMap(post)
+                model.elements = parts
+                new File(target, "${name}_${mask}.json").setText(groovy.json.JsonOutput.toJson(model) + '\n', 'UTF-8')
+            }
+        }
+    }
+}
+
+if (includeResourcePack) {
+    bundleCraftEnginePack.configure {
+        from(bakeRopes) { into 'resourcepack/assets/kaleidoscope_farmersdelight/models/block/connected' }
+    }
+}
+
+tasks.named('test') {
+    dependsOn bakeRopes
+    inputs.dir(bakedModels)
+    inputs.dir('pack/configuration')
 }
 
 processResources {

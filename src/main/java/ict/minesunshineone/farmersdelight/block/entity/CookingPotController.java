@@ -10,6 +10,7 @@ import net.kaleidoscope.lib.compat.GameRuleCompat;
 import net.kaleidoscope.lib.item.Items;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.BlockEntityController;
@@ -75,18 +76,32 @@ public final class CookingPotController extends BlockEntityController implements
         return false;
     }
 
+    private static ItemStack icon(String name, String label) {
+        ItemStack item = Items.create("show:" + FarmersDelightIds.NAMESPACE + "/pot_ui/" + name, 1);
+        return decorate(item == null ? new ItemStack(Material.LIGHT_GRAY_STAINED_GLASS_PANE) : item, label);
+    }
+
+    private static ItemStack tile(Material material) {
+        return decorate(new ItemStack(material), "");
+    }
+
+    private static ItemStack decorate(ItemStack item, String label) {
+        ItemMeta meta = item.getItemMeta();
+        if (label.isEmpty()) meta.setHideTooltip(true);
+        else meta.itemName(Component.text(label, NamedTextColor.WHITE));
+        item.setItemMeta(meta);
+        return item;
+    }
+
     private void fillDecorations() {
-        ItemStack pane = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
-        ItemMeta meta = pane.getItemMeta();
-        if (meta != null) {
-            meta.displayName(Component.text(" "));
-            pane.setItemMeta(meta);
-        }
+        ItemStack border = tile(Material.BLACK_STAINED_GLASS_PANE);
+        ItemStack divider = tile(Material.GRAY_STAINED_GLASS_PANE);
         for (int i = 0; i < 27; i++) {
-            if (!isInteractiveSlot(i) && i != SLOT_PROGRESS) {
-                this.inventory.setItem(i, pane);
-            }
+            if (!isInteractiveSlot(i) && i != SLOT_PROGRESS) this.inventory.setItem(i, i % 9 == 4 ? divider : border);
         }
+        this.inventory.setItem(6, icon("pot", "↓ 锅内菜肴"));
+        this.inventory.setItem(7, icon("served", "↓ 取出成品"));
+        this.inventory.setItem(25, icon("bowl", "← 盛菜容器"));
     }
 
     private World world() {
@@ -355,21 +370,19 @@ public final class CookingPotController extends BlockEntityController implements
 
     public void updateIndicator() {
         boolean heated = this.blockEntity.world != null && isHeated();
-        ItemStack icon = new ItemStack(heated ? Material.BLAZE_POWDER : Material.CAMPFIRE);
+        int pct = Math.round(progress() * 100f);
+        ItemStack icon = icon(heated ? "heat" : "cold",
+                !heated ? "未加热" : pct == 0 ? "已加热" : "烹煮中  " + pct + "%");
         ItemMeta meta = icon.getItemMeta();
-        if (meta != null) {
-            int pct = Math.round(progress() * 100f);
-            meta.displayName(Component.text(heated ? "加热中 · 烹煮进度 " + pct + "%" : "未加热（下方需放置炉灶/营火）",
-                    heated ? NamedTextColor.GOLD : NamedTextColor.GRAY));
-            List<Component> lore = new ArrayList<>();
-            if (!this.mealContainer.isEmpty()) {
-                lore.add(Component.text("盛菜容器：" + this.mealContainer, NamedTextColor.YELLOW));
-                lore.add(Component.text("在下方容器槽放入碗/瓶，或手持容器右键厨锅", NamedTextColor.GRAY));
-            } else {
-                lore.add(Component.text("左侧 6 格放入食材，右侧取出成品", NamedTextColor.GRAY));
-            }
-            meta.lore(lore);
-            icon.setItemMeta(meta);
+        String hint = !heated ? "在锅下放置点燃的炉灶或营火" : this.mealContainer.isEmpty()
+                ? "左侧放入食材，右侧取出成品" : "把碗或瓶放在菜肴下方";
+        meta.lore(List.of(Component.text(hint, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)));
+        icon.setItemMeta(meta);
+        int filled = heated ? Math.round(progress() * 5f) : 0;
+        for (int i = 0; i < 5; i++) {
+            Material shade = i < filled ? Material.WHITE_STAINED_GLASS_PANE : Material.GRAY_STAINED_GLASS_PANE;
+            ItemStack old = this.inventory.getItem(19 + i);
+            if (old == null || old.getType() != shade) this.inventory.setItem(19 + i, tile(shade));
         }
         this.inventory.setItem(SLOT_PROGRESS, icon);
     }

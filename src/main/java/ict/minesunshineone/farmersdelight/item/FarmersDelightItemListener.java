@@ -207,14 +207,14 @@ public final class FarmersDelightItemListener implements Listener {
         }
 
         // Backstabbing enchantment bonus damage when striking from behind target's look vector
-        if (!EnchantmentSettings.enabled("kaleidoscope_farmersdelight:backstabbing")) return;
+        if (!FarmersDelightIds.KNIFE_SET.contains(id) || !EnchantmentSettings.enabled("kaleidoscope_farmersdelight:backstabbing")) return;
         int level = backstabbingLevel(weapon);
         if (level > 0) {
-            Vector targetLook = target.getLocation().getDirection().setY(0).normalize();
-            Vector attackDir = target.getLocation().toVector().subtract(attacker.getLocation().toVector()).setY(0).normalize();
+            Vector targetLook = target.getLocation().getDirection();
+            Vector attackDir = target.getLocation().toVector().subtract(attacker.getLocation().toVector()).normalize().setY(0);
             if (targetLook.dot(attackDir) > 0.5) {
                 double bonusPerLevel = this.plugin.getConfig().getDouble("passives.backstabbing-bonus-per-level", 0.40);
-                event.setDamage(event.getDamage() * (1.0 + level * bonusPerLevel));
+                event.setDamage(event.getDamage() * (1.0 + bonusPerLevel * (1.0 + (level - 1) * 0.5)));
                 target.getWorld().playSound(target.getLocation(), Sound.ENTITY_PLAYER_ATTACK_CRIT, SoundCategory.PLAYERS, 1.0f, 1.2f);
             }
         }

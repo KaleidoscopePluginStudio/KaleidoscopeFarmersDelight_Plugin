@@ -4,6 +4,7 @@ import ict.minesunshineone.farmersdelight.block.CanvasSignListener;
 import ict.minesunshineone.farmersdelight.block.behavior.BasketBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.BuildingBehaviors;
 import ict.minesunshineone.farmersdelight.block.behavior.CabinetBehavior;
+import ict.minesunshineone.farmersdelight.block.behavior.CabinetDoorProperty;
 import ict.minesunshineone.farmersdelight.block.behavior.CookingPotBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.CuttingBoardBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.FdCropBehaviors;
@@ -37,7 +38,7 @@ import net.momirealms.craftengine.core.util.Key;
 
 /**
  * Kaleidoscope: Farmer's Delight (森罗物语：农夫乐事)
- * Built on kaleidoscope-lib (API 14) + CraftEngine 26.11 with full bidirectional KaleidoscopeCookery interoperability.
+ * Built on kaleidoscope-lib (API 14) + CraftEngine 26.12 with full bidirectional KaleidoscopeCookery interoperability.
  */
 public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
     private FarmersDelightEffects effects;
@@ -117,6 +118,15 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
     }
 
     @Override
+    protected boolean executeCommand(org.bukkit.command.CommandSender sender, String label, String[] args) {
+        if (args.length == 1 && "migration-export".equalsIgnoreCase(args[0])) {
+            ict.minesunshineone.farmersdelight.migration.MigrationCatalog.export(this, sender);
+            return true;
+        }
+        return super.executeCommand(sender, label, args);
+    }
+
+    @Override
     public void onEnable() {
         super.onEnable();
         if (!isEnabled()) return;
@@ -163,6 +173,7 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
     }
 
     private void registerBlockBehaviorsAndCrops() {
+        CabinetDoorProperty.register();
         // Workstations & storage
         BlockBehaviors.register(Key.of(FarmersDelightIds.STOVE), (block, cfg) -> new StoveBehavior(block, this));
         BlockBehaviors.register(Key.of(FarmersDelightIds.COOKING_POT), (block, cfg) -> new CookingPotBehavior(block, this));
@@ -178,7 +189,7 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
         // Building & utility
         BlockBehaviors.register(Key.of(FarmersDelightIds.ROPE), (block, cfg) -> new BuildingBehaviors.RopeBehavior(block));
         BlockBehaviors.register(Key.of(FarmersDelightIds.SAFETY_NET), (block, cfg) -> new BuildingBehaviors.SimpleBehavior(block));
-        BlockBehaviors.register(Key.of(FarmersDelightIds.ROPE_FENCE), (block, cfg) -> new BuildingBehaviors.SimpleBehavior(block));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.ROPE_FENCE), (block, cfg) -> new BuildingBehaviors.RopeFenceBehavior(block));
         BlockBehaviors.register(Key.of(FarmersDelightIds.ROPE_FENCE_GATE), (block, cfg) -> new BuildingBehaviors.RopeFenceGateBehavior(block));
         BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":bale"), (block, cfg) -> new BuildingBehaviors.SimpleBehavior(block));
         BlockBehaviors.register(Key.of(FarmersDelightIds.FULL_TATAMI_MAT), (block, cfg) -> new BuildingBehaviors.FullTatamiMatBehavior(block));
@@ -219,10 +230,18 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
 
         // Custom shapes for compact blocks & crops
         manage(ClientShapes.instance().register(this,
+                BuildingBehaviors.RopeBehavior.class,
+                BuildingBehaviors.RopeFenceBehavior.class,
+                BuildingBehaviors.RopeFenceGateBehavior.class,
+                BuildingBehaviors.FullTatamiMatBehavior.class,
                 FdCropBehaviors.StandardCropBehavior.class,
                 FdCropBehaviors.BuddingTomatoBehavior.class,
                 FdCropBehaviors.TomatoVineBehavior.class,
                 FdCropBehaviors.RiceCropBehavior.class));
+        registerFixedBlockShape(new BuildingBehaviors.ConnectedShape(false));
+        registerFixedBlockShape(new BuildingBehaviors.ConnectedShape(true));
+        registerFixedBlockShape(new BuildingBehaviors.GateShape());
+        registerBlockShape(FarmersDelightIds.FULL_TATAMI_MAT, state -> new double[][]{{0, 0, 0, 16, 1, 16}}, true);
         registerBlockShape(FarmersDelightIds.CUTTING_BOARD, state -> new double[][]{{1, 0, 1, 15, 1, 15}}, true);
         registerBlockShape(FarmersDelightIds.SKILLET, state -> new double[][]{{1, 0, 1, 15, 4, 15}}, true);
         registerBlockShape(FarmersDelightIds.COOKING_POT, state -> new double[][]{{2, 0, 2, 14, 10, 14}}, true);
@@ -252,6 +271,16 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
                 new SourceFeatureDecoration.Profile(FarmersDelightIds.NAMESPACE + ":red_mushroom_colony", "VEGETAL_DECORATION", 8)
         ), features().bind("wild-crop-worldgen")));
         pm.registerEvents(wildCrops, this);
+        if (features().enabled("village-compost")) {
+            try {
+                var villages = (org.bukkit.event.Listener) Class.forName("ict.minesunshineone.farmersdelight.world.VillageCompost")
+                        .getConstructor().newInstance();
+                manage((AutoCloseable) villages);
+                pm.registerEvents(villages, this);
+            } catch (ReflectiveOperationException | LinkageError error) {
+                throw new IllegalStateException("Village compost integration unavailable", error);
+            }
+        }
     }
 
     private void registerInteropAndHud() {

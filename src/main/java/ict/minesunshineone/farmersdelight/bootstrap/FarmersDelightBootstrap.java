@@ -14,5 +14,6 @@ public final class FarmersDelightBootstrap implements PluginBootstrap {
             throw new IllegalStateException("请先更新 KaleidoscopeCookeryPlugin（需要 kaleidoscope-lib API >= 14）", missingApi);
         }
         SourceDataBootstrap.register(context, "enchantment-data.zip", "enchantments");
+        SourceDataBootstrap.register(context, "village-data.zip", "village");
     }
 }
