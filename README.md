@@ -19,4 +19,4 @@
 - `config.yml` 的 `features.knife-scavenging` 同时控制草/灌木稻草掉落以及猪、疣猪、鸡、牛的刀具战利品。
 - `kaleidoscope_farmersdelight:backstabbing` 遵循厨房核心的 `features.custom-enchantments` 与 `enchantments.yml` 快照；关闭后保留已有附魔数据，但不再产生背刺加成。
 - 厨锅 GUI 禁止 shift-click、数字键换位、副手换位和双击收集写入受控槽位；请使用普通点击放入食材和合法容器。
-- 当前本地目录尚未绑定已存在的公开 GitHub 仓库；发布前必须先创建并推送 `KaleidoscopeFarmersDelight_Plugin`，再将根仓库接入为正式子模块。
+- 本模块已发布到公开仓库 `KaleidoscopeFarmersDelight_Plugin`；根仓库通过正式 Git submodule 接入。
