@@ -1,0 +1,514 @@
+kaleidoscope_farmersdelight:cooking_pot_recipes:
+  kaleidoscope_farmersdelight:cooking/apple_cider:
+    ingredients:
+      -
+        - minecraft:apple
+      -
+        - minecraft:apple
+      -
+        - minecraft:sugar
+    result: kaleidoscope_farmersdelight:apple_cider
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: drinks
+    container: minecraft:glass_bottle
+  kaleidoscope_farmersdelight:cooking/baked_cod_stew:
+    ingredients:
+      -
+        - minecraft:cod
+        - kaleidoscope_farmersdelight:cod_slice
+      -
+        - minecraft:potato
+      -
+        - minecraft:egg
+      -
+        - kaleidoscope_farmersdelight:tomato
+    result: kaleidoscope_farmersdelight:baked_cod_stew
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/beef_stew:
+    ingredients:
+      -
+        - minecraft:beef
+        - kaleidoscope_farmersdelight:minced_beef
+      -
+        - minecraft:carrot
+      -
+        - minecraft:potato
+    result: kaleidoscope_farmersdelight:beef_stew
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/beetroot_soup:
+    ingredients:
+      -
+        - minecraft:beetroot
+      -
+        - minecraft:beetroot
+      -
+        - minecraft:beetroot
+    result: minecraft:beetroot_soup
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/bone_broth:
+    ingredients:
+      -
+        - minecraft:bone
+      -
+        - minecraft:glow_berries
+        - minecraft:brown_mushroom
+        - minecraft:red_mushroom
+        - minecraft:hanging_roots
+        - minecraft:glow_lichen
+    result: kaleidoscope_farmersdelight:bone_broth
+    count: 1
+    time: 200
+    experience: 0.35
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/cabbage_rolls:
+    ingredients:
+      -
+        - kaleidoscope_farmersdelight:cabbage
+        - kaleidoscope_farmersdelight:cabbage_leaf
+      -
+        - minecraft:beef
+        - minecraft:porkchop
+        - minecraft:chicken
+        - minecraft:mutton
+        - kaleidoscope_farmersdelight:minced_beef
+        - kaleidoscope_farmersdelight:bacon
+        - kaleidoscope_farmersdelight:chicken_cuts
+        - kaleidoscope_farmersdelight:mutton_chops
+        - kaleidoscope_farmersdelight:ham
+        - minecraft:cod
+        - minecraft:salmon
+        - minecraft:tropical_fish
+        - kaleidoscope_farmersdelight:cod_slice
+        - kaleidoscope_farmersdelight:salmon_slice
+        - minecraft:carrot
+        - minecraft:potato
+        - minecraft:beetroot
+        - kaleidoscope_farmersdelight:tomato
+        - kaleidoscope_farmersdelight:onion
+        - kaleidoscope_farmersdelight:cabbage
+        - kaleidoscope_farmersdelight:cabbage_leaf
+        - minecraft:brown_mushroom
+        - minecraft:red_mushroom
+    result: kaleidoscope_farmersdelight:cabbage_rolls
+    count: 1
+    time: 100
+    experience: 0.35
+    tab: meals
+  kaleidoscope_farmersdelight:cooking/chicken_soup:
+    ingredients:
+      -
+        - minecraft:chicken
+        - kaleidoscope_farmersdelight:chicken_cuts
+      -
+        - minecraft:carrot
+      -
+        - kaleidoscope_farmersdelight:cabbage
+        - kaleidoscope_farmersdelight:cabbage_leaf
+      -
+        - minecraft:carrot
+        - minecraft:potato
+        - minecraft:beetroot
+        - kaleidoscope_farmersdelight:tomato
+        - kaleidoscope_farmersdelight:onion
+        - kaleidoscope_farmersdelight:cabbage
+        - kaleidoscope_farmersdelight:cabbage_leaf
+    result: kaleidoscope_farmersdelight:chicken_soup
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/cooked_rice:
+    ingredients:
+      -
+        - kaleidoscope_farmersdelight:rice
+    result: kaleidoscope_farmersdelight:cooked_rice
+    count: 1
+    time: 100
+    experience: 0.35
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/dog_food:
+    ingredients:
+      -
+        - minecraft:rotten_flesh
+      -
+        - minecraft:bone_meal
+      -
+        - minecraft:beef
+        - minecraft:porkchop
+        - minecraft:chicken
+        - minecraft:mutton
+        - kaleidoscope_farmersdelight:minced_beef
+        - kaleidoscope_farmersdelight:bacon
+        - kaleidoscope_farmersdelight:chicken_cuts
+        - kaleidoscope_farmersdelight:mutton_chops
+        - kaleidoscope_farmersdelight:ham
+      -
+        - kaleidoscope_farmersdelight:rice
+    result: kaleidoscope_farmersdelight:dog_food
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/dumplings:
+    ingredients:
+      -
+        - kaleidoscope_farmersdelight:wheat_dough
+      -
+        - kaleidoscope_farmersdelight:cabbage
+        - kaleidoscope_farmersdelight:cabbage_leaf
+      -
+        - kaleidoscope_farmersdelight:onion
+      -
+        - minecraft:chicken
+        - kaleidoscope_farmersdelight:chicken_cuts
+        - minecraft:porkchop
+        - kaleidoscope_farmersdelight:bacon
+        - kaleidoscope_farmersdelight:ham
+        - minecraft:beef
+        - kaleidoscope_farmersdelight:minced_beef
+        - minecraft:brown_mushroom
+    result: kaleidoscope_farmersdelight:dumplings
+    count: 2
+    time: 200
+    experience: 1.0
+    tab: meals
+  kaleidoscope_farmersdelight:cooking/fish_stew:
+    ingredients:
+      -
+        - minecraft:cod
+        - minecraft:salmon
+        - minecraft:tropical_fish
+        - kaleidoscope_farmersdelight:cod_slice
+        - kaleidoscope_farmersdelight:salmon_slice
+      -
+        - kaleidoscope_farmersdelight:tomato_sauce
+      -
+        - kaleidoscope_farmersdelight:onion
+    result: kaleidoscope_farmersdelight:fish_stew
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/fried_rice:
+    ingredients:
+      -
+        - kaleidoscope_farmersdelight:rice
+      -
+        - minecraft:egg
+      -
+        - minecraft:carrot
+      -
+        - kaleidoscope_farmersdelight:onion
+    result: kaleidoscope_farmersdelight:fried_rice
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/glow_berry_custard:
+    ingredients:
+      -
+        - minecraft:glow_berries
+      -
+        - minecraft:milk_bucket
+        - kaleidoscope_farmersdelight:milk_bottle
+      -
+        - minecraft:egg
+      -
+        - minecraft:sugar
+    result: kaleidoscope_farmersdelight:glow_berry_custard
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:glass_bottle
+  kaleidoscope_farmersdelight:cooking/hot_cocoa:
+    ingredients:
+      -
+        - minecraft:milk_bucket
+        - kaleidoscope_farmersdelight:milk_bottle
+      -
+        - minecraft:sugar
+      -
+        - minecraft:cocoa_beans
+      -
+        - minecraft:cocoa_beans
+    result: kaleidoscope_farmersdelight:hot_cocoa
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: drinks
+    container: minecraft:glass_bottle
+  kaleidoscope_farmersdelight:cooking/mushroom_rice:
+    ingredients:
+      -
+        - minecraft:brown_mushroom
+      -
+        - minecraft:red_mushroom
+      -
+        - kaleidoscope_farmersdelight:rice
+      -
+        - minecraft:carrot
+        - minecraft:potato
+    result: kaleidoscope_farmersdelight:mushroom_rice
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/mushroom_stew:
+    ingredients:
+      -
+        - minecraft:brown_mushroom
+      -
+        - minecraft:red_mushroom
+    result: minecraft:mushroom_stew
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/noodle_soup:
+    ingredients:
+      -
+        - kaleidoscope_farmersdelight:raw_pasta
+      -
+        - minecraft:egg
+      -
+        - minecraft:dried_kelp
+      -
+        - minecraft:porkchop
+        - kaleidoscope_farmersdelight:bacon
+        - kaleidoscope_farmersdelight:ham
+    result: kaleidoscope_farmersdelight:noodle_soup
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/onion_soup:
+    ingredients:
+      -
+        - kaleidoscope_farmersdelight:onion
+      -
+        - kaleidoscope_farmersdelight:onion
+      -
+        - minecraft:bread
+      -
+        - minecraft:milk_bucket
+        - kaleidoscope_farmersdelight:milk_bottle
+    result: kaleidoscope_farmersdelight:onion_soup
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/pasta_with_meatballs:
+    ingredients:
+      -
+        - kaleidoscope_farmersdelight:minced_beef
+      -
+        - kaleidoscope_farmersdelight:raw_pasta
+      -
+        - kaleidoscope_farmersdelight:tomato_sauce
+    result: kaleidoscope_farmersdelight:pasta_with_meatballs
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/pasta_with_mutton_chop:
+    ingredients:
+      -
+        - minecraft:mutton
+        - kaleidoscope_farmersdelight:mutton_chops
+      -
+        - kaleidoscope_farmersdelight:raw_pasta
+      -
+        - kaleidoscope_farmersdelight:tomato_sauce
+    result: kaleidoscope_farmersdelight:pasta_with_mutton_chop
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/pumpkin_soup:
+    ingredients:
+      -
+        - kaleidoscope_farmersdelight:pumpkin_slice
+      -
+        - kaleidoscope_farmersdelight:cabbage
+        - kaleidoscope_farmersdelight:cabbage_leaf
+      -
+        - minecraft:porkchop
+        - kaleidoscope_farmersdelight:bacon
+        - kaleidoscope_farmersdelight:ham
+      -
+        - minecraft:milk_bucket
+        - kaleidoscope_farmersdelight:milk_bottle
+    result: kaleidoscope_farmersdelight:pumpkin_soup
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/rabbit_stew:
+    ingredients:
+      -
+        - minecraft:potato
+      -
+        - minecraft:rabbit
+      -
+        - minecraft:carrot
+      -
+        - minecraft:brown_mushroom
+        - minecraft:red_mushroom
+    result: minecraft:rabbit_stew
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/ratatouille:
+    ingredients:
+      -
+        - kaleidoscope_farmersdelight:tomato
+      -
+        - kaleidoscope_farmersdelight:onion
+      -
+        - minecraft:beetroot
+      -
+        - minecraft:carrot
+        - minecraft:potato
+        - minecraft:beetroot
+        - kaleidoscope_farmersdelight:tomato
+        - kaleidoscope_farmersdelight:onion
+        - kaleidoscope_farmersdelight:cabbage
+        - kaleidoscope_farmersdelight:cabbage_leaf
+    result: kaleidoscope_farmersdelight:ratatouille
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/squid_ink_pasta:
+    ingredients:
+      -
+        - minecraft:cod
+        - minecraft:salmon
+        - minecraft:tropical_fish
+        - kaleidoscope_farmersdelight:cod_slice
+        - kaleidoscope_farmersdelight:salmon_slice
+      -
+        - kaleidoscope_farmersdelight:raw_pasta
+      -
+        - kaleidoscope_farmersdelight:tomato
+      -
+        - minecraft:ink_sac
+    result: kaleidoscope_farmersdelight:squid_ink_pasta
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/stuffed_pumpkin_block:
+    ingredients:
+      -
+        - kaleidoscope_farmersdelight:rice
+      -
+        - kaleidoscope_farmersdelight:onion
+      -
+        - minecraft:brown_mushroom
+      -
+        - minecraft:potato
+      -
+        - minecraft:sweet_berries
+        - minecraft:glow_berries
+      -
+        - minecraft:carrot
+        - minecraft:potato
+        - minecraft:beetroot
+        - kaleidoscope_farmersdelight:tomato
+        - kaleidoscope_farmersdelight:onion
+        - kaleidoscope_farmersdelight:cabbage
+        - kaleidoscope_farmersdelight:cabbage_leaf
+    result: kaleidoscope_farmersdelight:stuffed_pumpkin_block
+    count: 1
+    time: 400
+    experience: 2.0
+    tab: meals
+    container: minecraft:pumpkin
+  kaleidoscope_farmersdelight:cooking/tomato_sauce:
+    ingredients:
+      -
+        - kaleidoscope_farmersdelight:tomato
+      -
+        - kaleidoscope_farmersdelight:tomato
+    result: kaleidoscope_farmersdelight:tomato_sauce
+    count: 1
+    time: 100
+    experience: 0.35
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/vegetable_noodles:
+    ingredients:
+      -
+        - minecraft:carrot
+      -
+        - minecraft:brown_mushroom
+        - minecraft:red_mushroom
+      -
+        - kaleidoscope_farmersdelight:raw_pasta
+      -
+        - kaleidoscope_farmersdelight:cabbage
+        - kaleidoscope_farmersdelight:cabbage_leaf
+      -
+        - minecraft:carrot
+        - minecraft:potato
+        - minecraft:beetroot
+        - kaleidoscope_farmersdelight:tomato
+        - kaleidoscope_farmersdelight:onion
+        - kaleidoscope_farmersdelight:cabbage
+        - kaleidoscope_farmersdelight:cabbage_leaf
+    result: kaleidoscope_farmersdelight:vegetable_noodles
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl
+  kaleidoscope_farmersdelight:cooking/vegetable_soup:
+    ingredients:
+      -
+        - minecraft:carrot
+      -
+        - minecraft:potato
+      -
+        - minecraft:beetroot
+      -
+        - kaleidoscope_farmersdelight:cabbage
+        - kaleidoscope_farmersdelight:cabbage_leaf
+    result: kaleidoscope_farmersdelight:vegetable_soup
+    count: 1
+    time: 200
+    experience: 1.0
+    tab: meals
+    container: minecraft:bowl

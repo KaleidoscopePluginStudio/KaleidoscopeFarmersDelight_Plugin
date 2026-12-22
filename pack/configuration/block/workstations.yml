@@ -1,0 +1,1920 @@
+blocks:
+  kaleidoscope_farmersdelight:stove:
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:stove
+      tags:
+        - minecraft:mineable/pickaxe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:stove
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        lit:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,lit=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/stove/off
+            yaw: 0
+        'facing=north,lit=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/stove/on
+            yaw: 0
+        'facing=east,lit=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/stove/off
+            yaw: 90
+        'facing=east,lit=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/stove/on
+            yaw: 90
+        'facing=south,lit=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/stove/off
+            yaw: 180
+        'facing=south,lit=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/stove/on
+            yaw: 180
+        'facing=west,lit=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/stove/off
+            yaw: 270
+        'facing=west,lit=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/stove/on
+            yaw: 270
+      variants:
+        'facing=north,lit=false':
+          appearance: 'facing=north,lit=false'
+        'facing=north,lit=true':
+          appearance: 'facing=north,lit=true'
+          settings:
+            light_emission: 13
+        'facing=east,lit=false':
+          appearance: 'facing=east,lit=false'
+        'facing=east,lit=true':
+          appearance: 'facing=east,lit=true'
+          settings:
+            light_emission: 13
+        'facing=south,lit=false':
+          appearance: 'facing=south,lit=false'
+        'facing=south,lit=true':
+          appearance: 'facing=south,lit=true'
+          settings:
+            light_emission: 13
+        'facing=west,lit=false':
+          appearance: 'facing=west,lit=false'
+        'facing=west,lit=true':
+          appearance: 'facing=west,lit=true'
+          settings:
+            light_emission: 13
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:stove
+  kaleidoscope_farmersdelight:cooking_pot:
+    settings:
+      hardness: 0.5
+      resistance: 6.0
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:cooking_pot
+      tags:
+        - minecraft:mineable/pickaxe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.lantern.break
+        step: minecraft:block.lantern.step
+        place: minecraft:block.lantern.place
+        hit: minecraft:block.lantern.hit
+        fall: minecraft:block.lantern.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cooking_pot
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        support:
+          type: string
+          values:
+            - none
+            - tray
+            - handle
+          default: none
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,support=none,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/none
+            yaw: 0
+        'facing=north,support=none,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/none
+            yaw: 0
+        'facing=north,support=tray,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/tray
+            yaw: 0
+        'facing=north,support=tray,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/tray
+            yaw: 0
+        'facing=north,support=handle,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/handle
+            yaw: 0
+        'facing=north,support=handle,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/handle
+            yaw: 0
+        'facing=east,support=none,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/none
+            yaw: 90
+        'facing=east,support=none,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/none
+            yaw: 90
+        'facing=east,support=tray,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/tray
+            yaw: 90
+        'facing=east,support=tray,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/tray
+            yaw: 90
+        'facing=east,support=handle,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/handle
+            yaw: 90
+        'facing=east,support=handle,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/handle
+            yaw: 90
+        'facing=south,support=none,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/none
+            yaw: 180
+        'facing=south,support=none,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/none
+            yaw: 180
+        'facing=south,support=tray,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/tray
+            yaw: 180
+        'facing=south,support=tray,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/tray
+            yaw: 180
+        'facing=south,support=handle,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/handle
+            yaw: 180
+        'facing=south,support=handle,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/handle
+            yaw: 180
+        'facing=west,support=none,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/none
+            yaw: 270
+        'facing=west,support=none,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/none
+            yaw: 270
+        'facing=west,support=tray,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/tray
+            yaw: 270
+        'facing=west,support=tray,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/tray
+            yaw: 270
+        'facing=west,support=handle,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/handle
+            yaw: 270
+        'facing=west,support=handle,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cooking_pot/handle
+            yaw: 270
+      variants:
+        'facing=north,support=none,waterlogged=false':
+          appearance: 'facing=north,support=none,waterlogged=false'
+        'facing=north,support=none,waterlogged=true':
+          appearance: 'facing=north,support=none,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=north,support=tray,waterlogged=false':
+          appearance: 'facing=north,support=tray,waterlogged=false'
+        'facing=north,support=tray,waterlogged=true':
+          appearance: 'facing=north,support=tray,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=north,support=handle,waterlogged=false':
+          appearance: 'facing=north,support=handle,waterlogged=false'
+        'facing=north,support=handle,waterlogged=true':
+          appearance: 'facing=north,support=handle,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=east,support=none,waterlogged=false':
+          appearance: 'facing=east,support=none,waterlogged=false'
+        'facing=east,support=none,waterlogged=true':
+          appearance: 'facing=east,support=none,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=east,support=tray,waterlogged=false':
+          appearance: 'facing=east,support=tray,waterlogged=false'
+        'facing=east,support=tray,waterlogged=true':
+          appearance: 'facing=east,support=tray,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=east,support=handle,waterlogged=false':
+          appearance: 'facing=east,support=handle,waterlogged=false'
+        'facing=east,support=handle,waterlogged=true':
+          appearance: 'facing=east,support=handle,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=south,support=none,waterlogged=false':
+          appearance: 'facing=south,support=none,waterlogged=false'
+        'facing=south,support=none,waterlogged=true':
+          appearance: 'facing=south,support=none,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=south,support=tray,waterlogged=false':
+          appearance: 'facing=south,support=tray,waterlogged=false'
+        'facing=south,support=tray,waterlogged=true':
+          appearance: 'facing=south,support=tray,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=south,support=handle,waterlogged=false':
+          appearance: 'facing=south,support=handle,waterlogged=false'
+        'facing=south,support=handle,waterlogged=true':
+          appearance: 'facing=south,support=handle,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=west,support=none,waterlogged=false':
+          appearance: 'facing=west,support=none,waterlogged=false'
+        'facing=west,support=none,waterlogged=true':
+          appearance: 'facing=west,support=none,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=west,support=tray,waterlogged=false':
+          appearance: 'facing=west,support=tray,waterlogged=false'
+        'facing=west,support=tray,waterlogged=true':
+          appearance: 'facing=west,support=tray,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=west,support=handle,waterlogged=false':
+          appearance: 'facing=west,support=handle,waterlogged=false'
+        'facing=west,support=handle,waterlogged=true':
+          appearance: 'facing=west,support=handle,waterlogged=true'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:cooking_pot
+  kaleidoscope_farmersdelight:skillet:
+    settings:
+      hardness: 0.5
+      resistance: 6.0
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:skillet
+      tags:
+        - minecraft:mineable/pickaxe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.lantern.break
+        step: minecraft:block.lantern.step
+        place: minecraft:block.lantern.place
+        hit: minecraft:block.lantern.hit
+        fall: minecraft:block.lantern.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:skillet
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        support:
+          type: boolean
+          default: false
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,support=false,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/base
+            yaw: 0
+        'facing=north,support=false,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/base
+            yaw: 0
+        'facing=north,support=true,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/tray
+            yaw: 0
+        'facing=north,support=true,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/tray
+            yaw: 0
+        'facing=east,support=false,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/base
+            yaw: 90
+        'facing=east,support=false,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/base
+            yaw: 90
+        'facing=east,support=true,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/tray
+            yaw: 90
+        'facing=east,support=true,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/tray
+            yaw: 90
+        'facing=south,support=false,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/base
+            yaw: 180
+        'facing=south,support=false,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/base
+            yaw: 180
+        'facing=south,support=true,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/tray
+            yaw: 180
+        'facing=south,support=true,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/tray
+            yaw: 180
+        'facing=west,support=false,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/base
+            yaw: 270
+        'facing=west,support=false,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/base
+            yaw: 270
+        'facing=west,support=true,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/tray
+            yaw: 270
+        'facing=west,support=true,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/skillet/tray
+            yaw: 270
+      variants:
+        'facing=north,support=false,waterlogged=false':
+          appearance: 'facing=north,support=false,waterlogged=false'
+        'facing=north,support=false,waterlogged=true':
+          appearance: 'facing=north,support=false,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=north,support=true,waterlogged=false':
+          appearance: 'facing=north,support=true,waterlogged=false'
+        'facing=north,support=true,waterlogged=true':
+          appearance: 'facing=north,support=true,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=east,support=false,waterlogged=false':
+          appearance: 'facing=east,support=false,waterlogged=false'
+        'facing=east,support=false,waterlogged=true':
+          appearance: 'facing=east,support=false,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=east,support=true,waterlogged=false':
+          appearance: 'facing=east,support=true,waterlogged=false'
+        'facing=east,support=true,waterlogged=true':
+          appearance: 'facing=east,support=true,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=south,support=false,waterlogged=false':
+          appearance: 'facing=south,support=false,waterlogged=false'
+        'facing=south,support=false,waterlogged=true':
+          appearance: 'facing=south,support=false,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=south,support=true,waterlogged=false':
+          appearance: 'facing=south,support=true,waterlogged=false'
+        'facing=south,support=true,waterlogged=true':
+          appearance: 'facing=south,support=true,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=west,support=false,waterlogged=false':
+          appearance: 'facing=west,support=false,waterlogged=false'
+        'facing=west,support=false,waterlogged=true':
+          appearance: 'facing=west,support=false,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=west,support=true,waterlogged=false':
+          appearance: 'facing=west,support=true,waterlogged=false'
+        'facing=west,support=true,waterlogged=true':
+          appearance: 'facing=west,support=true,waterlogged=true'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:skillet
+  kaleidoscope_farmersdelight:cutting_board:
+    settings:
+      hardness: 2.0
+      resistance: 2.0
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:cutting_board
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cutting_board
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cutting_board
+            yaw: 0
+        'facing=north,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cutting_board
+            yaw: 0
+        'facing=east,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cutting_board
+            yaw: 90
+        'facing=east,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cutting_board
+            yaw: 90
+        'facing=south,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cutting_board
+            yaw: 180
+        'facing=south,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cutting_board
+            yaw: 180
+        'facing=west,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cutting_board
+            yaw: 270
+        'facing=west,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cutting_board
+            yaw: 270
+      variants:
+        'facing=north,waterlogged=false':
+          appearance: 'facing=north,waterlogged=false'
+        'facing=north,waterlogged=true':
+          appearance: 'facing=north,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=east,waterlogged=false':
+          appearance: 'facing=east,waterlogged=false'
+        'facing=east,waterlogged=true':
+          appearance: 'facing=east,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=south,waterlogged=false':
+          appearance: 'facing=south,waterlogged=false'
+        'facing=south,waterlogged=true':
+          appearance: 'facing=south,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=west,waterlogged=false':
+          appearance: 'facing=west,waterlogged=false'
+        'facing=west,waterlogged=true':
+          appearance: 'facing=west,waterlogged=true'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:cutting_board
+  kaleidoscope_farmersdelight:wooden_basket:
+    settings:
+      hardness: 1.5
+      resistance: 1.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:wooden_basket
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:basket
+    states:
+      properties:
+        facing:
+          type: 6-direction
+          default: up
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        'facing=up,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wooden_basket
+            pitch: 0
+            yaw: 0
+        'facing=up,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wooden_basket
+            pitch: 0
+            yaw: 0
+        'facing=down,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wooden_basket
+            pitch: 180
+            yaw: 0
+        'facing=down,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wooden_basket
+            pitch: 180
+            yaw: 0
+        'facing=north,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wooden_basket
+            pitch: 90
+            yaw: 0
+        'facing=north,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wooden_basket
+            pitch: 90
+            yaw: 0
+        'facing=south,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wooden_basket
+            pitch: 90
+            yaw: 180
+        'facing=south,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wooden_basket
+            pitch: 90
+            yaw: 180
+        'facing=east,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wooden_basket
+            pitch: 90
+            yaw: 90
+        'facing=east,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wooden_basket
+            pitch: 90
+            yaw: 90
+        'facing=west,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wooden_basket
+            pitch: 90
+            yaw: 270
+        'facing=west,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wooden_basket
+            pitch: 90
+            yaw: 270
+      variants:
+        'facing=up,waterlogged=false':
+          appearance: 'facing=up,waterlogged=false'
+        'facing=up,waterlogged=true':
+          appearance: 'facing=up,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=down,waterlogged=false':
+          appearance: 'facing=down,waterlogged=false'
+        'facing=down,waterlogged=true':
+          appearance: 'facing=down,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=north,waterlogged=false':
+          appearance: 'facing=north,waterlogged=false'
+        'facing=north,waterlogged=true':
+          appearance: 'facing=north,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=south,waterlogged=false':
+          appearance: 'facing=south,waterlogged=false'
+        'facing=south,waterlogged=true':
+          appearance: 'facing=south,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=east,waterlogged=false':
+          appearance: 'facing=east,waterlogged=false'
+        'facing=east,waterlogged=true':
+          appearance: 'facing=east,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=west,waterlogged=false':
+          appearance: 'facing=west,waterlogged=false'
+        'facing=west,waterlogged=true':
+          appearance: 'facing=west,waterlogged=true'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:wooden_basket
+  kaleidoscope_farmersdelight:bamboo_basket:
+    settings:
+      hardness: 1.5
+      resistance: 1.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:bamboo_basket
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.bamboo_wood.break
+        step: minecraft:block.bamboo_wood.step
+        place: minecraft:block.bamboo_wood.place
+        hit: minecraft:block.bamboo_wood.hit
+        fall: minecraft:block.bamboo_wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:basket
+    states:
+      properties:
+        facing:
+          type: 6-direction
+          default: up
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        'facing=up,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/bamboo_basket
+            pitch: 0
+            yaw: 0
+        'facing=up,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/bamboo_basket
+            pitch: 0
+            yaw: 0
+        'facing=down,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/bamboo_basket
+            pitch: 180
+            yaw: 0
+        'facing=down,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/bamboo_basket
+            pitch: 180
+            yaw: 0
+        'facing=north,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/bamboo_basket
+            pitch: 90
+            yaw: 0
+        'facing=north,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/bamboo_basket
+            pitch: 90
+            yaw: 0
+        'facing=south,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/bamboo_basket
+            pitch: 90
+            yaw: 180
+        'facing=south,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/bamboo_basket
+            pitch: 90
+            yaw: 180
+        'facing=east,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/bamboo_basket
+            pitch: 90
+            yaw: 90
+        'facing=east,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/bamboo_basket
+            pitch: 90
+            yaw: 90
+        'facing=west,waterlogged=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/bamboo_basket
+            pitch: 90
+            yaw: 270
+        'facing=west,waterlogged=true':
+          state: 'minecraft:barrier[waterlogged=true]'
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/bamboo_basket
+            pitch: 90
+            yaw: 270
+      variants:
+        'facing=up,waterlogged=false':
+          appearance: 'facing=up,waterlogged=false'
+        'facing=up,waterlogged=true':
+          appearance: 'facing=up,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=down,waterlogged=false':
+          appearance: 'facing=down,waterlogged=false'
+        'facing=down,waterlogged=true':
+          appearance: 'facing=down,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=north,waterlogged=false':
+          appearance: 'facing=north,waterlogged=false'
+        'facing=north,waterlogged=true':
+          appearance: 'facing=north,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=south,waterlogged=false':
+          appearance: 'facing=south,waterlogged=false'
+        'facing=south,waterlogged=true':
+          appearance: 'facing=south,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=east,waterlogged=false':
+          appearance: 'facing=east,waterlogged=false'
+        'facing=east,waterlogged=true':
+          appearance: 'facing=east,waterlogged=true'
+          settings:
+            fluid_state: water
+        'facing=west,waterlogged=false':
+          appearance: 'facing=west,waterlogged=false'
+        'facing=west,waterlogged=true':
+          appearance: 'facing=west,waterlogged=true'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:bamboo_basket
+  kaleidoscope_farmersdelight:oak_cabinet:
+    settings:
+      hardness: 2.5
+      resistance: 2.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:oak_cabinet
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cabinet
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/oak_closed
+            yaw: 0
+        'facing=north,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/oak_open
+            yaw: 0
+        'facing=east,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/oak_closed
+            yaw: 90
+        'facing=east,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/oak_open
+            yaw: 90
+        'facing=south,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/oak_closed
+            yaw: 180
+        'facing=south,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/oak_open
+            yaw: 180
+        'facing=west,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/oak_closed
+            yaw: 270
+        'facing=west,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/oak_open
+            yaw: 270
+      variants:
+        'facing=north,open=false':
+          appearance: 'facing=north,open=false'
+        'facing=north,open=true':
+          appearance: 'facing=north,open=true'
+        'facing=east,open=false':
+          appearance: 'facing=east,open=false'
+        'facing=east,open=true':
+          appearance: 'facing=east,open=true'
+        'facing=south,open=false':
+          appearance: 'facing=south,open=false'
+        'facing=south,open=true':
+          appearance: 'facing=south,open=true'
+        'facing=west,open=false':
+          appearance: 'facing=west,open=false'
+        'facing=west,open=true':
+          appearance: 'facing=west,open=true'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:oak_cabinet
+  kaleidoscope_farmersdelight:spruce_cabinet:
+    settings:
+      hardness: 2.5
+      resistance: 2.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:spruce_cabinet
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cabinet
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/spruce_closed
+            yaw: 0
+        'facing=north,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/spruce_open
+            yaw: 0
+        'facing=east,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/spruce_closed
+            yaw: 90
+        'facing=east,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/spruce_open
+            yaw: 90
+        'facing=south,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/spruce_closed
+            yaw: 180
+        'facing=south,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/spruce_open
+            yaw: 180
+        'facing=west,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/spruce_closed
+            yaw: 270
+        'facing=west,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/spruce_open
+            yaw: 270
+      variants:
+        'facing=north,open=false':
+          appearance: 'facing=north,open=false'
+        'facing=north,open=true':
+          appearance: 'facing=north,open=true'
+        'facing=east,open=false':
+          appearance: 'facing=east,open=false'
+        'facing=east,open=true':
+          appearance: 'facing=east,open=true'
+        'facing=south,open=false':
+          appearance: 'facing=south,open=false'
+        'facing=south,open=true':
+          appearance: 'facing=south,open=true'
+        'facing=west,open=false':
+          appearance: 'facing=west,open=false'
+        'facing=west,open=true':
+          appearance: 'facing=west,open=true'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:spruce_cabinet
+  kaleidoscope_farmersdelight:birch_cabinet:
+    settings:
+      hardness: 2.5
+      resistance: 2.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:birch_cabinet
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cabinet
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/birch_closed
+            yaw: 0
+        'facing=north,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/birch_open
+            yaw: 0
+        'facing=east,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/birch_closed
+            yaw: 90
+        'facing=east,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/birch_open
+            yaw: 90
+        'facing=south,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/birch_closed
+            yaw: 180
+        'facing=south,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/birch_open
+            yaw: 180
+        'facing=west,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/birch_closed
+            yaw: 270
+        'facing=west,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/birch_open
+            yaw: 270
+      variants:
+        'facing=north,open=false':
+          appearance: 'facing=north,open=false'
+        'facing=north,open=true':
+          appearance: 'facing=north,open=true'
+        'facing=east,open=false':
+          appearance: 'facing=east,open=false'
+        'facing=east,open=true':
+          appearance: 'facing=east,open=true'
+        'facing=south,open=false':
+          appearance: 'facing=south,open=false'
+        'facing=south,open=true':
+          appearance: 'facing=south,open=true'
+        'facing=west,open=false':
+          appearance: 'facing=west,open=false'
+        'facing=west,open=true':
+          appearance: 'facing=west,open=true'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:birch_cabinet
+  kaleidoscope_farmersdelight:jungle_cabinet:
+    settings:
+      hardness: 2.5
+      resistance: 2.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:jungle_cabinet
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cabinet
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/jungle_closed
+            yaw: 0
+        'facing=north,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/jungle_open
+            yaw: 0
+        'facing=east,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/jungle_closed
+            yaw: 90
+        'facing=east,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/jungle_open
+            yaw: 90
+        'facing=south,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/jungle_closed
+            yaw: 180
+        'facing=south,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/jungle_open
+            yaw: 180
+        'facing=west,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/jungle_closed
+            yaw: 270
+        'facing=west,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/jungle_open
+            yaw: 270
+      variants:
+        'facing=north,open=false':
+          appearance: 'facing=north,open=false'
+        'facing=north,open=true':
+          appearance: 'facing=north,open=true'
+        'facing=east,open=false':
+          appearance: 'facing=east,open=false'
+        'facing=east,open=true':
+          appearance: 'facing=east,open=true'
+        'facing=south,open=false':
+          appearance: 'facing=south,open=false'
+        'facing=south,open=true':
+          appearance: 'facing=south,open=true'
+        'facing=west,open=false':
+          appearance: 'facing=west,open=false'
+        'facing=west,open=true':
+          appearance: 'facing=west,open=true'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:jungle_cabinet
+  kaleidoscope_farmersdelight:acacia_cabinet:
+    settings:
+      hardness: 2.5
+      resistance: 2.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:acacia_cabinet
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cabinet
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/acacia_closed
+            yaw: 0
+        'facing=north,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/acacia_open
+            yaw: 0
+        'facing=east,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/acacia_closed
+            yaw: 90
+        'facing=east,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/acacia_open
+            yaw: 90
+        'facing=south,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/acacia_closed
+            yaw: 180
+        'facing=south,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/acacia_open
+            yaw: 180
+        'facing=west,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/acacia_closed
+            yaw: 270
+        'facing=west,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/acacia_open
+            yaw: 270
+      variants:
+        'facing=north,open=false':
+          appearance: 'facing=north,open=false'
+        'facing=north,open=true':
+          appearance: 'facing=north,open=true'
+        'facing=east,open=false':
+          appearance: 'facing=east,open=false'
+        'facing=east,open=true':
+          appearance: 'facing=east,open=true'
+        'facing=south,open=false':
+          appearance: 'facing=south,open=false'
+        'facing=south,open=true':
+          appearance: 'facing=south,open=true'
+        'facing=west,open=false':
+          appearance: 'facing=west,open=false'
+        'facing=west,open=true':
+          appearance: 'facing=west,open=true'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:acacia_cabinet
+  kaleidoscope_farmersdelight:dark_oak_cabinet:
+    settings:
+      hardness: 2.5
+      resistance: 2.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:dark_oak_cabinet
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cabinet
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_closed
+            yaw: 0
+        'facing=north,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_open
+            yaw: 0
+        'facing=east,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_closed
+            yaw: 90
+        'facing=east,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_open
+            yaw: 90
+        'facing=south,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_closed
+            yaw: 180
+        'facing=south,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_open
+            yaw: 180
+        'facing=west,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_closed
+            yaw: 270
+        'facing=west,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/dark_oak_open
+            yaw: 270
+      variants:
+        'facing=north,open=false':
+          appearance: 'facing=north,open=false'
+        'facing=north,open=true':
+          appearance: 'facing=north,open=true'
+        'facing=east,open=false':
+          appearance: 'facing=east,open=false'
+        'facing=east,open=true':
+          appearance: 'facing=east,open=true'
+        'facing=south,open=false':
+          appearance: 'facing=south,open=false'
+        'facing=south,open=true':
+          appearance: 'facing=south,open=true'
+        'facing=west,open=false':
+          appearance: 'facing=west,open=false'
+        'facing=west,open=true':
+          appearance: 'facing=west,open=true'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:dark_oak_cabinet
+  kaleidoscope_farmersdelight:mangrove_cabinet:
+    settings:
+      hardness: 2.5
+      resistance: 2.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:mangrove_cabinet
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cabinet
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_closed
+            yaw: 0
+        'facing=north,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_open
+            yaw: 0
+        'facing=east,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_closed
+            yaw: 90
+        'facing=east,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_open
+            yaw: 90
+        'facing=south,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_closed
+            yaw: 180
+        'facing=south,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_open
+            yaw: 180
+        'facing=west,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_closed
+            yaw: 270
+        'facing=west,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/mangrove_open
+            yaw: 270
+      variants:
+        'facing=north,open=false':
+          appearance: 'facing=north,open=false'
+        'facing=north,open=true':
+          appearance: 'facing=north,open=true'
+        'facing=east,open=false':
+          appearance: 'facing=east,open=false'
+        'facing=east,open=true':
+          appearance: 'facing=east,open=true'
+        'facing=south,open=false':
+          appearance: 'facing=south,open=false'
+        'facing=south,open=true':
+          appearance: 'facing=south,open=true'
+        'facing=west,open=false':
+          appearance: 'facing=west,open=false'
+        'facing=west,open=true':
+          appearance: 'facing=west,open=true'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:mangrove_cabinet
+  kaleidoscope_farmersdelight:cherry_cabinet:
+    settings:
+      hardness: 2.5
+      resistance: 2.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:cherry_cabinet
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.cherry_wood.break
+        step: minecraft:block.cherry_wood.step
+        place: minecraft:block.cherry_wood.place
+        hit: minecraft:block.cherry_wood.hit
+        fall: minecraft:block.cherry_wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cabinet
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/cherry_closed
+            yaw: 0
+        'facing=north,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/cherry_open
+            yaw: 0
+        'facing=east,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/cherry_closed
+            yaw: 90
+        'facing=east,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/cherry_open
+            yaw: 90
+        'facing=south,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/cherry_closed
+            yaw: 180
+        'facing=south,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/cherry_open
+            yaw: 180
+        'facing=west,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/cherry_closed
+            yaw: 270
+        'facing=west,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/cherry_open
+            yaw: 270
+      variants:
+        'facing=north,open=false':
+          appearance: 'facing=north,open=false'
+        'facing=north,open=true':
+          appearance: 'facing=north,open=true'
+        'facing=east,open=false':
+          appearance: 'facing=east,open=false'
+        'facing=east,open=true':
+          appearance: 'facing=east,open=true'
+        'facing=south,open=false':
+          appearance: 'facing=south,open=false'
+        'facing=south,open=true':
+          appearance: 'facing=south,open=true'
+        'facing=west,open=false':
+          appearance: 'facing=west,open=false'
+        'facing=west,open=true':
+          appearance: 'facing=west,open=true'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:cherry_cabinet
+  kaleidoscope_farmersdelight:bamboo_cabinet:
+    settings:
+      hardness: 2.5
+      resistance: 2.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:bamboo_cabinet
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.bamboo_wood.break
+        step: minecraft:block.bamboo_wood.step
+        place: minecraft:block.bamboo_wood.place
+        hit: minecraft:block.bamboo_wood.hit
+        fall: minecraft:block.bamboo_wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cabinet
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_closed
+            yaw: 0
+        'facing=north,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_open
+            yaw: 0
+        'facing=east,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_closed
+            yaw: 90
+        'facing=east,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_open
+            yaw: 90
+        'facing=south,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_closed
+            yaw: 180
+        'facing=south,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_open
+            yaw: 180
+        'facing=west,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_closed
+            yaw: 270
+        'facing=west,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/bamboo_open
+            yaw: 270
+      variants:
+        'facing=north,open=false':
+          appearance: 'facing=north,open=false'
+        'facing=north,open=true':
+          appearance: 'facing=north,open=true'
+        'facing=east,open=false':
+          appearance: 'facing=east,open=false'
+        'facing=east,open=true':
+          appearance: 'facing=east,open=true'
+        'facing=south,open=false':
+          appearance: 'facing=south,open=false'
+        'facing=south,open=true':
+          appearance: 'facing=south,open=true'
+        'facing=west,open=false':
+          appearance: 'facing=west,open=false'
+        'facing=west,open=true':
+          appearance: 'facing=west,open=true'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:bamboo_cabinet
+  kaleidoscope_farmersdelight:crimson_cabinet:
+    settings:
+      hardness: 2.5
+      resistance: 2.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:crimson_cabinet
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.nether_wood.break
+        step: minecraft:block.nether_wood.step
+        place: minecraft:block.nether_wood.place
+        hit: minecraft:block.nether_wood.hit
+        fall: minecraft:block.nether_wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cabinet
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/crimson_closed
+            yaw: 0
+        'facing=north,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/crimson_open
+            yaw: 0
+        'facing=east,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/crimson_closed
+            yaw: 90
+        'facing=east,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/crimson_open
+            yaw: 90
+        'facing=south,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/crimson_closed
+            yaw: 180
+        'facing=south,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/crimson_open
+            yaw: 180
+        'facing=west,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/crimson_closed
+            yaw: 270
+        'facing=west,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/crimson_open
+            yaw: 270
+      variants:
+        'facing=north,open=false':
+          appearance: 'facing=north,open=false'
+        'facing=north,open=true':
+          appearance: 'facing=north,open=true'
+        'facing=east,open=false':
+          appearance: 'facing=east,open=false'
+        'facing=east,open=true':
+          appearance: 'facing=east,open=true'
+        'facing=south,open=false':
+          appearance: 'facing=south,open=false'
+        'facing=south,open=true':
+          appearance: 'facing=south,open=true'
+        'facing=west,open=false':
+          appearance: 'facing=west,open=false'
+        'facing=west,open=true':
+          appearance: 'facing=west,open=true'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:crimson_cabinet
+  kaleidoscope_farmersdelight:warped_cabinet:
+    settings:
+      hardness: 2.5
+      resistance: 2.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:warped_cabinet
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.nether_wood.break
+        step: minecraft:block.nether_wood.step
+        place: minecraft:block.nether_wood.place
+        hit: minecraft:block.nether_wood.hit
+        fall: minecraft:block.nether_wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cabinet
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/warped_closed
+            yaw: 0
+        'facing=north,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/warped_open
+            yaw: 0
+        'facing=east,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/warped_closed
+            yaw: 90
+        'facing=east,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/warped_open
+            yaw: 90
+        'facing=south,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/warped_closed
+            yaw: 180
+        'facing=south,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/warped_open
+            yaw: 180
+        'facing=west,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/warped_closed
+            yaw: 270
+        'facing=west,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/cabinet/warped_open
+            yaw: 270
+      variants:
+        'facing=north,open=false':
+          appearance: 'facing=north,open=false'
+        'facing=north,open=true':
+          appearance: 'facing=north,open=true'
+        'facing=east,open=false':
+          appearance: 'facing=east,open=false'
+        'facing=east,open=true':
+          appearance: 'facing=east,open=true'
+        'facing=south,open=false':
+          appearance: 'facing=south,open=false'
+        'facing=south,open=true':
+          appearance: 'facing=south,open=true'
+        'facing=west,open=false':
+          appearance: 'facing=west,open=false'
+        'facing=west,open=true':
+          appearance: 'facing=west,open=true'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:warped_cabinet

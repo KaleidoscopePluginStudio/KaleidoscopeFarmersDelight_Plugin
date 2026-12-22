@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "kaleidoscope_farmersdelight:block/stove_bottom",
+    "front": "kaleidoscope_farmersdelight:block/stove_front_on",
+    "side": "kaleidoscope_farmersdelight:block/stove_side",
+    "top": "kaleidoscope_farmersdelight:block/stove_top_on"
+  }
+}

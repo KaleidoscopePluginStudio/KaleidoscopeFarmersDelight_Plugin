@@ -1,0 +1,6 @@
+{
+  "parent": "kaleidoscope_farmersdelight:item/mug",
+  "textures": {
+    "layer0": "kaleidoscope_farmersdelight:item/hot_cocoa"
+  }
+}

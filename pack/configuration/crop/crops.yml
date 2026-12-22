@@ -1,0 +1,729 @@
+blocks:
+  kaleidoscope_farmersdelight:cabbages:
+    settings:
+      item: kaleidoscope_farmersdelight:cabbage_seeds
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      is_randomly_ticking: true
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.crop.break
+        place: minecraft:item.crop.plant
+        step: minecraft:block.grass.step
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    behaviors:
+      - type: kaleidoscope_farmersdelight:fd_crop
+        is_bone_meal_target: true
+        bone_meal_age_bonus:
+          type: uniform
+          min: 1
+          max: 3
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 7
+          default: 0
+      appearances:
+        '0':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/cabbages/0
+        '1':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/cabbages/1
+        '2':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/cabbages/2
+        '3':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/cabbages/3
+        '4':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/cabbages/4
+        '5':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/cabbages/5
+        '6':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/cabbages/6
+        '7':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/cabbages/7
+      variants:
+        age=0:
+          appearance: '0'
+        age=1:
+          appearance: '1'
+        age=2:
+          appearance: '2'
+        age=3:
+          appearance: '3'
+        age=4:
+          appearance: '4'
+        age=5:
+          appearance: '5'
+        age=6:
+          appearance: '6'
+        age=7:
+          appearance: '7'
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:cabbage_seeds
+          functions:
+            - type: kaleidoscopecookery:crop_drops
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '7'
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:cabbage
+          functions:
+            - type: kaleidoscopecookery:crop_drops
+  kaleidoscope_farmersdelight:onions:
+    settings:
+      item: kaleidoscope_farmersdelight:onion
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      is_randomly_ticking: true
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.crop.break
+        place: minecraft:item.crop.plant
+        step: minecraft:block.grass.step
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    behaviors:
+      - type: kaleidoscope_farmersdelight:fd_crop
+        is_bone_meal_target: true
+        bone_meal_age_bonus:
+          type: uniform
+          min: 1
+          max: 3
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 7
+          default: 0
+      appearances:
+        '0':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/onions/0
+        '1':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/onions/1
+        '2':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/onions/2
+        '3':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/onions/3
+        '4':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/onions/4
+        '5':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/onions/5
+        '6':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/onions/6
+        '7':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/onions/7
+      variants:
+        age=0:
+          appearance: '0'
+        age=1:
+          appearance: '1'
+        age=2:
+          appearance: '2'
+        age=3:
+          appearance: '3'
+        age=4:
+          appearance: '4'
+        age=5:
+          appearance: '5'
+        age=6:
+          appearance: '6'
+        age=7:
+          appearance: '7'
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:onion
+          functions:
+            - type: kaleidoscopecookery:crop_drops
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '7'
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:onion
+          functions:
+            - type: kaleidoscopecookery:crop_drops
+  kaleidoscope_farmersdelight:budding_tomatoes:
+    settings:
+      item: kaleidoscope_farmersdelight:tomato_seeds
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      is_randomly_ticking: true
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.crop.break
+        place: minecraft:item.crop.plant
+        step: minecraft:block.grass.step
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    behaviors:
+      - type: kaleidoscope_farmersdelight:budding_tomato
+        is_bone_meal_target: true
+        bone_meal_age_bonus:
+          type: uniform
+          min: 1
+          max: 3
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 4
+          default: 0
+      appearances:
+        '0':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/budding_tomatoes/0
+        '1':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/budding_tomatoes/1
+        '2':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/budding_tomatoes/2
+        '3':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/budding_tomatoes/3
+        '4':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/budding_tomatoes/4
+      variants:
+        age=0:
+          appearance: '0'
+        age=1:
+          appearance: '1'
+        age=2:
+          appearance: '2'
+        age=3:
+          appearance: '3'
+        age=4:
+          appearance: '4'
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:tomato_seeds
+          functions:
+            - type: kaleidoscopecookery:crop_drops
+  kaleidoscope_farmersdelight:tomatoes:
+    settings:
+      item: kaleidoscope_farmersdelight:tomato_seeds
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      is_randomly_ticking: true
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.crop.break
+        place: minecraft:item.crop.plant
+        step: minecraft:block.grass.step
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    behaviors:
+      - type: kaleidoscope_farmersdelight:tomato_vine
+        is_bone_meal_target: true
+        bone_meal_age_bonus:
+          type: uniform
+          min: 1
+          max: 3
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+      appearances:
+        '0':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/tomatoes/0
+        '1':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/tomatoes/1
+        '2':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/tomatoes/2
+        '3':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/tomatoes/3
+      variants:
+        age=0:
+          appearance: '0'
+        age=1:
+          appearance: '1'
+        age=2:
+          appearance: '2'
+        age=3:
+          appearance: '3'
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:tomato_seeds
+          functions:
+            - type: kaleidoscopecookery:crop_drops
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '3'
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:tomato
+          functions:
+            - type: kaleidoscopecookery:crop_drops
+  kaleidoscope_farmersdelight:tomatoes_on_rope:
+    settings:
+      item: kaleidoscope_farmersdelight:tomato_seeds
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      is_randomly_ticking: true
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.crop.break
+        place: minecraft:item.crop.plant
+        step: minecraft:block.grass.step
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    behaviors:
+      - type: kaleidoscope_farmersdelight:tomato_vine
+        is_bone_meal_target: true
+        bone_meal_age_bonus:
+          type: uniform
+          min: 1
+          max: 3
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+      appearances:
+        '0':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/0
+        '1':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/1
+        '2':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/2
+        '3':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/3
+      variants:
+        age=0:
+          appearance: '0'
+        age=1:
+          appearance: '1'
+        age=2:
+          appearance: '2'
+        age=3:
+          appearance: '3'
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:tomato_seeds
+          functions:
+            - type: kaleidoscopecookery:crop_drops
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '3'
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:tomato
+          functions:
+            - type: kaleidoscopecookery:crop_drops
+  kaleidoscope_farmersdelight:rice:
+    settings:
+      item: kaleidoscope_farmersdelight:rice
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      is_randomly_ticking: true
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.crop.break
+        place: minecraft:item.crop.plant
+        step: minecraft:block.grass.step
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    behaviors:
+      - type: kaleidoscope_farmersdelight:rice_crop
+        is_bone_meal_target: true
+        bone_meal_age_bonus:
+          type: uniform
+          min: 1
+          max: 3
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+        supporting:
+          type: boolean
+          default: false
+      appearances:
+        'age=0,supporting=false':
+          auto_state:
+            type: kelp
+            id: kaleidoscope/hidden_kelp_wet
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/rice/0
+        'age=0,supporting=true':
+          auto_state:
+            type: kelp
+            id: kaleidoscope/hidden_kelp_wet
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/rice/0
+        'age=1,supporting=false':
+          auto_state:
+            type: kelp
+            id: kaleidoscope/hidden_kelp_wet
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/rice/1
+        'age=1,supporting=true':
+          auto_state:
+            type: kelp
+            id: kaleidoscope/hidden_kelp_wet
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/rice/1
+        'age=2,supporting=false':
+          auto_state:
+            type: kelp
+            id: kaleidoscope/hidden_kelp_wet
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/rice/2
+        'age=2,supporting=true':
+          auto_state:
+            type: kelp
+            id: kaleidoscope/hidden_kelp_wet
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/rice/2
+        'age=3,supporting=false':
+          auto_state:
+            type: kelp
+            id: kaleidoscope/hidden_kelp_wet
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/rice/3
+        'age=3,supporting=true':
+          auto_state:
+            type: kelp
+            id: kaleidoscope/hidden_kelp_wet
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/rice/3
+      variants:
+        'age=0,supporting=false':
+          appearance: 'age=0,supporting=false'
+          settings:
+            fluid_state: water
+        'age=0,supporting=true':
+          appearance: 'age=0,supporting=true'
+          settings:
+            fluid_state: water
+        'age=1,supporting=false':
+          appearance: 'age=1,supporting=false'
+          settings:
+            fluid_state: water
+        'age=1,supporting=true':
+          appearance: 'age=1,supporting=true'
+          settings:
+            fluid_state: water
+        'age=2,supporting=false':
+          appearance: 'age=2,supporting=false'
+          settings:
+            fluid_state: water
+        'age=2,supporting=true':
+          appearance: 'age=2,supporting=true'
+          settings:
+            fluid_state: water
+        'age=3,supporting=false':
+          appearance: 'age=3,supporting=false'
+          settings:
+            fluid_state: water
+        'age=3,supporting=true':
+          appearance: 'age=3,supporting=true'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:rice
+          functions:
+            - type: kaleidoscopecookery:crop_drops
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '3'
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:rice
+          functions:
+            - type: kaleidoscopecookery:crop_drops
+  kaleidoscope_farmersdelight:rice_panicles:
+    settings:
+      item: kaleidoscope_farmersdelight:rice
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      is_randomly_ticking: true
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.crop.break
+        place: minecraft:item.crop.plant
+        step: minecraft:block.grass.step
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    behaviors:
+      - type: kaleidoscope_farmersdelight:rice_panicles
+        is_bone_meal_target: true
+        bone_meal_age_bonus:
+          type: uniform
+          min: 1
+          max: 3
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+      appearances:
+        '0':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/rice_panicles/0
+        '1':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/rice_panicles/1
+        '2':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/rice_panicles/2
+        '3':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/crop/rice_panicles/3
+      variants:
+        age=0:
+          appearance: '0'
+        age=1:
+          appearance: '1'
+        age=2:
+          appearance: '2'
+        age=3:
+          appearance: '3'
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:rice
+          functions:
+            - type: kaleidoscopecookery:crop_drops
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '3'
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:rice_panicle
+          functions:
+            - type: kaleidoscopecookery:crop_drops

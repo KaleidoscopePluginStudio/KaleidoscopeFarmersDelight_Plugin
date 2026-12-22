@@ -1,0 +1,824 @@
+blocks:
+  kaleidoscope_farmersdelight:carrot_crate:
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      item: kaleidoscope_farmersdelight:carrot_crate
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    state:
+      state: minecraft:barrier
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/carrot_crate
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:carrot_crate
+  kaleidoscope_farmersdelight:potato_crate:
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      item: kaleidoscope_farmersdelight:potato_crate
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    state:
+      state: minecraft:barrier
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/potato_crate
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:potato_crate
+  kaleidoscope_farmersdelight:beetroot_crate:
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      item: kaleidoscope_farmersdelight:beetroot_crate
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    state:
+      state: minecraft:barrier
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/beetroot_crate
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:beetroot_crate
+  kaleidoscope_farmersdelight:cabbage_crate:
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      item: kaleidoscope_farmersdelight:cabbage_crate
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    state:
+      state: minecraft:barrier
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/cabbage_crate
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:cabbage_crate
+  kaleidoscope_farmersdelight:tomato_crate:
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      item: kaleidoscope_farmersdelight:tomato_crate
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    state:
+      state: minecraft:barrier
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/tomato_crate
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:tomato_crate
+  kaleidoscope_farmersdelight:onion_crate:
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      item: kaleidoscope_farmersdelight:onion_crate
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    state:
+      state: minecraft:barrier
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/onion_crate
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:onion_crate
+  kaleidoscope_farmersdelight:rice_bag:
+    settings:
+      hardness: 0.8
+      resistance: 0.8
+      item: kaleidoscope_farmersdelight:rice_bag
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    state:
+      state: minecraft:barrier
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/rice_bag
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:rice_bag
+  kaleidoscope_farmersdelight:rice_bale:
+    settings:
+      hardness: 0.5
+      resistance: 0.5
+      item: kaleidoscope_farmersdelight:rice_bale
+      tags:
+        - minecraft:mineable/hoe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.grass.break
+        step: minecraft:block.grass.step
+        place: minecraft:block.grass.place
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:bale
+    states:
+      properties:
+        facing:
+          type: 6-direction
+          default: up
+      appearances:
+        facing=up:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rice_bale
+            pitch: 0
+            yaw: 0
+        facing=down:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rice_bale
+            pitch: 180
+            yaw: 0
+        facing=north:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rice_bale
+            pitch: 90
+            yaw: 0
+        facing=south:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rice_bale
+            pitch: 90
+            yaw: 180
+        facing=east:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rice_bale
+            pitch: 90
+            yaw: 90
+        facing=west:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rice_bale
+            pitch: 90
+            yaw: 270
+      variants:
+        facing=up:
+          appearance: facing=up
+        facing=down:
+          appearance: facing=down
+        facing=north:
+          appearance: facing=north
+        facing=south:
+          appearance: facing=south
+        facing=east:
+          appearance: facing=east
+        facing=west:
+          appearance: facing=west
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:rice_bale
+  kaleidoscope_farmersdelight:straw_bale:
+    settings:
+      hardness: 0.5
+      resistance: 0.5
+      item: kaleidoscope_farmersdelight:straw_bale
+      tags:
+        - minecraft:mineable/hoe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.grass.break
+        step: minecraft:block.grass.step
+        place: minecraft:block.grass.place
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:bale
+    states:
+      properties:
+        axis:
+          type: axis
+          default: 'y'
+      appearances:
+        axis=y:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/straw_bale/y
+        axis=x:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/straw_bale/h
+            pitch: 90
+            yaw: 90
+        axis=z:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/straw_bale/h
+            pitch: 90
+            yaw: 0
+      variants:
+        axis=y:
+          appearance: axis=y
+        axis=x:
+          appearance: axis=x
+        axis=z:
+          appearance: axis=z
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:straw_bale
+  kaleidoscope_farmersdelight:rope:
+    settings:
+      hardness: 0.2
+      resistance: 0.2
+      item: kaleidoscope_farmersdelight:rope
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:rope
+    states:
+      properties:
+        tied_to_bell:
+          type: boolean
+          default: false
+      appearances:
+        tied_to_bell=false:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/post
+        tied_to_bell=true:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope/bell
+      variants:
+        tied_to_bell=false:
+          appearance: tied_to_bell=false
+        tied_to_bell=true:
+          appearance: tied_to_bell=true
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:rope
+  kaleidoscope_farmersdelight:safety_net:
+    settings:
+      hardness: 0.2
+      resistance: 0.2
+      item: kaleidoscope_farmersdelight:safety_net
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:safety_net
+    state:
+      state: minecraft:barrier
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/safety_net
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:safety_net
+  kaleidoscope_farmersdelight:rope_fence:
+    settings:
+      hardness: 1.0
+      resistance: 2.0
+      item: kaleidoscope_farmersdelight:rope_fence
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:rope_fence
+    state:
+      state: minecraft:barrier
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/rope_fence
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:rope_fence
+  kaleidoscope_farmersdelight:rope_fence_gate:
+    settings:
+      hardness: 1.0
+      resistance: 2.0
+      item: kaleidoscope_farmersdelight:rope_fence_gate
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:rope_fence_gate
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: boolean
+          default: false
+      appearances:
+        'facing=north,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
+            yaw: 0
+        'facing=north,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
+            yaw: 0
+        'facing=east,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
+            yaw: 90
+        'facing=east,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
+            yaw: 90
+        'facing=south,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
+            yaw: 180
+        'facing=south,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
+            yaw: 180
+        'facing=west,open=false':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
+            yaw: 270
+        'facing=west,open=true':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
+            yaw: 270
+      variants:
+        'facing=north,open=false':
+          appearance: 'facing=north,open=false'
+        'facing=north,open=true':
+          appearance: 'facing=north,open=true'
+        'facing=east,open=false':
+          appearance: 'facing=east,open=false'
+        'facing=east,open=true':
+          appearance: 'facing=east,open=true'
+        'facing=south,open=false':
+          appearance: 'facing=south,open=false'
+        'facing=south,open=true':
+          appearance: 'facing=south,open=true'
+        'facing=west,open=false':
+          appearance: 'facing=west,open=false'
+        'facing=west,open=true':
+          appearance: 'facing=west,open=true'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:rope_fence_gate
+  kaleidoscope_farmersdelight:canvas_rug:
+    settings:
+      hardness: 0.2
+      resistance: 0.2
+      item: kaleidoscope_farmersdelight:canvas_rug
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.grass.break
+        step: minecraft:block.grass.step
+        place: minecraft:block.grass.place
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    state:
+      auto_state:
+        type: sugar_cane
+        id: kaleidoscope/hidden_plant_dry
+      transparent: true
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/canvas_rug
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:canvas_rug
+  kaleidoscope_farmersdelight:tatami:
+    settings:
+      hardness: 0.8
+      resistance: 0.8
+      item: kaleidoscope_farmersdelight:tatami
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    states:
+      properties:
+        facing:
+          type: 6-direction
+          default: up
+      appearances:
+        facing=up:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami
+            pitch: 0
+            yaw: 0
+        facing=down:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami
+            pitch: 180
+            yaw: 0
+        facing=north:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami
+            pitch: 90
+            yaw: 0
+        facing=south:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami
+            pitch: 90
+            yaw: 180
+        facing=east:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami
+            pitch: 90
+            yaw: 90
+        facing=west:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami
+            pitch: 90
+            yaw: 270
+      variants:
+        facing=up:
+          appearance: facing=up
+        facing=down:
+          appearance: facing=down
+        facing=north:
+          appearance: facing=north
+        facing=south:
+          appearance: facing=south
+        facing=east:
+          appearance: facing=east
+        facing=west:
+          appearance: facing=west
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:tatami
+  kaleidoscope_farmersdelight:full_tatami_mat:
+    settings:
+      hardness: 0.3
+      resistance: 0.3
+      item: kaleidoscope_farmersdelight:full_tatami_mat
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:full_tatami_mat
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        part:
+          type: string
+          values:
+            - foot
+            - head
+          default: foot
+      appearances:
+        'facing=north,part=foot':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami/foot
+            yaw: 0
+        'facing=north,part=head':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami/head
+            yaw: 0
+        'facing=east,part=foot':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami/foot
+            yaw: 90
+        'facing=east,part=head':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami/head
+            yaw: 90
+        'facing=south,part=foot':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami/foot
+            yaw: 180
+        'facing=south,part=head':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami/head
+            yaw: 180
+        'facing=west,part=foot':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami/foot
+            yaw: 270
+        'facing=west,part=head':
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami/head
+            yaw: 270
+      variants:
+        'facing=north,part=foot':
+          appearance: 'facing=north,part=foot'
+        'facing=north,part=head':
+          appearance: 'facing=north,part=head'
+        'facing=east,part=foot':
+          appearance: 'facing=east,part=foot'
+        'facing=east,part=head':
+          appearance: 'facing=east,part=head'
+        'facing=south,part=foot':
+          appearance: 'facing=south,part=foot'
+        'facing=south,part=head':
+          appearance: 'facing=south,part=head'
+        'facing=west,part=foot':
+          appearance: 'facing=west,part=foot'
+        'facing=west,part=head':
+          appearance: 'facing=west,part=head'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                part: foot
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:full_tatami_mat
+  kaleidoscope_farmersdelight:half_tatami_mat:
+    settings:
+      hardness: 0.3
+      resistance: 0.3
+      item: kaleidoscope_farmersdelight:half_tatami_mat
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+      appearances:
+        facing=north:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami/half
+            yaw: 0
+        facing=east:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami/half
+            yaw: 90
+        facing=south:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami/half
+            yaw: 180
+        facing=west:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/tatami/half
+            yaw: 270
+      variants:
+        facing=north:
+          appearance: facing=north
+        facing=east:
+          appearance: facing=east
+        facing=south:
+          appearance: facing=south
+        facing=west:
+          appearance: facing=west
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:half_tatami_mat

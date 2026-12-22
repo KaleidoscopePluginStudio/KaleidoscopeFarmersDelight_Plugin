@@ -1,0 +1,27 @@
+entries:
+  - file: configuration/crop/crops.yml
+    block: kaleidoscope_farmersdelight:cabbages
+    group: farmland
+    pool: tripwire
+    models:
+      '0': kaleidoscope_farmersdelight:block/cabbages_stage0
+      '1': kaleidoscope_farmersdelight:block/cabbages_stage1
+      '2': kaleidoscope_farmersdelight:block/cabbages_stage2
+      '3': kaleidoscope_farmersdelight:block/cabbages_stage3
+      '4': kaleidoscope_farmersdelight:block/cabbages_stage4
+      '5': kaleidoscope_farmersdelight:block/cabbages_stage5
+      '6': kaleidoscope_farmersdelight:block/cabbages_stage6
+      '7': kaleidoscope_farmersdelight:block/cabbages_stage7
+  - file: configuration/crop/crops.yml
+    block: kaleidoscope_farmersdelight:onions
+    group: farmland
+    pool: tripwire
+    models:
+      '0': kaleidoscope_farmersdelight:block/onions_stage0
+      '1': kaleidoscope_farmersdelight:block/onions_stage1
+      '2': kaleidoscope_farmersdelight:block/onions_stage2
+      '3': kaleidoscope_farmersdelight:block/onions_stage3
+      '4': kaleidoscope_farmersdelight:block/onions_stage4
+      '5': kaleidoscope_farmersdelight:block/onions_stage5
+      '6': kaleidoscope_farmersdelight:block/onions_stage6
+      '7': kaleidoscope_farmersdelight:block/onions_stage7

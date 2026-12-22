@@ -1,0 +1,174 @@
+loot-sources:
+  kaleidoscope_farmersdelight:straw_from_grass:
+    type: block_break
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_farmersdelight:feature_enabled
+        key: knife-scavenging
+        default: true
+      - type: kaleidoscope_farmersdelight:source_loot
+        kind: block_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:straw
+              conditions:
+                - type: random
+                  value: 0.2
+          conditions:
+            - type: kaleidoscope_farmersdelight:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_farmersdelight:flint_knife
+                - kaleidoscope_farmersdelight:iron_knife
+                - kaleidoscope_farmersdelight:golden_knife
+                - kaleidoscope_farmersdelight:diamond_knife
+                - kaleidoscope_farmersdelight:netherite_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+    targets:
+      - minecraft:short_grass
+      - minecraft:tall_grass
+      - kaleidoscope_farmersdelight:sandy_shrub
+  kaleidoscope_farmersdelight:ham_from_pig:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_farmersdelight:feature_enabled
+        key: knife-scavenging
+        default: true
+      - type: kaleidoscope_farmersdelight:source_loot
+        kind: mob_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:ham
+              conditions:
+                - type: random
+                  value: 0.5
+          conditions:
+            - type: kaleidoscope_farmersdelight:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_farmersdelight:flint_knife
+                - kaleidoscope_farmersdelight:iron_knife
+                - kaleidoscope_farmersdelight:golden_knife
+                - kaleidoscope_farmersdelight:diamond_knife
+                - kaleidoscope_farmersdelight:netherite_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+    targets:
+      - minecraft:pig
+  kaleidoscope_farmersdelight:ham_from_hoglin:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_farmersdelight:feature_enabled
+        key: knife-scavenging
+        default: true
+      - type: kaleidoscope_farmersdelight:source_loot
+        kind: mob_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:ham
+              functions:
+                - type: set_count
+                  count: 1
+          conditions:
+            - type: kaleidoscope_farmersdelight:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_farmersdelight:flint_knife
+                - kaleidoscope_farmersdelight:iron_knife
+                - kaleidoscope_farmersdelight:golden_knife
+                - kaleidoscope_farmersdelight:diamond_knife
+                - kaleidoscope_farmersdelight:netherite_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+    targets:
+      - minecraft:hoglin
+  kaleidoscope_farmersdelight:feather_from_chicken:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_farmersdelight:feature_enabled
+        key: knife-scavenging
+        default: true
+      - type: kaleidoscope_farmersdelight:source_loot
+        kind: mob_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: minecraft:feather
+              functions:
+                - type: set_count
+                  count: 1
+          conditions:
+            - type: kaleidoscope_farmersdelight:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_farmersdelight:flint_knife
+                - kaleidoscope_farmersdelight:iron_knife
+                - kaleidoscope_farmersdelight:golden_knife
+                - kaleidoscope_farmersdelight:diamond_knife
+                - kaleidoscope_farmersdelight:netherite_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+    targets:
+      - minecraft:chicken
+  kaleidoscope_farmersdelight:leather_from_cow:
+    type: entity_death
+    overwrite: none
+    conditions:
+      - type: kaleidoscope_farmersdelight:feature_enabled
+        key: knife-scavenging
+        default: true
+      - type: kaleidoscope_farmersdelight:source_loot
+        kind: mob_drops
+    loot:
+      pools:
+        - rolls: 1.0
+          entries:
+            - type: item
+              item: minecraft:leather
+              functions:
+                - type: set_count
+                  count: 1
+          conditions:
+            - type: kaleidoscope_farmersdelight:source_loot
+              kind: equipment
+              scope: entity
+              items:
+                - kaleidoscope_farmersdelight:flint_knife
+                - kaleidoscope_farmersdelight:iron_knife
+                - kaleidoscope_farmersdelight:golden_knife
+                - kaleidoscope_farmersdelight:diamond_knife
+                - kaleidoscope_farmersdelight:netherite_knife
+                - kaleidoscopecookery:iron_kitchen_knife
+                - kaleidoscopecookery:gold_kitchen_knife
+                - kaleidoscopecookery:diamond_kitchen_knife
+                - kaleidoscopecookery:netherite_kitchen_knife
+    targets:
+      - minecraft:cow
+      - minecraft:mooshroom

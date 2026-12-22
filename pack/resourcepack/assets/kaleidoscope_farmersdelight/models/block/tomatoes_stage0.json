@@ -1,0 +1,7 @@
+{
+  "parent": "kaleidoscope_farmersdelight:block/template_crop_cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "kaleidoscope_farmersdelight:block/tomatoes_stage0"
+  }
+}

@@ -1,0 +1,1327 @@
+furniture:
+  kaleidoscope_farmersdelight:canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/default_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/default_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:canvas_sign
+  kaleidoscope_farmersdelight:hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/default_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/default_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:hanging_canvas_sign
+  kaleidoscope_farmersdelight:white_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:white_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/white_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/white_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:white_canvas_sign
+  kaleidoscope_farmersdelight:white_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:white_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/white_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/white_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:white_hanging_canvas_sign
+  kaleidoscope_farmersdelight:orange_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:orange_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/orange_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/orange_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:orange_canvas_sign
+  kaleidoscope_farmersdelight:orange_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:orange_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/orange_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/orange_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:orange_hanging_canvas_sign
+  kaleidoscope_farmersdelight:magenta_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:magenta_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/magenta_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/magenta_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:magenta_canvas_sign
+  kaleidoscope_farmersdelight:magenta_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:magenta_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/magenta_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/magenta_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:magenta_hanging_canvas_sign
+  kaleidoscope_farmersdelight:light_blue_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:light_blue_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/light_blue_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/light_blue_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:light_blue_canvas_sign
+  kaleidoscope_farmersdelight:light_blue_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:light_blue_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/light_blue_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/light_blue_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:light_blue_hanging_canvas_sign
+  kaleidoscope_farmersdelight:yellow_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:yellow_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/yellow_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/yellow_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:yellow_canvas_sign
+  kaleidoscope_farmersdelight:yellow_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:yellow_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/yellow_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/yellow_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:yellow_hanging_canvas_sign
+  kaleidoscope_farmersdelight:lime_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:lime_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/lime_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/lime_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:lime_canvas_sign
+  kaleidoscope_farmersdelight:lime_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:lime_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/lime_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/lime_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:lime_hanging_canvas_sign
+  kaleidoscope_farmersdelight:pink_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:pink_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/pink_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/pink_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:pink_canvas_sign
+  kaleidoscope_farmersdelight:pink_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:pink_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/pink_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/pink_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:pink_hanging_canvas_sign
+  kaleidoscope_farmersdelight:gray_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:gray_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/gray_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/gray_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:gray_canvas_sign
+  kaleidoscope_farmersdelight:gray_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:gray_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/gray_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/gray_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:gray_hanging_canvas_sign
+  kaleidoscope_farmersdelight:light_gray_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:light_gray_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/light_gray_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/light_gray_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:light_gray_canvas_sign
+  kaleidoscope_farmersdelight:light_gray_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:light_gray_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/light_gray_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/light_gray_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:light_gray_hanging_canvas_sign
+  kaleidoscope_farmersdelight:cyan_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:cyan_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/cyan_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/cyan_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:cyan_canvas_sign
+  kaleidoscope_farmersdelight:cyan_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:cyan_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/cyan_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/cyan_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:cyan_hanging_canvas_sign
+  kaleidoscope_farmersdelight:purple_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:purple_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/purple_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/purple_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:purple_canvas_sign
+  kaleidoscope_farmersdelight:purple_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:purple_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/purple_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/purple_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:purple_hanging_canvas_sign
+  kaleidoscope_farmersdelight:blue_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:blue_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/blue_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/blue_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:blue_canvas_sign
+  kaleidoscope_farmersdelight:blue_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:blue_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/blue_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/blue_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:blue_hanging_canvas_sign
+  kaleidoscope_farmersdelight:brown_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:brown_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/brown_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/brown_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:brown_canvas_sign
+  kaleidoscope_farmersdelight:brown_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:brown_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/brown_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/brown_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:brown_hanging_canvas_sign
+  kaleidoscope_farmersdelight:green_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:green_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/green_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/green_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:green_canvas_sign
+  kaleidoscope_farmersdelight:green_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:green_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/green_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/green_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:green_hanging_canvas_sign
+  kaleidoscope_farmersdelight:red_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:red_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/red_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/red_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:red_canvas_sign
+  kaleidoscope_farmersdelight:red_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:red_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/red_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/red_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:red_hanging_canvas_sign
+  kaleidoscope_farmersdelight:black_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:black_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/black_standing
+            display_transform: NONE
+            translation: '0,0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,0,0'
+            width: 0.9
+            height: 1.0
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/black_wall
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.25,0'
+            width: 0.9
+            height: 0.6
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:black_canvas_sign
+  kaleidoscope_farmersdelight:black_hanging_canvas_sign:
+    settings:
+      item: kaleidoscope_farmersdelight:black_hanging_canvas_sign
+      hit_times: 2
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ceiling:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/black_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      wall:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/black_wall_hanging
+            display_transform: NONE
+            translation: '0,0,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-0.5,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:black_hanging_canvas_sign

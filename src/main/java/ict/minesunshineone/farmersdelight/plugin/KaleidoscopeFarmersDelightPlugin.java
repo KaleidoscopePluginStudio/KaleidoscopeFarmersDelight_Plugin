@@ -1,0 +1,262 @@
+package ict.minesunshineone.farmersdelight.plugin;
+
+import ict.minesunshineone.farmersdelight.block.CanvasSignListener;
+import ict.minesunshineone.farmersdelight.block.behavior.BasketBehavior;
+import ict.minesunshineone.farmersdelight.block.behavior.BuildingBehaviors;
+import ict.minesunshineone.farmersdelight.block.behavior.CabinetBehavior;
+import ict.minesunshineone.farmersdelight.block.behavior.CookingPotBehavior;
+import ict.minesunshineone.farmersdelight.block.behavior.CuttingBoardBehavior;
+import ict.minesunshineone.farmersdelight.block.behavior.FdCropBehaviors;
+import ict.minesunshineone.farmersdelight.block.behavior.FeastBehavior;
+import ict.minesunshineone.farmersdelight.block.behavior.PieBehavior;
+import ict.minesunshineone.farmersdelight.block.behavior.SkilletBehavior;
+import ict.minesunshineone.farmersdelight.block.behavior.SoilBehaviors;
+import ict.minesunshineone.farmersdelight.block.behavior.StoveBehavior;
+import ict.minesunshineone.farmersdelight.effect.FarmersDelightEffects;
+import ict.minesunshineone.farmersdelight.interop.CookeryInterop;
+import ict.minesunshineone.farmersdelight.item.FarmersDelightItemListener;
+import ict.minesunshineone.farmersdelight.recipe.CookingPotRecipes;
+import ict.minesunshineone.farmersdelight.recipe.CuttingBoardRecipes;
+import ict.minesunshineone.farmersdelight.ui.FarmersDelightBlockHud;
+import ict.minesunshineone.farmersdelight.ui.FarmersDelightRecipeGuide;
+import ict.minesunshineone.farmersdelight.world.FarmerTradeListener;
+import java.util.List;
+import java.util.Set;
+import net.kaleidoscope.lib.block.ClientShapes;
+import net.kaleidoscope.lib.block.CropRegistry;
+import net.kaleidoscope.lib.effect.SourceFoodEffectProfiles;
+import net.kaleidoscope.lib.hud.BlockHudService;
+import net.kaleidoscope.lib.hud.BlockHudSnapshot;
+import net.kaleidoscope.lib.plugin.AddonPlugin;
+import net.kaleidoscope.lib.plugin.IntegrationStatus;
+import net.kaleidoscope.lib.plugin.KaleidoscopeUpdateChecker;
+import net.kaleidoscope.lib.recipe.ConditionalCraftingRecipes;
+import net.kaleidoscope.lib.world.SourceFeatureDecoration;
+import net.momirealms.craftengine.core.block.behavior.BlockBehaviors;
+import net.momirealms.craftengine.core.util.Key;
+
+/**
+ * Kaleidoscope: Farmer's Delight (森罗物语：农夫乐事)
+ * Built on kaleidoscope-lib (API 14) + CraftEngine 26.11 with full bidirectional KaleidoscopeCookery interoperability.
+ */
+public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
+    private FarmersDelightEffects effects;
+    private CookingPotRecipes cookingPotRecipes;
+    private CuttingBoardRecipes cuttingBoardRecipes;
+    private FarmersDelightItemListener itemListener;
+
+    @Override
+    public String namespace() {
+        return FarmersDelightIds.NAMESPACE;
+    }
+
+    @Override
+    public String commandName() {
+        return "kfd";
+    }
+
+    @Override
+    public FarmersDelightEffects effects() {
+        return this.effects;
+    }
+
+    public CookingPotRecipes cookingPotRecipes() {
+        return this.cookingPotRecipes;
+    }
+
+    public CuttingBoardRecipes cuttingBoardRecipes() {
+        return this.cuttingBoardRecipes;
+    }
+
+    @Override
+    protected boolean useManagedContentInstaller() {
+        return true;
+    }
+
+    @Override
+    protected boolean registerWorkstationSystem() {
+        return false;
+    }
+
+    @Override
+    protected boolean registerSourceLootSystem() {
+        return true;
+    }
+
+    @Override
+    protected boolean registerNativeItemUses() {
+        return true;
+    }
+
+    @Override
+    protected int requiredLibApiLevel() {
+        return 14;
+    }
+
+    @Override
+    protected List<String> requiredBlockPaths() {
+        return List.of("stove", "cooking_pot", "skillet", "cutting_board", "organic_compost", "rich_soil", "cabbages", "onions");
+    }
+
+    @Override
+    protected KaleidoscopeUpdateChecker.ReleaseTarget updateCheckTarget() {
+        return new KaleidoscopeUpdateChecker.ReleaseTarget(
+                "森罗物语 · 农夫乐事",
+                "KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin",
+                "");
+    }
+
+    @Override
+    protected Set<String> additionalStations() {
+        return FarmersDelightRecipeGuide.stationIds();
+    }
+
+    @Override
+    protected List<String> additionalRecipeDescriptions(String station) {
+        return FarmersDelightRecipeGuide.describe(station, this.cookingPotRecipes, this.cuttingBoardRecipes);
+    }
+
+    @Override
+    public void onEnable() {
+        super.onEnable();
+        if (!isEnabled()) return;
+
+        registerEffectsAndFoods();
+        registerRecipes();
+        registerBlockBehaviorsAndCrops();
+        registerWorldAndListeners();
+        registerInteropAndHud();
+    }
+
+    private void registerEffectsAndFoods() {
+        this.effects = manage(new FarmersDelightEffects(this));
+        this.effects.start();
+
+        this.itemListener = new FarmersDelightItemListener(this);
+        getServer().getPluginManager().registerEvents(this.itemListener, this);
+
+        registerSourceFoods(new SourceFoodEffectProfiles(this),
+                (actor, food) -> this.itemListener.onConsumed(actor, food),
+                null);
+    }
+
+    private void registerRecipes() {
+        this.cookingPotRecipes = new CookingPotRecipes(this);
+        this.cuttingBoardRecipes = new CuttingBoardRecipes(this);
+        registerManagedParser(this.cookingPotRecipes);
+        registerManagedParser(this.cuttingBoardRecipes);
+
+        ConditionalCraftingRecipes conditionalCrafting = manage(new ConditionalCraftingRecipes(
+                Key.of(FarmersDelightIds.NAMESPACE + ":conditional_crafting"),
+                "farmersdelight conditional crafting"));
+        registerManagedParser(conditionalCrafting);
+        IntegrationStatus.register(this, "条件合成", () -> "已激活 " + conditionalCrafting.activeIds().size());
+        getServer().getPluginManager().registerEvents(conditionalCrafting, this);
+
+        registerRecipeHub(
+                "农夫乐事",
+                FarmersDelightIds.COOKING_POT,
+                List.of("厨锅烹煮、砧板切配与拆解、炉灶/煎锅炙烤及农夫合成"),
+                FarmersDelightRecipeGuide.stations(this.cookingPotRecipes, this.cuttingBoardRecipes)
+        );
+        registerRecipeBrowser();
+    }
+
+    private void registerBlockBehaviorsAndCrops() {
+        // Workstations & storage
+        BlockBehaviors.register(Key.of(FarmersDelightIds.STOVE), (block, cfg) -> new StoveBehavior(block, this));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.COOKING_POT), (block, cfg) -> new CookingPotBehavior(block, this));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.SKILLET), (block, cfg) -> new SkilletBehavior(block, this));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.CUTTING_BOARD), (block, cfg) -> new CuttingBoardBehavior(block, this));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":basket"), (block, cfg) -> new BasketBehavior(block, this));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":cabinet"), (block, cfg) -> new CabinetBehavior(block, this));
+
+        // Pastries & Feasts
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":pie"), (block, cfg) -> new PieBehavior(block));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":feast"), (block, cfg) -> new FeastBehavior(block));
+
+        // Building & utility
+        BlockBehaviors.register(Key.of(FarmersDelightIds.ROPE), (block, cfg) -> new BuildingBehaviors.RopeBehavior(block));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.SAFETY_NET), (block, cfg) -> new BuildingBehaviors.SimpleBehavior(block));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.ROPE_FENCE), (block, cfg) -> new BuildingBehaviors.SimpleBehavior(block));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.ROPE_FENCE_GATE), (block, cfg) -> new BuildingBehaviors.RopeFenceGateBehavior(block));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":bale"), (block, cfg) -> new BuildingBehaviors.SimpleBehavior(block));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.FULL_TATAMI_MAT), (block, cfg) -> new BuildingBehaviors.FullTatamiMatBehavior(block));
+
+        // Soil & compost
+        BlockBehaviors.register(Key.of(FarmersDelightIds.ORGANIC_COMPOST), (block, cfg) -> new SoilBehaviors.OrganicCompostBehavior(block, this));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.RICH_SOIL), (block, cfg) -> new SoilBehaviors.RichSoilBehavior(block, this));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.RICH_SOIL_FARMLAND), (block, cfg) -> new SoilBehaviors.RichSoilFarmlandBehavior(block, this));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":mushroom_colony"), (block, cfg) -> new SoilBehaviors.MushroomColonyBehavior(block));
+
+        // Crops
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":fd_crop"), (block, cfg) -> {
+            String path = block.id().value();
+            String produce = "cabbages".equals(path) ? FarmersDelightIds.NAMESPACE + ":cabbage" : FarmersDelightIds.NAMESPACE + ":onion";
+            return new FdCropBehaviors.StandardCropBehavior(block, cfg, 7, produce, 0);
+        });
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":budding_tomato"), (block, cfg) -> new FdCropBehaviors.BuddingTomatoBehavior(block));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":tomato_vine"), (block, cfg) -> new FdCropBehaviors.TomatoVineBehavior(block));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":rice_crop"), (block, cfg) -> new FdCropBehaviors.RiceCropBehavior(block));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":rice_panicles"),
+                (block, cfg) -> new FdCropBehaviors.StandardCropBehavior(block, cfg, 3, FarmersDelightIds.NAMESPACE + ":rice_panicle", 0));
+
+        // Register logical crops into shared CropRegistry
+        CropRegistry.registerAge(this, FarmersDelightIds.CABBAGES, 7, true, true,
+                BlockHudSnapshot.tr("block." + FarmersDelightIds.NAMESPACE + ".cabbages", "卷心菜作物"));
+        CropRegistry.registerAge(this, FarmersDelightIds.ONIONS, 7, true, true,
+                BlockHudSnapshot.tr("block." + FarmersDelightIds.NAMESPACE + ".onions", "洋葱作物"));
+        CropRegistry.registerAge(this, FarmersDelightIds.BUDDING_TOMATOES, 4, true, false,
+                BlockHudSnapshot.tr("block." + FarmersDelightIds.NAMESPACE + ".budding_tomatoes", "番茄幼苗"));
+        CropRegistry.registerAge(this, FarmersDelightIds.TOMATOES, 3, true, true,
+                BlockHudSnapshot.tr("block." + FarmersDelightIds.NAMESPACE + ".tomatoes", "番茄藤"));
+        CropRegistry.registerAge(this, FarmersDelightIds.TOMATOES_ON_ROPE, 3, true, true,
+                BlockHudSnapshot.tr("block." + FarmersDelightIds.NAMESPACE + ".tomatoes_on_rope", "绳上番茄藤"));
+        CropRegistry.registerAge(this, FarmersDelightIds.RICE, 3, true, false,
+                BlockHudSnapshot.tr("block." + FarmersDelightIds.NAMESPACE + ".rice", "水稻"));
+        CropRegistry.registerAge(this, FarmersDelightIds.RICE_PANICLES, 3, true, true,
+                BlockHudSnapshot.tr("block." + FarmersDelightIds.NAMESPACE + ".rice_panicles", "稻穗"));
+
+        // Custom shapes for compact blocks & crops
+        manage(ClientShapes.instance().register(this,
+                FdCropBehaviors.StandardCropBehavior.class,
+                FdCropBehaviors.BuddingTomatoBehavior.class,
+                FdCropBehaviors.TomatoVineBehavior.class,
+                FdCropBehaviors.RiceCropBehavior.class));
+        registerBlockShape(FarmersDelightIds.CUTTING_BOARD, state -> new double[][]{{1, 0, 1, 15, 1, 15}}, true);
+        registerBlockShape(FarmersDelightIds.SKILLET, state -> new double[][]{{1, 0, 1, 15, 4, 15}}, true);
+        registerBlockShape(FarmersDelightIds.COOKING_POT, state -> new double[][]{{2, 0, 2, 14, 10, 14}}, true);
+        registerBlockShape(FarmersDelightIds.SAFETY_NET, state -> new double[][]{{0, 7, 0, 16, 9, 16}}, true);
+        for (String pieId : FarmersDelightIds.PIES) {
+            registerBlockShape(pieId, state -> new double[][]{{2, 0, 2, 14, 4, 14}}, true);
+        }
+    }
+
+    private void registerWorldAndListeners() {
+        var pm = getServer().getPluginManager();
+        pm.registerEvents(new CookingPotBehavior.GuiListener(), this);
+        pm.registerEvents(new CabinetBehavior.CloseListener(), this);
+        pm.registerEvents(new BuildingBehaviors.WorldMechanicsListener(), this);
+        pm.registerEvents(new CanvasSignListener(this), this);
+        pm.registerEvents(new FarmerTradeListener(this), this);
+
+        SourceFeatureDecoration wildCrops = manage(new SourceFeatureDecoration(getClassLoader(), List.of(
+                new SourceFeatureDecoration.Profile(FarmersDelightIds.NAMESPACE + ":wild_cabbages", "VEGETAL_DECORATION", 0),
+                new SourceFeatureDecoration.Profile(FarmersDelightIds.NAMESPACE + ":wild_onions", "VEGETAL_DECORATION", 1),
+                new SourceFeatureDecoration.Profile(FarmersDelightIds.NAMESPACE + ":wild_tomatoes", "VEGETAL_DECORATION", 2),
+                new SourceFeatureDecoration.Profile(FarmersDelightIds.NAMESPACE + ":wild_carrots", "VEGETAL_DECORATION", 3),
+                new SourceFeatureDecoration.Profile(FarmersDelightIds.NAMESPACE + ":wild_potatoes", "VEGETAL_DECORATION", 4),
+                new SourceFeatureDecoration.Profile(FarmersDelightIds.NAMESPACE + ":wild_beetroots", "VEGETAL_DECORATION", 5),
+                new SourceFeatureDecoration.Profile(FarmersDelightIds.NAMESPACE + ":sandy_shrub", "VEGETAL_DECORATION", 6),
+                new SourceFeatureDecoration.Profile(FarmersDelightIds.NAMESPACE + ":brown_mushroom_colony", "VEGETAL_DECORATION", 7),
+                new SourceFeatureDecoration.Profile(FarmersDelightIds.NAMESPACE + ":red_mushroom_colony", "VEGETAL_DECORATION", 8)
+        ), features().bind("wild-crop-worldgen")));
+        pm.registerEvents(wildCrops, this);
+    }
+
+    private void registerInteropAndHud() {
+        CookeryInterop interop = manage(new CookeryInterop(this));
+        interop.register();
+        BlockHudService.instance().register(this, 60, FarmersDelightBlockHud::provide);
+    }
+}

@@ -1,0 +1,2301 @@
+items:
+  kaleidoscope_farmersdelight:stove:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.stove>'
+    model: kaleidoscope_farmersdelight:item/stove
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:stove
+  kaleidoscope_farmersdelight:cooking_pot:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.cooking_pot>'
+      components:
+        minecraft:max_stack_size: 1
+    model: kaleidoscope_farmersdelight:item/cooking_pot
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:cooking_pot
+  kaleidoscope_farmersdelight:cutting_board:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.cutting_board>'
+    model: kaleidoscope_farmersdelight:item/cutting_board
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:cutting_board
+  kaleidoscope_farmersdelight:wooden_basket:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.wooden_basket>'
+    model: kaleidoscope_farmersdelight:item/wooden_basket
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:wooden_basket
+  kaleidoscope_farmersdelight:bamboo_basket:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.bamboo_basket>'
+    model: kaleidoscope_farmersdelight:item/bamboo_basket
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:bamboo_basket
+  kaleidoscope_farmersdelight:carrot_crate:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.carrot_crate>'
+    model: kaleidoscope_farmersdelight:item/carrot_crate
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:carrot_crate
+  kaleidoscope_farmersdelight:potato_crate:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.potato_crate>'
+    model: kaleidoscope_farmersdelight:item/potato_crate
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:potato_crate
+  kaleidoscope_farmersdelight:beetroot_crate:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.beetroot_crate>'
+    model: kaleidoscope_farmersdelight:item/beetroot_crate
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:beetroot_crate
+  kaleidoscope_farmersdelight:cabbage_crate:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.cabbage_crate>'
+    model: kaleidoscope_farmersdelight:item/cabbage_crate
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:cabbage_crate
+  kaleidoscope_farmersdelight:tomato_crate:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.tomato_crate>'
+    model: kaleidoscope_farmersdelight:item/tomato_crate
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:tomato_crate
+  kaleidoscope_farmersdelight:onion_crate:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.onion_crate>'
+    model: kaleidoscope_farmersdelight:item/onion_crate
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:onion_crate
+  kaleidoscope_farmersdelight:rice_bale:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.rice_bale>'
+    model: kaleidoscope_farmersdelight:item/rice_bale
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:rice_bale
+  kaleidoscope_farmersdelight:rice_bag:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.rice_bag>'
+    model: kaleidoscope_farmersdelight:item/rice_bag
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:rice_bag
+  kaleidoscope_farmersdelight:straw_bale:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.straw_bale>'
+    model: kaleidoscope_farmersdelight:item/straw_bale
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:straw_bale
+  kaleidoscope_farmersdelight:safety_net:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.safety_net>'
+    model: kaleidoscope_farmersdelight:item/safety_net
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:safety_net
+  kaleidoscope_farmersdelight:rope:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.rope>'
+    model: kaleidoscope_farmersdelight:item/rope
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:rope
+  kaleidoscope_farmersdelight:rope_fence:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.rope_fence>'
+    model: kaleidoscope_farmersdelight:item/rope_fence
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:rope_fence
+  kaleidoscope_farmersdelight:rope_fence_gate:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.rope_fence_gate>'
+    model: kaleidoscope_farmersdelight:item/rope_fence_gate
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:rope_fence_gate
+  kaleidoscope_farmersdelight:canvas_rug:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.canvas_rug>'
+    model: kaleidoscope_farmersdelight:item/canvas_rug
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:canvas_rug
+  kaleidoscope_farmersdelight:tatami:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.tatami>'
+    model: kaleidoscope_farmersdelight:item/tatami
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:tatami
+  kaleidoscope_farmersdelight:full_tatami_mat:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.full_tatami_mat>'
+    model: kaleidoscope_farmersdelight:item/full_tatami_mat
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:full_tatami_mat
+  kaleidoscope_farmersdelight:half_tatami_mat:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.half_tatami_mat>'
+    model: kaleidoscope_farmersdelight:item/half_tatami_mat
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:half_tatami_mat
+  kaleidoscope_farmersdelight:organic_compost:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.organic_compost>'
+    model: kaleidoscope_farmersdelight:item/organic_compost
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:organic_compost
+  kaleidoscope_farmersdelight:rich_soil:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.rich_soil>'
+    model: kaleidoscope_farmersdelight:item/rich_soil
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:rich_soil
+  kaleidoscope_farmersdelight:rich_soil_farmland:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.rich_soil_farmland>'
+    model: kaleidoscope_farmersdelight:item/rich_soil_farmland
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:rich_soil_farmland
+  kaleidoscope_farmersdelight:brown_mushroom_colony:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.brown_mushroom_colony>'
+    model: kaleidoscope_farmersdelight:item/brown_mushroom_colony
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:brown_mushroom_colony
+  kaleidoscope_farmersdelight:red_mushroom_colony:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.red_mushroom_colony>'
+    model: kaleidoscope_farmersdelight:item/red_mushroom_colony
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:red_mushroom_colony
+  kaleidoscope_farmersdelight:sandy_shrub:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.sandy_shrub>'
+    model: kaleidoscope_farmersdelight:item/sandy_shrub
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:sandy_shrub
+  kaleidoscope_farmersdelight:wild_cabbages:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.wild_cabbages>'
+    model: kaleidoscope_farmersdelight:item/wild_cabbages
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:wild_cabbages
+  kaleidoscope_farmersdelight:wild_onions:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.wild_onions>'
+    model: kaleidoscope_farmersdelight:item/wild_onions
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:wild_onions
+  kaleidoscope_farmersdelight:wild_tomatoes:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.wild_tomatoes>'
+    model: kaleidoscope_farmersdelight:item/wild_tomatoes
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:wild_tomatoes
+  kaleidoscope_farmersdelight:wild_carrots:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.wild_carrots>'
+    model: kaleidoscope_farmersdelight:item/wild_carrots
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:wild_carrots
+  kaleidoscope_farmersdelight:wild_potatoes:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.wild_potatoes>'
+    model: kaleidoscope_farmersdelight:item/wild_potatoes
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:wild_potatoes
+  kaleidoscope_farmersdelight:wild_beetroots:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.wild_beetroots>'
+    model: kaleidoscope_farmersdelight:item/wild_beetroots
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:wild_beetroots
+  kaleidoscope_farmersdelight:wild_rice:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.wild_rice>'
+    model: kaleidoscope_farmersdelight:item/wild_rice
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:wild_rice
+  kaleidoscope_farmersdelight:apple_pie:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.apple_pie>'
+    model: kaleidoscope_farmersdelight:item/apple_pie
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:apple_pie
+  kaleidoscope_farmersdelight:sweet_berry_cheesecake:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.sweet_berry_cheesecake>'
+    model: kaleidoscope_farmersdelight:item/sweet_berry_cheesecake
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:sweet_berry_cheesecake
+  kaleidoscope_farmersdelight:chocolate_pie:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.chocolate_pie>'
+    model: kaleidoscope_farmersdelight:item/chocolate_pie
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:chocolate_pie
+  kaleidoscope_farmersdelight:roast_chicken_block:
+    material: minecraft:paper
+    settings:
+      tags:
+        - farmersdelight:feasts
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.roast_chicken_block>'
+      components:
+        minecraft:max_stack_size: 1
+    model: kaleidoscope_farmersdelight:item/roast_chicken_block
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:roast_chicken_block
+  kaleidoscope_farmersdelight:stuffed_pumpkin_block:
+    material: minecraft:paper
+    settings:
+      tags:
+        - farmersdelight:feasts
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.stuffed_pumpkin_block>'
+      components:
+        minecraft:max_stack_size: 1
+    model: kaleidoscope_farmersdelight:item/stuffed_pumpkin_block
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:stuffed_pumpkin_block
+  kaleidoscope_farmersdelight:honey_glazed_ham_block:
+    material: minecraft:paper
+    settings:
+      tags:
+        - farmersdelight:feasts
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.honey_glazed_ham_block>'
+      components:
+        minecraft:max_stack_size: 1
+    model: kaleidoscope_farmersdelight:item/honey_glazed_ham_block
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:honey_glazed_ham_block
+  kaleidoscope_farmersdelight:shepherds_pie_block:
+    material: minecraft:paper
+    settings:
+      tags:
+        - farmersdelight:feasts
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.shepherds_pie_block>'
+      components:
+        minecraft:max_stack_size: 1
+    model: kaleidoscope_farmersdelight:item/shepherds_pie_block
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:shepherds_pie_block
+  kaleidoscope_farmersdelight:gleaming_salad_block:
+    material: minecraft:paper
+    settings:
+      tags:
+        - farmersdelight:feasts
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.gleaming_salad_block>'
+      components:
+        minecraft:max_stack_size: 1
+    model: kaleidoscope_farmersdelight:item/gleaming_salad_block
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:gleaming_salad_block
+  kaleidoscope_farmersdelight:rice_roll_medley_block:
+    material: minecraft:paper
+    settings:
+      tags:
+        - farmersdelight:feasts
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.rice_roll_medley_block>'
+      components:
+        minecraft:max_stack_size: 1
+    model: kaleidoscope_farmersdelight:item/rice_roll_medley_block
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:rice_roll_medley_block
+  kaleidoscope_farmersdelight:oak_cabinet:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.oak_cabinet>'
+    model: kaleidoscope_farmersdelight:item/oak_cabinet
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:oak_cabinet
+  kaleidoscope_farmersdelight:spruce_cabinet:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.spruce_cabinet>'
+    model: kaleidoscope_farmersdelight:item/spruce_cabinet
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:spruce_cabinet
+  kaleidoscope_farmersdelight:birch_cabinet:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.birch_cabinet>'
+    model: kaleidoscope_farmersdelight:item/birch_cabinet
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:birch_cabinet
+  kaleidoscope_farmersdelight:jungle_cabinet:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.jungle_cabinet>'
+    model: kaleidoscope_farmersdelight:item/jungle_cabinet
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:jungle_cabinet
+  kaleidoscope_farmersdelight:acacia_cabinet:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.acacia_cabinet>'
+    model: kaleidoscope_farmersdelight:item/acacia_cabinet
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:acacia_cabinet
+  kaleidoscope_farmersdelight:dark_oak_cabinet:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.dark_oak_cabinet>'
+    model: kaleidoscope_farmersdelight:item/dark_oak_cabinet
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:dark_oak_cabinet
+  kaleidoscope_farmersdelight:mangrove_cabinet:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.mangrove_cabinet>'
+    model: kaleidoscope_farmersdelight:item/mangrove_cabinet
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:mangrove_cabinet
+  kaleidoscope_farmersdelight:cherry_cabinet:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.cherry_cabinet>'
+    model: kaleidoscope_farmersdelight:item/cherry_cabinet
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:cherry_cabinet
+  kaleidoscope_farmersdelight:bamboo_cabinet:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.bamboo_cabinet>'
+    model: kaleidoscope_farmersdelight:item/bamboo_cabinet
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:bamboo_cabinet
+  kaleidoscope_farmersdelight:crimson_cabinet:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.crimson_cabinet>'
+    model: kaleidoscope_farmersdelight:item/crimson_cabinet
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:crimson_cabinet
+  kaleidoscope_farmersdelight:warped_cabinet:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.warped_cabinet>'
+    model: kaleidoscope_farmersdelight:item/warped_cabinet
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:warped_cabinet
+  kaleidoscope_farmersdelight:skillet:
+    material: minecraft:iron_shovel
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.skillet>'
+      components:
+        minecraft:max_stack_size: 1
+        minecraft:max_damage: 250
+    model: kaleidoscope_farmersdelight:item/skillet
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:skillet
+  kaleidoscope_farmersdelight:canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:canvas_sign
+  kaleidoscope_farmersdelight:hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:hanging_canvas_sign
+  kaleidoscope_farmersdelight:white_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.white_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/white_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:white_canvas_sign
+  kaleidoscope_farmersdelight:white_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.white_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/white_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:white_hanging_canvas_sign
+  kaleidoscope_farmersdelight:orange_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.orange_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/orange_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:orange_canvas_sign
+  kaleidoscope_farmersdelight:orange_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.orange_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/orange_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:orange_hanging_canvas_sign
+  kaleidoscope_farmersdelight:magenta_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.magenta_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/magenta_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:magenta_canvas_sign
+  kaleidoscope_farmersdelight:magenta_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.magenta_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/magenta_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:magenta_hanging_canvas_sign
+  kaleidoscope_farmersdelight:light_blue_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.light_blue_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/light_blue_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:light_blue_canvas_sign
+  kaleidoscope_farmersdelight:light_blue_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.light_blue_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/light_blue_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:light_blue_hanging_canvas_sign
+  kaleidoscope_farmersdelight:yellow_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.yellow_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/yellow_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:yellow_canvas_sign
+  kaleidoscope_farmersdelight:yellow_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.yellow_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/yellow_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:yellow_hanging_canvas_sign
+  kaleidoscope_farmersdelight:lime_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.lime_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/lime_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:lime_canvas_sign
+  kaleidoscope_farmersdelight:lime_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.lime_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/lime_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:lime_hanging_canvas_sign
+  kaleidoscope_farmersdelight:pink_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.pink_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/pink_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:pink_canvas_sign
+  kaleidoscope_farmersdelight:pink_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.pink_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/pink_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:pink_hanging_canvas_sign
+  kaleidoscope_farmersdelight:gray_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.gray_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/gray_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:gray_canvas_sign
+  kaleidoscope_farmersdelight:gray_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.gray_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/gray_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:gray_hanging_canvas_sign
+  kaleidoscope_farmersdelight:light_gray_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.light_gray_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/light_gray_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:light_gray_canvas_sign
+  kaleidoscope_farmersdelight:light_gray_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.light_gray_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/light_gray_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:light_gray_hanging_canvas_sign
+  kaleidoscope_farmersdelight:cyan_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.cyan_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/cyan_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:cyan_canvas_sign
+  kaleidoscope_farmersdelight:cyan_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.cyan_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/cyan_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:cyan_hanging_canvas_sign
+  kaleidoscope_farmersdelight:purple_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.purple_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/purple_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:purple_canvas_sign
+  kaleidoscope_farmersdelight:purple_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.purple_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/purple_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:purple_hanging_canvas_sign
+  kaleidoscope_farmersdelight:blue_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.blue_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/blue_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:blue_canvas_sign
+  kaleidoscope_farmersdelight:blue_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.blue_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/blue_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:blue_hanging_canvas_sign
+  kaleidoscope_farmersdelight:brown_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.brown_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/brown_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:brown_canvas_sign
+  kaleidoscope_farmersdelight:brown_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.brown_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/brown_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:brown_hanging_canvas_sign
+  kaleidoscope_farmersdelight:green_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.green_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/green_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:green_canvas_sign
+  kaleidoscope_farmersdelight:green_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.green_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/green_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:green_hanging_canvas_sign
+  kaleidoscope_farmersdelight:red_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.red_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/red_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:red_canvas_sign
+  kaleidoscope_farmersdelight:red_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.red_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/red_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:red_hanging_canvas_sign
+  kaleidoscope_farmersdelight:black_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.black_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/black_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:black_canvas_sign
+  kaleidoscope_farmersdelight:black_hanging_canvas_sign:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.black_hanging_canvas_sign>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/black_hanging_canvas_sign
+    behavior:
+      type: furniture_item
+      furniture: kaleidoscope_farmersdelight:black_hanging_canvas_sign
+  kaleidoscope_farmersdelight:flint_knife:
+    material: minecraft:stone_sword
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.flint_knife>'
+      components:
+        minecraft:max_damage: 131
+    model: kaleidoscope_farmersdelight:item/flint_knife
+  kaleidoscope_farmersdelight:iron_knife:
+    material: minecraft:iron_sword
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.iron_knife>'
+      components:
+        minecraft:max_damage: 250
+    model: kaleidoscope_farmersdelight:item/iron_knife
+  kaleidoscope_farmersdelight:golden_knife:
+    material: minecraft:golden_sword
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.golden_knife>'
+      components:
+        minecraft:max_damage: 32
+    model: kaleidoscope_farmersdelight:item/golden_knife
+  kaleidoscope_farmersdelight:diamond_knife:
+    material: minecraft:diamond_sword
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.diamond_knife>'
+      components:
+        minecraft:max_damage: 1561
+    model: kaleidoscope_farmersdelight:item/diamond_knife
+  kaleidoscope_farmersdelight:netherite_knife:
+    material: minecraft:netherite_sword
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.netherite_knife>'
+      components:
+        minecraft:max_damage: 2031
+    model: kaleidoscope_farmersdelight:item/netherite_knife
+  kaleidoscope_farmersdelight:straw:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.straw>'
+    model: kaleidoscope_farmersdelight:item/straw
+  kaleidoscope_farmersdelight:canvas:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.canvas>'
+    model: kaleidoscope_farmersdelight:item/canvas
+  kaleidoscope_farmersdelight:tree_bark:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.tree_bark>'
+    model: kaleidoscope_farmersdelight:item/tree_bark
+  kaleidoscope_farmersdelight:rice_panicle:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.rice_panicle>'
+    model: kaleidoscope_farmersdelight:item/rice_panicle
+  kaleidoscope_farmersdelight:rotten_tomato:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.rotten_tomato>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/rotten_tomato
+  kaleidoscope_farmersdelight:horse_feed:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.horse_feed>'
+      components:
+        minecraft:max_stack_size: 16
+    model: kaleidoscope_farmersdelight:item/horse_feed
+  kaleidoscope_farmersdelight:cabbage_seeds:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cabbage_seeds>'
+    model: kaleidoscope_farmersdelight:item/cabbage_seeds
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:cabbages
+  kaleidoscope_farmersdelight:tomato_seeds:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.tomato_seeds>'
+    model: kaleidoscope_farmersdelight:item/tomato_seeds
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:budding_tomatoes
+  kaleidoscope_farmersdelight:rice:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.rice>'
+    model: kaleidoscope_farmersdelight:item/rice
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:rice
+  kaleidoscope_farmersdelight:cabbage:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cabbage>'
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.6
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/cabbage
+  kaleidoscope_farmersdelight:tomato:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.tomato>'
+      components:
+        minecraft:food:
+          nutrition: 1
+          saturation: 0.6
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/tomato
+  kaleidoscope_farmersdelight:onion:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.onion>'
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.6
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/onion
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:onions
+  kaleidoscope_farmersdelight:fried_egg:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.fried_egg>'
+      components:
+        minecraft:food:
+          nutrition: 4
+          saturation: 3.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/fried_egg
+  kaleidoscope_farmersdelight:tomato_sauce:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.tomato_sauce>'
+      components:
+        minecraft:food:
+          nutrition: 4
+          saturation: 3.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/tomato_sauce
+  kaleidoscope_farmersdelight:wheat_dough:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.wheat_dough>'
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/wheat_dough
+  kaleidoscope_farmersdelight:raw_pasta:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.raw_pasta>'
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/raw_pasta
+  kaleidoscope_farmersdelight:pie_crust:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.pie_crust>'
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 0.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/pie_crust
+  kaleidoscope_farmersdelight:pumpkin_slice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.pumpkin_slice>'
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 1.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/pumpkin_slice
+  kaleidoscope_farmersdelight:cabbage_leaf:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cabbage_leaf>'
+      components:
+        minecraft:food:
+          nutrition: 1
+          saturation: 0.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/cabbage_leaf
+  kaleidoscope_farmersdelight:minced_beef:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.minced_beef>'
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/minced_beef
+  kaleidoscope_farmersdelight:beef_patty:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.beef_patty>'
+      components:
+        minecraft:food:
+          nutrition: 4
+          saturation: 6.4
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/beef_patty
+  kaleidoscope_farmersdelight:chicken_cuts:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.chicken_cuts>'
+      components:
+        minecraft:food:
+          nutrition: 1
+          saturation: 0.6
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/chicken_cuts
+  kaleidoscope_farmersdelight:cooked_chicken_cuts:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cooked_chicken_cuts>'
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 3.6
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/cooked_chicken_cuts
+  kaleidoscope_farmersdelight:bacon:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.bacon>'
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 1.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/bacon
+  kaleidoscope_farmersdelight:cooked_bacon:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cooked_bacon>'
+      components:
+        minecraft:food:
+          nutrition: 4
+          saturation: 6.4
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/cooked_bacon
+  kaleidoscope_farmersdelight:cod_slice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cod_slice>'
+      components:
+        minecraft:food:
+          nutrition: 1
+          saturation: 0.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/cod_slice
+  kaleidoscope_farmersdelight:cooked_cod_slice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cooked_cod_slice>'
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 3.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/cooked_cod_slice
+  kaleidoscope_farmersdelight:salmon_slice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.salmon_slice>'
+      components:
+        minecraft:food:
+          nutrition: 1
+          saturation: 0.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/salmon_slice
+  kaleidoscope_farmersdelight:cooked_salmon_slice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cooked_salmon_slice>'
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 4.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/cooked_salmon_slice
+  kaleidoscope_farmersdelight:mutton_chops:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.mutton_chops>'
+      components:
+        minecraft:food:
+          nutrition: 1
+          saturation: 0.6
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/mutton_chops
+  kaleidoscope_farmersdelight:cooked_mutton_chops:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cooked_mutton_chops>'
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 4.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/cooked_mutton_chops
+  kaleidoscope_farmersdelight:ham:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.ham>'
+      components:
+        minecraft:food:
+          nutrition: 5
+          saturation: 3.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/ham
+  kaleidoscope_farmersdelight:smoked_ham:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.smoked_ham>'
+      components:
+        minecraft:food:
+          nutrition: 10
+          saturation: 16.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/smoked_ham
+  kaleidoscope_farmersdelight:melon_popsicle:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.melon_popsicle>'
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 1.2
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/melon_popsicle
+  kaleidoscope_farmersdelight:sweet_berry_cookie:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.sweet_berry_cookie>'
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 0.4
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/sweet_berry_cookie
+  kaleidoscope_farmersdelight:honey_cookie:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.honey_cookie>'
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 0.4
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/honey_cookie
+  kaleidoscope_farmersdelight:cake_slice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cake_slice>'
+      components:
+        minecraft:food:
+          nutrition: 2
+          saturation: 0.4
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/cake_slice
+  kaleidoscope_farmersdelight:apple_pie_slice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.apple_pie_slice>'
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 1.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/apple_pie_slice
+  kaleidoscope_farmersdelight:sweet_berry_cheesecake_slice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.sweet_berry_cheesecake_slice>'
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 1.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/sweet_berry_cheesecake_slice
+  kaleidoscope_farmersdelight:chocolate_pie_slice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.chocolate_pie_slice>'
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 1.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/chocolate_pie_slice
+  kaleidoscope_farmersdelight:pumpkin_pie_slice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.pumpkin_pie_slice>'
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 1.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/pumpkin_pie_slice
+  kaleidoscope_farmersdelight:fruit_salad:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.fruit_salad>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 6
+          saturation: 7.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/fruit_salad
+  kaleidoscope_farmersdelight:glow_berry_custard:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.glow_berry_custard>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 7
+          saturation: 8.4
+          can_always_eat: true
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:glass_bottle
+    model: kaleidoscope_farmersdelight:item/glow_berry_custard
+  kaleidoscope_farmersdelight:mixed_salad:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.mixed_salad>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 6
+          saturation: 7.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/mixed_salad
+  kaleidoscope_farmersdelight:nether_salad:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.nether_salad>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 5
+          saturation: 4.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/nether_salad
+  kaleidoscope_farmersdelight:barbecue_stick:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.barbecue_stick>'
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 14.4
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/barbecue_stick
+  kaleidoscope_farmersdelight:egg_sandwich:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.egg_sandwich>'
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 12.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/egg_sandwich
+  kaleidoscope_farmersdelight:chicken_sandwich:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.chicken_sandwich>'
+      components:
+        minecraft:food:
+          nutrition: 10
+          saturation: 16.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/chicken_sandwich
+  kaleidoscope_farmersdelight:hamburger:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.hamburger>'
+      components:
+        minecraft:food:
+          nutrition: 11
+          saturation: 17.6
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/hamburger
+  kaleidoscope_farmersdelight:bacon_sandwich:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.bacon_sandwich>'
+      components:
+        minecraft:food:
+          nutrition: 10
+          saturation: 16.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/bacon_sandwich
+  kaleidoscope_farmersdelight:mutton_wrap:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.mutton_wrap>'
+      components:
+        minecraft:food:
+          nutrition: 10
+          saturation: 16.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/mutton_wrap
+  kaleidoscope_farmersdelight:dumplings:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.dumplings>'
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 12.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/dumplings
+  kaleidoscope_farmersdelight:stuffed_potato:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.stuffed_potato>'
+      components:
+        minecraft:food:
+          nutrition: 10
+          saturation: 14.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/stuffed_potato
+  kaleidoscope_farmersdelight:cabbage_rolls:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cabbage_rolls>'
+      components:
+        minecraft:food:
+          nutrition: 5
+          saturation: 5.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/cabbage_rolls
+  kaleidoscope_farmersdelight:salmon_roll:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.salmon_roll>'
+      components:
+        minecraft:food:
+          nutrition: 7
+          saturation: 8.4
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/salmon_roll
+  kaleidoscope_farmersdelight:cod_roll:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cod_roll>'
+      components:
+        minecraft:food:
+          nutrition: 7
+          saturation: 8.4
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/cod_roll
+  kaleidoscope_farmersdelight:kelp_roll:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.kelp_roll>'
+      components:
+        minecraft:food:
+          nutrition: 12
+          saturation: 12.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 2.4
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/kelp_roll
+  kaleidoscope_farmersdelight:kelp_roll_slice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.kelp_roll_slice>'
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 6.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 0.8
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+    model: kaleidoscope_farmersdelight:item/kelp_roll_slice
+  kaleidoscope_farmersdelight:cooked_rice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cooked_rice>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 6
+          saturation: 4.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/cooked_rice
+  kaleidoscope_farmersdelight:bone_broth:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.bone_broth>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+        minecraft:food:
+          nutrition: 8
+          saturation: 11.2
+          can_always_eat: true
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/bone_broth
+  kaleidoscope_farmersdelight:beef_stew:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.beef_stew>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 12
+          saturation: 19.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/beef_stew
+  kaleidoscope_farmersdelight:vegetable_soup:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.vegetable_soup>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 12
+          saturation: 19.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/vegetable_soup
+  kaleidoscope_farmersdelight:fish_stew:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.fish_stew>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 12
+          saturation: 19.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/fish_stew
+  kaleidoscope_farmersdelight:onion_soup:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.onion_soup>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 12
+          saturation: 19.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/onion_soup
+  kaleidoscope_farmersdelight:chicken_soup:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.chicken_soup>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 12
+          saturation: 19.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/chicken_soup
+  kaleidoscope_farmersdelight:fried_rice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.fried_rice>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 12
+          saturation: 19.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/fried_rice
+  kaleidoscope_farmersdelight:pumpkin_soup:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.pumpkin_soup>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 14
+          saturation: 21.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/pumpkin_soup
+  kaleidoscope_farmersdelight:baked_cod_stew:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.baked_cod_stew>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 14
+          saturation: 21.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/baked_cod_stew
+  kaleidoscope_farmersdelight:noodle_soup:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.noodle_soup>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 14
+          saturation: 21.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/noodle_soup
+  kaleidoscope_farmersdelight:bacon_and_eggs:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.bacon_and_eggs>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 10
+          saturation: 12.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/bacon_and_eggs
+  kaleidoscope_farmersdelight:ratatouille:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.ratatouille>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 10
+          saturation: 12.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/ratatouille
+  kaleidoscope_farmersdelight:steak_and_potatoes:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.steak_and_potatoes>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 12
+          saturation: 19.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/steak_and_potatoes
+  kaleidoscope_farmersdelight:pasta_with_meatballs:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.pasta_with_meatballs>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 12
+          saturation: 19.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/pasta_with_meatballs
+  kaleidoscope_farmersdelight:pasta_with_mutton_chop:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.pasta_with_mutton_chop>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 12
+          saturation: 19.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/pasta_with_mutton_chop
+  kaleidoscope_farmersdelight:mushroom_rice:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.mushroom_rice>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 12
+          saturation: 19.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/mushroom_rice
+  kaleidoscope_farmersdelight:roasted_mutton_chops:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.roasted_mutton_chops>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 14
+          saturation: 21.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/roasted_mutton_chops
+  kaleidoscope_farmersdelight:vegetable_noodles:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.vegetable_noodles>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 14
+          saturation: 21.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/vegetable_noodles
+  kaleidoscope_farmersdelight:squid_ink_pasta:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.squid_ink_pasta>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 14
+          saturation: 21.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/squid_ink_pasta
+  kaleidoscope_farmersdelight:grilled_salmon:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.grilled_salmon>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 14
+          saturation: 21.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/grilled_salmon
+  kaleidoscope_farmersdelight:roast_chicken:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.roast_chicken>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 14
+          saturation: 21.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/roast_chicken
+  kaleidoscope_farmersdelight:stuffed_pumpkin:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.stuffed_pumpkin>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 14
+          saturation: 21.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/stuffed_pumpkin
+  kaleidoscope_farmersdelight:honey_glazed_ham:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.honey_glazed_ham>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 14
+          saturation: 21.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/honey_glazed_ham
+  kaleidoscope_farmersdelight:shepherds_pie:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.shepherds_pie>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 14
+          saturation: 21.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/shepherds_pie
+  kaleidoscope_farmersdelight:gleaming_salad:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.gleaming_salad>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 14
+          saturation: 21.0
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/gleaming_salad
+  kaleidoscope_farmersdelight:dog_food:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.dog_food>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:food:
+          nutrition: 4
+          saturation: 1.6
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:bowl
+    model: kaleidoscope_farmersdelight:item/dog_food
+  kaleidoscope_farmersdelight:milk_bottle:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.milk_bottle>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+      use_remainder:
+        id: minecraft:glass_bottle
+    model: kaleidoscope_farmersdelight:item/milk_bottle
+  kaleidoscope_farmersdelight:hot_cocoa:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.hot_cocoa>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+      use_remainder:
+        id: minecraft:glass_bottle
+    model: kaleidoscope_farmersdelight:item/hot_cocoa
+  kaleidoscope_farmersdelight:apple_cider:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.apple_cider>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+      use_remainder:
+        id: minecraft:glass_bottle
+    model: kaleidoscope_farmersdelight:item/apple_cider
+  kaleidoscope_farmersdelight:melon_juice:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.melon_juice>'
+      components:
+        minecraft:max_stack_size: 16
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: drink
+          sound: minecraft:entity.generic.drink
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+      use_remainder:
+        id: minecraft:glass_bottle
+    model: kaleidoscope_farmersdelight:item/melon_juice

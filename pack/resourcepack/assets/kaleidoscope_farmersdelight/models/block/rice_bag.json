@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "kaleidoscope_farmersdelight:block/rice_bag_bottom",
+    "east": "kaleidoscope_farmersdelight:block/rice_bag_side",
+    "north": "kaleidoscope_farmersdelight:block/rice_bag_side_tied",
+    "particle": "kaleidoscope_farmersdelight:block/rice_bag_top",
+    "south": "kaleidoscope_farmersdelight:block/rice_bag_side_tied",
+    "up": "kaleidoscope_farmersdelight:block/rice_bag_top",
+    "west": "kaleidoscope_farmersdelight:block/rice_bag_side"
+  }
+}

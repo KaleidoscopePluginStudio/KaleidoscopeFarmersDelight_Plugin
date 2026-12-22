@@ -1,0 +1,9 @@
+{
+  "parent": "kaleidoscope_farmersdelight:block/template_pie_slice1",
+  "textures": {
+    "bottom": "kaleidoscope_farmersdelight:block/pie_bottom",
+    "inner": "kaleidoscope_farmersdelight:block/apple_pie_inner",
+    "side": "kaleidoscope_farmersdelight:block/pie_side",
+    "top": "kaleidoscope_farmersdelight:block/apple_pie_top"
+  }
+}

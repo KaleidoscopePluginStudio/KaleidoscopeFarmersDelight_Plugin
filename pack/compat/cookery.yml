@@ -1,0 +1,135 @@
+# Cross-addon interoperability with KaleidoscopeCookery, Grilling, Nether, ChineseFood, and WorldLiquor.
+# Installed into configuration/compat/cookery.yml automatically when KaleidoscopeCookery is present.
+item_tags:
+  kaleidoscopecookery:kitchen_knife:
+    - craftengine:kaleidoscope_farmersdelight:flint_knife
+    - craftengine:kaleidoscope_farmersdelight:iron_knife
+    - craftengine:kaleidoscope_farmersdelight:golden_knife
+    - craftengine:kaleidoscope_farmersdelight:diamond_knife
+    - craftengine:kaleidoscope_farmersdelight:netherite_knife
+  c:foods/cooked_rice:
+    - craftengine:kaleidoscope_farmersdelight:cooked_rice
+  c:raw_ham:
+    - craftengine:kaleidoscope_farmersdelight:ham
+  c:raw_pork:
+    - craftengine:kaleidoscope_farmersdelight:ham
+    - craftengine:kaleidoscope_farmersdelight:bacon
+  c:foods/raw_pork:
+    - craftengine:kaleidoscope_farmersdelight:ham
+    - craftengine:kaleidoscope_farmersdelight:bacon
+  c:foods/cooked_ham:
+    - craftengine:kaleidoscope_farmersdelight:smoked_ham
+  c:foods/raw_beef:
+    - craftengine:kaleidoscope_farmersdelight:minced_beef
+  c:foods/raw_chicken:
+    - craftengine:kaleidoscope_farmersdelight:chicken_cuts
+  c:foods/raw_mutton:
+    - craftengine:kaleidoscope_farmersdelight:mutton_chops
+  c:foods/raw_cod:
+    - craftengine:kaleidoscope_farmersdelight:cod_slice
+  c:foods/raw_salmon:
+    - craftengine:kaleidoscope_farmersdelight:salmon_slice
+  c:raw_meats:
+    - craftengine:kaleidoscope_farmersdelight:minced_beef
+    - craftengine:kaleidoscope_farmersdelight:bacon
+    - craftengine:kaleidoscope_farmersdelight:ham
+    - craftengine:kaleidoscope_farmersdelight:chicken_cuts
+    - craftengine:kaleidoscope_farmersdelight:mutton_chops
+    - craftengine:kaleidoscope_farmersdelight:cod_slice
+    - craftengine:kaleidoscope_farmersdelight:salmon_slice
+  c:vegetables:
+    - craftengine:kaleidoscope_farmersdelight:cabbage
+    - craftengine:kaleidoscope_farmersdelight:cabbage_leaf
+    - craftengine:kaleidoscope_farmersdelight:onion
+    - craftengine:kaleidoscope_farmersdelight:tomato
+  c:crops:
+    - craftengine:kaleidoscope_farmersdelight:cabbage
+    - craftengine:kaleidoscope_farmersdelight:onion
+    - craftengine:kaleidoscope_farmersdelight:tomato
+    - craftengine:kaleidoscope_farmersdelight:rice
+    - craftengine:kaleidoscope_farmersdelight:rice_panicle
+  c:crops/tomato:
+    - craftengine:kaleidoscope_farmersdelight:tomato
+  c:crops/cabbage:
+    - craftengine:kaleidoscope_farmersdelight:cabbage
+    - craftengine:kaleidoscope_farmersdelight:cabbage_leaf
+  c:crops/onion:
+    - craftengine:kaleidoscope_farmersdelight:onion
+  c:crops/rice:
+    - craftengine:kaleidoscope_farmersdelight:rice
+  c:foods/leafy_green:
+    - craftengine:kaleidoscope_farmersdelight:cabbage
+    - craftengine:kaleidoscope_farmersdelight:cabbage_leaf
+  c:foods/vegetable:
+    - craftengine:kaleidoscope_farmersdelight:cabbage
+    - craftengine:kaleidoscope_farmersdelight:cabbage_leaf
+    - craftengine:kaleidoscope_farmersdelight:onion
+    - craftengine:kaleidoscope_farmersdelight:tomato
+  c:foods/dough:
+    - craftengine:kaleidoscope_farmersdelight:wheat_dough
+  c:foods/pasta:
+    - craftengine:kaleidoscope_farmersdelight:raw_pasta
+  c:foods/cooked_egg:
+    - craftengine:kaleidoscope_farmersdelight:fried_egg
+  c:drinks/milk:
+    - craftengine:kaleidoscope_farmersdelight:milk_bottle
+  c:seeds:
+    - craftengine:kaleidoscope_farmersdelight:cabbage_seeds
+    - craftengine:kaleidoscope_farmersdelight:tomato_seeds
+    - craftengine:kaleidoscope_farmersdelight:rice
+  farmersdelight:feasts:
+    - craftengine:kaleidoscope_farmersdelight:roast_chicken_block
+    - craftengine:kaleidoscope_farmersdelight:stuffed_pumpkin_block
+    - craftengine:kaleidoscope_farmersdelight:honey_glazed_ham_block
+    - craftengine:kaleidoscope_farmersdelight:shepherds_pie_block
+    - craftengine:kaleidoscope_farmersdelight:gleaming_salad_block
+    - craftengine:kaleidoscope_farmersdelight:rice_roll_medley_block
+
+chopping_board_raws:
+  kaleidoscope_farmersdelight:optional/nether/chopping_board/ham_slice:
+    require: kaleidoscope_farmersdelight:ham
+    require_available_items: true
+    stage: 6
+    mode: single
+    result:
+      - kaleidoscope_nether:ham_slice 2 100
+
+# 1.21.1 has no use_remainder component; return empty bowls & bottles via Cookery's dish_carrier registry.
+$$<1.21.2:
+  dish_carrier:
+    kaleidoscope_farmersdelight:tomato_sauce: minecraft:bowl
+    kaleidoscope_farmersdelight:fruit_salad: minecraft:bowl
+    kaleidoscope_farmersdelight:glow_berry_custard: minecraft:glass_bottle
+    kaleidoscope_farmersdelight:mixed_salad: minecraft:bowl
+    kaleidoscope_farmersdelight:nether_salad: minecraft:bowl
+    kaleidoscope_farmersdelight:cooked_rice: minecraft:bowl
+    kaleidoscope_farmersdelight:bone_broth: minecraft:bowl
+    kaleidoscope_farmersdelight:beef_stew: minecraft:bowl
+    kaleidoscope_farmersdelight:vegetable_soup: minecraft:bowl
+    kaleidoscope_farmersdelight:fish_stew: minecraft:bowl
+    kaleidoscope_farmersdelight:onion_soup: minecraft:bowl
+    kaleidoscope_farmersdelight:chicken_soup: minecraft:bowl
+    kaleidoscope_farmersdelight:fried_rice: minecraft:bowl
+    kaleidoscope_farmersdelight:pumpkin_soup: minecraft:bowl
+    kaleidoscope_farmersdelight:baked_cod_stew: minecraft:bowl
+    kaleidoscope_farmersdelight:noodle_soup: minecraft:bowl
+    kaleidoscope_farmersdelight:bacon_and_eggs: minecraft:bowl
+    kaleidoscope_farmersdelight:ratatouille: minecraft:bowl
+    kaleidoscope_farmersdelight:steak_and_potatoes: minecraft:bowl
+    kaleidoscope_farmersdelight:pasta_with_meatballs: minecraft:bowl
+    kaleidoscope_farmersdelight:pasta_with_mutton_chop: minecraft:bowl
+    kaleidoscope_farmersdelight:mushroom_rice: minecraft:bowl
+    kaleidoscope_farmersdelight:roasted_mutton_chops: minecraft:bowl
+    kaleidoscope_farmersdelight:vegetable_noodles: minecraft:bowl
+    kaleidoscope_farmersdelight:squid_ink_pasta: minecraft:bowl
+    kaleidoscope_farmersdelight:grilled_salmon: minecraft:bowl
+    kaleidoscope_farmersdelight:roast_chicken: minecraft:bowl
+    kaleidoscope_farmersdelight:stuffed_pumpkin: minecraft:bowl
+    kaleidoscope_farmersdelight:honey_glazed_ham: minecraft:bowl
+    kaleidoscope_farmersdelight:shepherds_pie: minecraft:bowl
+    kaleidoscope_farmersdelight:gleaming_salad: minecraft:bowl
+    kaleidoscope_farmersdelight:dog_food: minecraft:bowl
+    kaleidoscope_farmersdelight:milk_bottle: minecraft:glass_bottle
+    kaleidoscope_farmersdelight:hot_cocoa: minecraft:glass_bottle
+    kaleidoscope_farmersdelight:apple_cider: minecraft:glass_bottle
+    kaleidoscope_farmersdelight:melon_juice: minecraft:glass_bottle

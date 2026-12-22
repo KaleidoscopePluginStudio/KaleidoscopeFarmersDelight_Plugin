@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "kaleidoscope_farmersdelight:block/cherry_cabinet_front",
+    "side": "kaleidoscope_farmersdelight:block/cherry_cabinet_side",
+    "top": "kaleidoscope_farmersdelight:block/cherry_cabinet_top"
+  }
+}

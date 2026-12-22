@@ -1,0 +1,31 @@
+name: KaleidoscopeFarmersDelightPlugin
+version: '${version}'
+main: ict.minesunshineone.farmersdelight.plugin.KaleidoscopeFarmersDelightPlugin
+bootstrapper: ict.minesunshineone.farmersdelight.bootstrap.FarmersDelightBootstrap
+api-version: '1.21'
+folia-supported: true
+authors: [MineSunshineOne]
+dependencies:
+  bootstrap:
+    CraftEngine:
+      load: BEFORE
+      required: true
+      join-classpath: false
+    KaleidoscopeCookeryPlugin:
+      load: BEFORE
+      required: true
+      join-classpath: true
+  server:
+    CraftEngine:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    KaleidoscopeCookeryPlugin:
+      load: BEFORE
+      required: true
+      join-classpath: true
+permissions:
+  kaleidoscope_farmersdelight.recipe.browse:
+    default: op
+  kaleidoscope_farmersdelight.admin:
+    default: op

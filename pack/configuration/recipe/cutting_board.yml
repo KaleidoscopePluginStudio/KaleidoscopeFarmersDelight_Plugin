@@ -1,0 +1,993 @@
+kaleidoscope_farmersdelight:cutting_board_recipes:
+  kaleidoscope_farmersdelight:cutting/acacia_log:
+    ingredients:
+      - minecraft:acacia_log
+    tool: axe
+    results:
+      - id: minecraft:stripped_acacia_log
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/acacia_wood:
+    ingredients:
+      - minecraft:acacia_wood
+    tool: axe
+    results:
+      - id: minecraft:stripped_acacia_wood
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/allium:
+    ingredients:
+      - minecraft:allium
+    tool: knife
+    results:
+      - id: minecraft:magenta_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/apple_pie:
+    ingredients:
+      - kaleidoscope_farmersdelight:apple_pie
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:apple_pie_slice
+        count: 4
+  kaleidoscope_farmersdelight:cutting/azure_bluet:
+    ingredients:
+      - minecraft:azure_bluet
+    tool: knife
+    results:
+      - id: minecraft:light_gray_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/bamboo_basket:
+    ingredients:
+      - kaleidoscope_farmersdelight:bamboo_basket
+    tool: axe
+    results:
+      - id: kaleidoscope_farmersdelight:canvas
+        count: 1
+      - id: minecraft:bamboo
+        count: 1
+  kaleidoscope_farmersdelight:cutting/bamboo_block:
+    ingredients:
+      - minecraft:bamboo_block
+    tool: axe
+    results:
+      - id: minecraft:stripped_bamboo_block
+        count: 1
+      - id: kaleidoscope_farmersdelight:straw
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/beef:
+    ingredients:
+      - minecraft:beef
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:minced_beef
+        count: 2
+  kaleidoscope_farmersdelight:cutting/birch_log:
+    ingredients:
+      - minecraft:birch_log
+    tool: axe
+    results:
+      - id: minecraft:stripped_birch_log
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/birch_wood:
+    ingredients:
+      - minecraft:birch_wood
+    tool: axe
+    results:
+      - id: minecraft:stripped_birch_wood
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/blue_orchid:
+    ingredients:
+      - minecraft:blue_orchid
+    tool: knife
+    results:
+      - id: minecraft:light_blue_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/brown_mushroom_colony:
+    ingredients:
+      - kaleidoscope_farmersdelight:brown_mushroom_colony
+    tool: knife
+    results:
+      - id: minecraft:brown_mushroom
+        count: 5
+  kaleidoscope_farmersdelight:cutting/cabbage:
+    ingredients:
+      - kaleidoscope_farmersdelight:cabbage
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:cabbage_leaf
+        count: 2
+  kaleidoscope_farmersdelight:cutting/cake:
+    ingredients:
+      - minecraft:cake
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:cake_slice
+        count: 7
+  kaleidoscope_farmersdelight:cutting/cherry_log:
+    ingredients:
+      - minecraft:cherry_log
+    tool: axe
+    results:
+      - id: minecraft:stripped_cherry_log
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/cherry_wood:
+    ingredients:
+      - minecraft:cherry_wood
+    tool: axe
+    results:
+      - id: minecraft:stripped_cherry_wood
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/chicken:
+    ingredients:
+      - minecraft:chicken
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:chicken_cuts
+        count: 2
+      - id: minecraft:bone_meal
+        count: 1
+  kaleidoscope_farmersdelight:cutting/chocolate_pie:
+    ingredients:
+      - kaleidoscope_farmersdelight:chocolate_pie
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:chocolate_pie_slice
+        count: 4
+  kaleidoscope_farmersdelight:cutting/clay:
+    ingredients:
+      - minecraft:clay
+    tool: shovel
+    results:
+      - id: minecraft:clay_ball
+        count: 4
+  kaleidoscope_farmersdelight:cutting/cod:
+    ingredients:
+      - minecraft:cod
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:cod_slice
+        count: 2
+      - id: minecraft:bone_meal
+        count: 1
+  kaleidoscope_farmersdelight:cutting/cooked_chicken:
+    ingredients:
+      - minecraft:cooked_chicken
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:cooked_chicken_cuts
+        count: 2
+      - id: minecraft:bone_meal
+        count: 1
+  kaleidoscope_farmersdelight:cutting/cooked_cod:
+    ingredients:
+      - minecraft:cooked_cod
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:cooked_cod_slice
+        count: 2
+      - id: minecraft:bone_meal
+        count: 1
+  kaleidoscope_farmersdelight:cutting/cooked_mutton:
+    ingredients:
+      - minecraft:cooked_mutton
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:cooked_mutton_chops
+        count: 2
+  kaleidoscope_farmersdelight:cutting/cooked_salmon:
+    ingredients:
+      - minecraft:cooked_salmon
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:cooked_salmon_slice
+        count: 2
+      - id: minecraft:bone_meal
+        count: 1
+  kaleidoscope_farmersdelight:cutting/cornflower:
+    ingredients:
+      - minecraft:cornflower
+    tool: knife
+    results:
+      - id: minecraft:blue_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/crimson_hyphae:
+    ingredients:
+      - minecraft:crimson_hyphae
+    tool: axe
+    results:
+      - id: minecraft:stripped_crimson_hyphae
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/crimson_stem:
+    ingredients:
+      - minecraft:crimson_stem
+    tool: axe
+    results:
+      - id: minecraft:stripped_crimson_stem
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/dandelion:
+    ingredients:
+      - minecraft:dandelion
+    tool: knife
+    results:
+      - id: minecraft:yellow_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/dark_oak_log:
+    ingredients:
+      - minecraft:dark_oak_log
+    tool: axe
+    results:
+      - id: minecraft:stripped_dark_oak_log
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/dark_oak_wood:
+    ingredients:
+      - minecraft:dark_oak_wood
+    tool: axe
+    results:
+      - id: minecraft:stripped_dark_oak_wood
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/gravel:
+    ingredients:
+      - minecraft:gravel
+    tool: shovel
+    results:
+      - id: minecraft:gravel
+        count: 1
+      - id: minecraft:flint
+        count: 1
+        chance: 0.1
+  kaleidoscope_farmersdelight:cutting/ham:
+    ingredients:
+      - kaleidoscope_farmersdelight:ham
+    tool: knife
+    results:
+      - id: minecraft:porkchop
+        count: 2
+      - id: minecraft:bone
+        count: 1
+  kaleidoscope_farmersdelight:cutting/ink_sac:
+    ingredients:
+      - minecraft:ink_sac
+    tool: knife
+    results:
+      - id: minecraft:black_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/jungle_log:
+    ingredients:
+      - minecraft:jungle_log
+    tool: axe
+    results:
+      - id: minecraft:stripped_jungle_log
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/jungle_wood:
+    ingredients:
+      - minecraft:jungle_wood
+    tool: axe
+    results:
+      - id: minecraft:stripped_jungle_wood
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/kelp_roll:
+    ingredients:
+      - kaleidoscope_farmersdelight:kelp_roll
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:kelp_roll_slice
+        count: 3
+  kaleidoscope_farmersdelight:cutting/lily_of_the_valley:
+    ingredients:
+      - minecraft:lily_of_the_valley
+    tool: knife
+    results:
+      - id: minecraft:white_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/mangrove_log:
+    ingredients:
+      - minecraft:mangrove_log
+    tool: axe
+    results:
+      - id: minecraft:stripped_mangrove_log
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/mangrove_wood:
+    ingredients:
+      - minecraft:mangrove_wood
+    tool: axe
+    results:
+      - id: minecraft:stripped_mangrove_wood
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/melon:
+    ingredients:
+      - minecraft:melon
+    tool: knife
+    results:
+      - id: minecraft:melon_slice
+        count: 9
+  kaleidoscope_farmersdelight:cutting/mutton:
+    ingredients:
+      - minecraft:mutton
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:mutton_chops
+        count: 2
+  kaleidoscope_farmersdelight:cutting/oak_log:
+    ingredients:
+      - minecraft:oak_log
+    tool: axe
+    results:
+      - id: minecraft:stripped_oak_log
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/oak_wood:
+    ingredients:
+      - minecraft:oak_wood
+    tool: axe
+    results:
+      - id: minecraft:stripped_oak_wood
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/orange_tulip:
+    ingredients:
+      - minecraft:orange_tulip
+    tool: knife
+    results:
+      - id: minecraft:orange_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/oxeye_daisy:
+    ingredients:
+      - minecraft:oxeye_daisy
+    tool: knife
+    results:
+      - id: minecraft:light_gray_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/pink_tulip:
+    ingredients:
+      - minecraft:pink_tulip
+    tool: knife
+    results:
+      - id: minecraft:pink_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/poppy:
+    ingredients:
+      - minecraft:poppy
+    tool: knife
+    results:
+      - id: minecraft:red_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/porkchop:
+    ingredients:
+      - minecraft:porkchop
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:bacon
+        count: 2
+  kaleidoscope_farmersdelight:cutting/pumpkin:
+    ingredients:
+      - minecraft:pumpkin
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:pumpkin_slice
+        count: 4
+  kaleidoscope_farmersdelight:cutting/pumpkin_pie:
+    ingredients:
+      - minecraft:pumpkin_pie
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:pumpkin_pie_slice
+        count: 4
+  kaleidoscope_farmersdelight:cutting/red_mushroom_colony:
+    ingredients:
+      - kaleidoscope_farmersdelight:red_mushroom_colony
+    tool: knife
+    results:
+      - id: minecraft:red_mushroom
+        count: 5
+  kaleidoscope_farmersdelight:cutting/red_tulip:
+    ingredients:
+      - minecraft:red_tulip
+    tool: knife
+    results:
+      - id: minecraft:red_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/rice_panicle:
+    ingredients:
+      - kaleidoscope_farmersdelight:rice_panicle
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:rice
+        count: 1
+      - id: kaleidoscope_farmersdelight:straw
+        count: 1
+  kaleidoscope_farmersdelight:cutting/salmon:
+    ingredients:
+      - minecraft:salmon
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:salmon_slice
+        count: 2
+      - id: minecraft:bone_meal
+        count: 1
+  kaleidoscope_farmersdelight:cutting/smoked_ham:
+    ingredients:
+      - kaleidoscope_farmersdelight:smoked_ham
+    tool: knife
+    results:
+      - id: minecraft:cooked_porkchop
+        count: 2
+      - id: minecraft:bone
+        count: 1
+  kaleidoscope_farmersdelight:cutting/spruce_log:
+    ingredients:
+      - minecraft:spruce_log
+    tool: axe
+    results:
+      - id: minecraft:stripped_spruce_log
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/spruce_wood:
+    ingredients:
+      - minecraft:spruce_wood
+    tool: axe
+    results:
+      - id: minecraft:stripped_spruce_wood
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/sweet_berry_cheesecake:
+    ingredients:
+      - kaleidoscope_farmersdelight:sweet_berry_cheesecake
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:sweet_berry_cheesecake_slice
+        count: 4
+  kaleidoscope_farmersdelight:cutting/tag_dough:
+    ingredients:
+      - kaleidoscope_farmersdelight:wheat_dough
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:raw_pasta
+        count: 1
+  kaleidoscope_farmersdelight:cutting/torchflower:
+    ingredients:
+      - minecraft:torchflower
+    tool: knife
+    results:
+      - id: minecraft:orange_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/warped_hyphae:
+    ingredients:
+      - minecraft:warped_hyphae
+    tool: axe
+    results:
+      - id: minecraft:stripped_warped_hyphae
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/warped_stem:
+    ingredients:
+      - minecraft:warped_stem
+    tool: axe
+    results:
+      - id: minecraft:stripped_warped_stem
+        count: 1
+      - id: kaleidoscope_farmersdelight:tree_bark
+        count: 1
+    sound: minecraft:item.axe.strip
+  kaleidoscope_farmersdelight:cutting/white_tulip:
+    ingredients:
+      - minecraft:white_tulip
+    tool: knife
+    results:
+      - id: minecraft:light_gray_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/wild_beetroots:
+    ingredients:
+      - kaleidoscope_farmersdelight:wild_beetroots
+    tool: knife
+    results:
+      - id: minecraft:beetroot_seeds
+        count: 1
+      - id: minecraft:red_dye
+        count: 1
+  kaleidoscope_farmersdelight:cutting/wild_cabbages:
+    ingredients:
+      - kaleidoscope_farmersdelight:wild_cabbages
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:cabbage_seeds
+        count: 1
+      - id: minecraft:yellow_dye
+        count: 2
+        chance: 0.5
+  kaleidoscope_farmersdelight:cutting/wild_carrots:
+    ingredients:
+      - kaleidoscope_farmersdelight:wild_carrots
+    tool: knife
+    results:
+      - id: minecraft:carrot
+        count: 1
+      - id: minecraft:light_gray_dye
+        count: 2
+        chance: 0.5
+  kaleidoscope_farmersdelight:cutting/wild_onions:
+    ingredients:
+      - kaleidoscope_farmersdelight:wild_onions
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:onion
+        count: 1
+      - id: minecraft:magenta_dye
+        count: 2
+      - id: minecraft:lime_dye
+        count: 1
+        chance: 0.1
+  kaleidoscope_farmersdelight:cutting/wild_potatoes:
+    ingredients:
+      - kaleidoscope_farmersdelight:wild_potatoes
+    tool: knife
+    results:
+      - id: minecraft:potato
+        count: 1
+      - id: minecraft:purple_dye
+        count: 2
+        chance: 0.5
+  kaleidoscope_farmersdelight:cutting/wild_rice:
+    ingredients:
+      - kaleidoscope_farmersdelight:wild_rice
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:rice
+        count: 1
+      - id: kaleidoscope_farmersdelight:straw
+        count: 1
+        chance: 0.5
+  kaleidoscope_farmersdelight:cutting/wild_tomatoes:
+    ingredients:
+      - kaleidoscope_farmersdelight:wild_tomatoes
+    tool: knife
+    results:
+      - id: kaleidoscope_farmersdelight:tomato_seeds
+        count: 1
+      - id: kaleidoscope_farmersdelight:tomato
+        count: 1
+        chance: 0.2
+      - id: minecraft:green_dye
+        count: 1
+        chance: 0.1
+  kaleidoscope_farmersdelight:cutting/wither_rose:
+    ingredients:
+      - minecraft:wither_rose
+    tool: knife
+    results:
+      - id: minecraft:black_dye
+        count: 2
+  kaleidoscope_farmersdelight:cutting/wooden_basket:
+    ingredients:
+      - kaleidoscope_farmersdelight:wooden_basket
+    tool: axe
+    results:
+      - id: kaleidoscope_farmersdelight:canvas
+        count: 1
+      - id: minecraft:stick
+        count: 1
+  kaleidoscope_farmersdelight:salvaging/acacia_chest_boat:
+    ingredients:
+      - minecraft:acacia_chest_boat
+    tool: hoe
+    results:
+      - id: minecraft:acacia_boat
+        count: 1
+      - id: minecraft:chest
+        count: 1
+  kaleidoscope_farmersdelight:salvaging/acacia_furniture:
+    ingredients:
+      - minecraft:acacia_door
+      - minecraft:acacia_trapdoor
+      - minecraft:acacia_sign
+      - minecraft:acacia_hanging_sign
+      - minecraft:acacia_fence
+      - minecraft:acacia_fence_gate
+      - minecraft:acacia_pressure_plate
+      - minecraft:acacia_button
+      - minecraft:acacia_boat
+      - kaleidoscope_farmersdelight:acacia_cabinet
+    tool: axe
+    results:
+      - id: minecraft:acacia_planks
+        count: 1
+        chance: 0.75
+  kaleidoscope_farmersdelight:salvaging/amethyst_block:
+    ingredients:
+      - minecraft:amethyst_block
+    tool: axe
+    results:
+      - id: minecraft:amethyst_shard
+        count: 4
+  kaleidoscope_farmersdelight:salvaging/bamboo_chest_raft:
+    ingredients:
+      - minecraft:bamboo_chest_raft
+    tool: hoe
+    results:
+      - id: minecraft:bamboo_raft
+        count: 1
+      - id: minecraft:chest
+        count: 1
+  kaleidoscope_farmersdelight:salvaging/bamboo_furniture:
+    ingredients:
+      - minecraft:bamboo_door
+      - minecraft:bamboo_trapdoor
+      - minecraft:bamboo_sign
+      - minecraft:bamboo_hanging_sign
+      - minecraft:bamboo_fence
+      - minecraft:bamboo_fence_gate
+      - minecraft:bamboo_pressure_plate
+      - minecraft:bamboo_button
+      - minecraft:bamboo_raft
+      - kaleidoscope_farmersdelight:bamboo_cabinet
+    tool: axe
+    results:
+      - id: minecraft:bamboo_planks
+        count: 1
+        chance: 0.75
+  kaleidoscope_farmersdelight:salvaging/birch_chest_boat:
+    ingredients:
+      - minecraft:birch_chest_boat
+    tool: hoe
+    results:
+      - id: minecraft:birch_boat
+        count: 1
+      - id: minecraft:chest
+        count: 1
+  kaleidoscope_farmersdelight:salvaging/birch_furniture:
+    ingredients:
+      - minecraft:birch_door
+      - minecraft:birch_trapdoor
+      - minecraft:birch_sign
+      - minecraft:birch_hanging_sign
+      - minecraft:birch_fence
+      - minecraft:birch_fence_gate
+      - minecraft:birch_pressure_plate
+      - minecraft:birch_button
+      - minecraft:birch_boat
+      - kaleidoscope_farmersdelight:birch_cabinet
+    tool: axe
+    results:
+      - id: minecraft:birch_planks
+        count: 1
+        chance: 0.75
+  kaleidoscope_farmersdelight:salvaging/bricks:
+    ingredients:
+      - minecraft:bricks
+    tool: axe
+    results:
+      - id: minecraft:brick
+        count: 4
+  kaleidoscope_farmersdelight:salvaging/cherry_chest_boat:
+    ingredients:
+      - minecraft:cherry_chest_boat
+    tool: hoe
+    results:
+      - id: minecraft:cherry_boat
+        count: 1
+      - id: minecraft:chest
+        count: 1
+  kaleidoscope_farmersdelight:salvaging/cherry_furniture:
+    ingredients:
+      - minecraft:cherry_door
+      - minecraft:cherry_trapdoor
+      - minecraft:cherry_sign
+      - minecraft:cherry_hanging_sign
+      - minecraft:cherry_fence
+      - minecraft:cherry_fence_gate
+      - minecraft:cherry_pressure_plate
+      - minecraft:cherry_button
+      - minecraft:cherry_boat
+      - kaleidoscope_farmersdelight:cherry_cabinet
+    tool: axe
+    results:
+      - id: minecraft:cherry_planks
+        count: 1
+        chance: 0.75
+  kaleidoscope_farmersdelight:salvaging/chest_minecart:
+    ingredients:
+      - minecraft:chest_minecart
+    tool: hoe
+    results:
+      - id: minecraft:minecart
+        count: 1
+      - id: minecraft:chest
+        count: 1
+    sound: minecraft:block.metal.break
+  kaleidoscope_farmersdelight:salvaging/crimson_furniture:
+    ingredients:
+      - minecraft:crimson_door
+      - minecraft:crimson_trapdoor
+      - minecraft:crimson_sign
+      - minecraft:crimson_hanging_sign
+      - minecraft:crimson_fence
+      - minecraft:crimson_fence_gate
+      - minecraft:crimson_pressure_plate
+      - minecraft:crimson_button
+      - kaleidoscope_farmersdelight:crimson_cabinet
+    tool: axe
+    results:
+      - id: minecraft:crimson_planks
+        count: 1
+        chance: 0.75
+  kaleidoscope_farmersdelight:salvaging/dark_oak_chest_boat:
+    ingredients:
+      - minecraft:dark_oak_chest_boat
+    tool: hoe
+    results:
+      - id: minecraft:dark_oak_boat
+        count: 1
+      - id: minecraft:chest
+        count: 1
+  kaleidoscope_farmersdelight:salvaging/dark_oak_furniture:
+    ingredients:
+      - minecraft:dark_oak_door
+      - minecraft:dark_oak_trapdoor
+      - minecraft:dark_oak_sign
+      - minecraft:dark_oak_hanging_sign
+      - minecraft:dark_oak_fence
+      - minecraft:dark_oak_fence_gate
+      - minecraft:dark_oak_pressure_plate
+      - minecraft:dark_oak_button
+      - minecraft:dark_oak_boat
+      - kaleidoscope_farmersdelight:dark_oak_cabinet
+    tool: axe
+    results:
+      - id: minecraft:dark_oak_planks
+        count: 1
+        chance: 0.75
+  kaleidoscope_farmersdelight:salvaging/deepslate:
+    ingredients:
+      - minecraft:deepslate
+    tool: axe
+    results:
+      - id: minecraft:cobbled_deepslate
+        count: 1
+  kaleidoscope_farmersdelight:salvaging/furnace_minecart:
+    ingredients:
+      - minecraft:furnace_minecart
+    tool: hoe
+    results:
+      - id: minecraft:minecart
+        count: 1
+      - id: minecraft:furnace
+        count: 1
+    sound: minecraft:block.metal.break
+  kaleidoscope_farmersdelight:salvaging/hopper_minecart:
+    ingredients:
+      - minecraft:hopper_minecart
+    tool: hoe
+    results:
+      - id: minecraft:minecart
+        count: 1
+      - id: minecraft:hopper
+        count: 1
+    sound: minecraft:block.metal.break
+  kaleidoscope_farmersdelight:salvaging/jungle_chest_boat:
+    ingredients:
+      - minecraft:jungle_chest_boat
+    tool: hoe
+    results:
+      - id: minecraft:jungle_boat
+        count: 1
+      - id: minecraft:chest
+        count: 1
+  kaleidoscope_farmersdelight:salvaging/jungle_furniture:
+    ingredients:
+      - minecraft:jungle_door
+      - minecraft:jungle_trapdoor
+      - minecraft:jungle_sign
+      - minecraft:jungle_hanging_sign
+      - minecraft:jungle_fence
+      - minecraft:jungle_fence_gate
+      - minecraft:jungle_pressure_plate
+      - minecraft:jungle_button
+      - minecraft:jungle_boat
+      - kaleidoscope_farmersdelight:jungle_cabinet
+    tool: axe
+    results:
+      - id: minecraft:jungle_planks
+        count: 1
+        chance: 0.75
+  kaleidoscope_farmersdelight:salvaging/leather_armor:
+    ingredients:
+      - minecraft:leather_helmet
+      - minecraft:leather_chestplate
+      - minecraft:leather_leggings
+      - minecraft:leather_boots
+    tool: shears
+    results:
+      - id: minecraft:leather
+        count: 1
+  kaleidoscope_farmersdelight:salvaging/leather_horse_armor:
+    ingredients:
+      - minecraft:leather_horse_armor
+    tool: shears
+    results:
+      - id: minecraft:leather
+        count: 2
+  kaleidoscope_farmersdelight:salvaging/mangrove_chest_boat:
+    ingredients:
+      - minecraft:mangrove_chest_boat
+    tool: hoe
+    results:
+      - id: minecraft:mangrove_boat
+        count: 1
+      - id: minecraft:chest
+        count: 1
+  kaleidoscope_farmersdelight:salvaging/mangrove_furniture:
+    ingredients:
+      - minecraft:mangrove_door
+      - minecraft:mangrove_trapdoor
+      - minecraft:mangrove_sign
+      - minecraft:mangrove_hanging_sign
+      - minecraft:mangrove_fence
+      - minecraft:mangrove_fence_gate
+      - minecraft:mangrove_pressure_plate
+      - minecraft:mangrove_button
+      - minecraft:mangrove_boat
+      - kaleidoscope_farmersdelight:mangrove_cabinet
+    tool: axe
+    results:
+      - id: minecraft:mangrove_planks
+        count: 1
+        chance: 0.75
+  kaleidoscope_farmersdelight:salvaging/nether_bricks:
+    ingredients:
+      - minecraft:nether_bricks
+    tool: axe
+    results:
+      - id: minecraft:nether_brick
+        count: 4
+  kaleidoscope_farmersdelight:salvaging/oak_chest_boat:
+    ingredients:
+      - minecraft:oak_chest_boat
+    tool: hoe
+    results:
+      - id: minecraft:oak_boat
+        count: 1
+      - id: minecraft:chest
+        count: 1
+  kaleidoscope_farmersdelight:salvaging/oak_furniture:
+    ingredients:
+      - minecraft:oak_door
+      - minecraft:oak_trapdoor
+      - minecraft:oak_sign
+      - minecraft:oak_hanging_sign
+      - minecraft:oak_fence
+      - minecraft:oak_fence_gate
+      - minecraft:oak_pressure_plate
+      - minecraft:oak_button
+      - minecraft:oak_boat
+      - kaleidoscope_farmersdelight:oak_cabinet
+    tool: axe
+    results:
+      - id: minecraft:oak_planks
+        count: 1
+        chance: 0.75
+  kaleidoscope_farmersdelight:salvaging/quartz_block:
+    ingredients:
+      - minecraft:quartz_block
+    tool: axe
+    results:
+      - id: minecraft:quartz
+        count: 4
+  kaleidoscope_farmersdelight:salvaging/saddle:
+    ingredients:
+      - minecraft:saddle
+    tool: shears
+    results:
+      - id: minecraft:leather
+        count: 2
+      - id: minecraft:iron_nugget
+        count: 2
+        chance: 0.5
+  kaleidoscope_farmersdelight:salvaging/spruce_chest_boat:
+    ingredients:
+      - minecraft:spruce_chest_boat
+    tool: hoe
+    results:
+      - id: minecraft:spruce_boat
+        count: 1
+      - id: minecraft:chest
+        count: 1
+  kaleidoscope_farmersdelight:salvaging/spruce_furniture:
+    ingredients:
+      - minecraft:spruce_door
+      - minecraft:spruce_trapdoor
+      - minecraft:spruce_sign
+      - minecraft:spruce_hanging_sign
+      - minecraft:spruce_fence
+      - minecraft:spruce_fence_gate
+      - minecraft:spruce_pressure_plate
+      - minecraft:spruce_button
+      - minecraft:spruce_boat
+      - kaleidoscope_farmersdelight:spruce_cabinet
+    tool: axe
+    results:
+      - id: minecraft:spruce_planks
+        count: 1
+        chance: 0.75
+  kaleidoscope_farmersdelight:salvaging/stone:
+    ingredients:
+      - minecraft:stone
+    tool: axe
+    results:
+      - id: minecraft:cobblestone
+        count: 1
+  kaleidoscope_farmersdelight:salvaging/tnt_minecart:
+    ingredients:
+      - minecraft:tnt_minecart
+    tool: hoe
+    results:
+      - id: minecraft:minecart
+        count: 1
+      - id: minecraft:tnt
+        count: 1
+    sound: minecraft:block.metal.break
+  kaleidoscope_farmersdelight:salvaging/warped_furniture:
+    ingredients:
+      - minecraft:warped_door
+      - minecraft:warped_trapdoor
+      - minecraft:warped_sign
+      - minecraft:warped_hanging_sign
+      - minecraft:warped_fence
+      - minecraft:warped_fence_gate
+      - minecraft:warped_pressure_plate
+      - minecraft:warped_button
+      - kaleidoscope_farmersdelight:warped_cabinet
+    tool: axe
+    results:
+      - id: minecraft:warped_planks
+        count: 1
+        chance: 0.75

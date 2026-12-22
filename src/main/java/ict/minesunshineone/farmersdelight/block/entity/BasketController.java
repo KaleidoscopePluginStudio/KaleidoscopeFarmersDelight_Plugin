@@ -1,0 +1,165 @@
+package ict.minesunshineone.farmersdelight.block.entity;
+
+import ict.minesunshineone.farmersdelight.plugin.KaleidoscopeFarmersDelightPlugin;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import net.kaleidoscope.lib.compat.GameRuleCompat;
+import net.kaleidoscope.lib.item.Items;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.momirealms.craftengine.core.block.ImmutableBlockState;
+import net.momirealms.craftengine.core.block.entity.BlockEntity;
+import net.momirealms.craftengine.core.block.entity.BlockEntityController;
+import net.momirealms.craftengine.core.block.entity.tick.BlockEntityTicker;
+import net.momirealms.craftengine.core.util.Direction;
+import net.momirealms.craftengine.core.world.CEWorld;
+import net.momirealms.craftengine.libraries.nbt.CompoundTag;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.HumanEntity;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
+import org.bukkit.inventory.ItemStack;
+
+/** Farmer's Delight Wooden & Bamboo Basket: 27-slot storage + 6-direction dropped item suction. */
+public final class BasketController extends BlockEntityController implements InventoryHolder {
+    private final KaleidoscopeFarmersDelightPlugin plugin;
+    private final Inventory inventory;
+    private int cooldown;
+    private boolean removed;
+    private boolean unloaded;
+
+    public BasketController(BlockEntity entity, KaleidoscopeFarmersDelightPlugin plugin) {
+        super(entity);
+        this.plugin = plugin;
+        this.inventory = Bukkit.createInventory(this, 27, Component.text("篮子", NamedTextColor.DARK_GRAY));
+    }
+
+    private World world() {
+        return (World) this.blockEntity.world.world().platformWorld();
+    }
+
+    private Location location() {
+        return new Location(world(), this.blockEntity.pos.x(), this.blockEntity.pos.y(), this.blockEntity.pos.z());
+    }
+
+    public boolean owned() {
+        return this.plugin.isEnabled() && !this.removed && !this.unloaded
+                && this.blockEntity.world != null
+                && Bukkit.isOwnedByCurrentRegion(world(), this.blockEntity.pos.x() >> 4, this.blockEntity.pos.z() >> 4);
+    }
+
+    @Override
+    public Inventory getInventory() {
+        return this.inventory;
+    }
+
+    public boolean open(Player player) {
+        if (!owned() || !Bukkit.isOwnedByCurrentRegion(player)) return false;
+        player.openInventory(this.inventory);
+        return true;
+    }
+
+    private void tick() {
+        if (!owned()) return;
+        if (++this.cooldown < 8) return;
+        this.cooldown = 0;
+        Location blockLoc = location();
+        if (blockLoc.getBlock().isBlockIndirectlyPowered()) {
+            return;
+        }
+        var facingProp = this.blockEntity.blockState.<Direction>getProperty("facing");
+        Direction dir = facingProp != null ? this.blockEntity.blockState.get(facingProp) : Direction.UP;
+        double ox = dir.stepX() * 0.75;
+        double oy = dir.stepY() * 0.75;
+        double oz = dir.stepZ() * 0.75;
+        Location probe = blockLoc.clone().add(0.5 + ox, 0.5 + oy, 0.5 + oz);
+        Collection<Entity> nearby = world().getNearbyEntities(probe, 0.65, 0.65, 0.65, e -> e instanceof Item);
+        boolean modified = false;
+        for (Entity e : nearby) {
+            if (!(e instanceof Item itemEntity) || itemEntity.isDead() || !itemEntity.isValid()) continue;
+            if (!Bukkit.isOwnedByCurrentRegion(itemEntity)) continue;
+            ItemStack stack = itemEntity.getItemStack();
+            if (stack.isEmpty()) continue;
+            Map<Integer, ItemStack> leftover = this.inventory.addItem(stack.clone());
+            if (leftover.isEmpty()) {
+                itemEntity.remove();
+                modified = true;
+            } else {
+                ItemStack remain = leftover.values().iterator().next();
+                if (remain.getAmount() != stack.getAmount()) {
+                    itemEntity.setItemStack(remain);
+                    modified = true;
+                }
+            }
+        }
+        if (modified) {
+            changed();
+        }
+    }
+
+    public void changed() {
+        if (this.blockEntity.world != null) {
+            this.blockEntity.world.blockEntityChanged(this.blockEntity.pos);
+        }
+    }
+
+    @Override
+    public <C extends BlockEntityController> BlockEntityTicker<C> createBlockEntityTicker(CEWorld world, ImmutableBlockState state) {
+        return createTickerHelper((BlockEntityTicker<BasketController>) (lvl, pos, st, ctrl) -> ctrl.tick());
+    }
+
+    @Override public void onLoad() { this.unloaded = false; }
+
+    @Override
+    public void onUnload() {
+        this.unloaded = true;
+        List.copyOf(this.inventory.getViewers()).forEach(HumanEntity::closeInventory);
+    }
+
+    @Override
+    public void onRemove() {
+        if (this.removed) return;
+        this.removed = true;
+        List.copyOf(this.inventory.getViewers()).forEach(HumanEntity::closeInventory);
+        if (this.blockEntity.world != null && GameRuleCompat.blockDrops(world())) {
+            Location dropAt = location().add(0.5, 0.5, 0.5);
+            for (int i = 0; i < 27; i++) {
+                ItemStack st = this.inventory.getItem(i);
+                if (st != null && !st.isEmpty()) {
+                    world().dropItem(dropAt, st);
+                    this.inventory.setItem(i, null);
+                }
+            }
+        }
+    }
+
+    @Override
+    public void saveCustomData(CompoundTag tag) {
+        CompoundTag data = new CompoundTag();
+        for (int i = 0; i < 27; i++) {
+            ItemStack st = this.inventory.getItem(i);
+            if (st != null && !st.isEmpty()) {
+                data.putString("s" + i, Items.encodeBytes(st));
+            }
+        }
+        tag.put("kfd:basket", data);
+    }
+
+    @Override
+    public void loadCustomData(CompoundTag tag) {
+        this.inventory.clear();
+        CompoundTag data = tag.getCompound("kfd:basket");
+        if (data == null) return;
+        for (int i = 0; i < 27; i++) {
+            if (data.containsKey("s" + i)) {
+                this.inventory.setItem(i, Items.decodeBytes(data.getString("s" + i)));
+            }
+        }
+    }
+}

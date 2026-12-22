@@ -1,0 +1,39 @@
+# Gradle
+.gradle/
+**/build/
+local.properties
+
+# 构建与发布产物
+dist-release/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# 本地测试服务端
+local-server/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.classpath
+.project
+.settings/
+bin/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 系统文件与临时日志
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+hs_err_pid*
+
+# Local-only verification harnesses
+local-tests.gradle

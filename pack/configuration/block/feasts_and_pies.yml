@@ -1,0 +1,1791 @@
+blocks:
+  kaleidoscope_farmersdelight:apple_pie:
+    settings:
+      hardness: 0.5
+      resistance: 0.5
+      item: kaleidoscope_farmersdelight:apple_pie
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:pie
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        bites:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+      appearances:
+        'facing=north,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/0
+            yaw: 0
+        'facing=north,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/1
+            yaw: 0
+        'facing=north,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/2
+            yaw: 0
+        'facing=north,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/3
+            yaw: 0
+        'facing=east,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/0
+            yaw: 90
+        'facing=east,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/1
+            yaw: 90
+        'facing=east,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/2
+            yaw: 90
+        'facing=east,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/3
+            yaw: 90
+        'facing=south,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/0
+            yaw: 180
+        'facing=south,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/1
+            yaw: 180
+        'facing=south,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/2
+            yaw: 180
+        'facing=south,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/3
+            yaw: 180
+        'facing=west,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/0
+            yaw: 270
+        'facing=west,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/1
+            yaw: 270
+        'facing=west,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/2
+            yaw: 270
+        'facing=west,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/apple_pie/3
+            yaw: 270
+      variants:
+        'facing=north,bites=0':
+          appearance: 'facing=north,bites=0'
+        'facing=north,bites=1':
+          appearance: 'facing=north,bites=1'
+        'facing=north,bites=2':
+          appearance: 'facing=north,bites=2'
+        'facing=north,bites=3':
+          appearance: 'facing=north,bites=3'
+        'facing=east,bites=0':
+          appearance: 'facing=east,bites=0'
+        'facing=east,bites=1':
+          appearance: 'facing=east,bites=1'
+        'facing=east,bites=2':
+          appearance: 'facing=east,bites=2'
+        'facing=east,bites=3':
+          appearance: 'facing=east,bites=3'
+        'facing=south,bites=0':
+          appearance: 'facing=south,bites=0'
+        'facing=south,bites=1':
+          appearance: 'facing=south,bites=1'
+        'facing=south,bites=2':
+          appearance: 'facing=south,bites=2'
+        'facing=south,bites=3':
+          appearance: 'facing=south,bites=3'
+        'facing=west,bites=0':
+          appearance: 'facing=west,bites=0'
+        'facing=west,bites=1':
+          appearance: 'facing=west,bites=1'
+        'facing=west,bites=2':
+          appearance: 'facing=west,bites=2'
+        'facing=west,bites=3':
+          appearance: 'facing=west,bites=3'
+    loot:
+      pools: []
+  kaleidoscope_farmersdelight:sweet_berry_cheesecake:
+    settings:
+      hardness: 0.5
+      resistance: 0.5
+      item: kaleidoscope_farmersdelight:sweet_berry_cheesecake
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:pie
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        bites:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+      appearances:
+        'facing=north,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/0
+            yaw: 0
+        'facing=north,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/1
+            yaw: 0
+        'facing=north,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/2
+            yaw: 0
+        'facing=north,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/3
+            yaw: 0
+        'facing=east,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/0
+            yaw: 90
+        'facing=east,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/1
+            yaw: 90
+        'facing=east,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/2
+            yaw: 90
+        'facing=east,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/3
+            yaw: 90
+        'facing=south,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/0
+            yaw: 180
+        'facing=south,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/1
+            yaw: 180
+        'facing=south,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/2
+            yaw: 180
+        'facing=south,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/3
+            yaw: 180
+        'facing=west,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/0
+            yaw: 270
+        'facing=west,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/1
+            yaw: 270
+        'facing=west,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/2
+            yaw: 270
+        'facing=west,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/3
+            yaw: 270
+      variants:
+        'facing=north,bites=0':
+          appearance: 'facing=north,bites=0'
+        'facing=north,bites=1':
+          appearance: 'facing=north,bites=1'
+        'facing=north,bites=2':
+          appearance: 'facing=north,bites=2'
+        'facing=north,bites=3':
+          appearance: 'facing=north,bites=3'
+        'facing=east,bites=0':
+          appearance: 'facing=east,bites=0'
+        'facing=east,bites=1':
+          appearance: 'facing=east,bites=1'
+        'facing=east,bites=2':
+          appearance: 'facing=east,bites=2'
+        'facing=east,bites=3':
+          appearance: 'facing=east,bites=3'
+        'facing=south,bites=0':
+          appearance: 'facing=south,bites=0'
+        'facing=south,bites=1':
+          appearance: 'facing=south,bites=1'
+        'facing=south,bites=2':
+          appearance: 'facing=south,bites=2'
+        'facing=south,bites=3':
+          appearance: 'facing=south,bites=3'
+        'facing=west,bites=0':
+          appearance: 'facing=west,bites=0'
+        'facing=west,bites=1':
+          appearance: 'facing=west,bites=1'
+        'facing=west,bites=2':
+          appearance: 'facing=west,bites=2'
+        'facing=west,bites=3':
+          appearance: 'facing=west,bites=3'
+    loot:
+      pools: []
+  kaleidoscope_farmersdelight:chocolate_pie:
+    settings:
+      hardness: 0.5
+      resistance: 0.5
+      item: kaleidoscope_farmersdelight:chocolate_pie
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:pie
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        bites:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+      appearances:
+        'facing=north,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/0
+            yaw: 0
+        'facing=north,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/1
+            yaw: 0
+        'facing=north,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/2
+            yaw: 0
+        'facing=north,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/3
+            yaw: 0
+        'facing=east,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/0
+            yaw: 90
+        'facing=east,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/1
+            yaw: 90
+        'facing=east,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/2
+            yaw: 90
+        'facing=east,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/3
+            yaw: 90
+        'facing=south,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/0
+            yaw: 180
+        'facing=south,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/1
+            yaw: 180
+        'facing=south,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/2
+            yaw: 180
+        'facing=south,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/3
+            yaw: 180
+        'facing=west,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/0
+            yaw: 270
+        'facing=west,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/1
+            yaw: 270
+        'facing=west,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/2
+            yaw: 270
+        'facing=west,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/3
+            yaw: 270
+      variants:
+        'facing=north,bites=0':
+          appearance: 'facing=north,bites=0'
+        'facing=north,bites=1':
+          appearance: 'facing=north,bites=1'
+        'facing=north,bites=2':
+          appearance: 'facing=north,bites=2'
+        'facing=north,bites=3':
+          appearance: 'facing=north,bites=3'
+        'facing=east,bites=0':
+          appearance: 'facing=east,bites=0'
+        'facing=east,bites=1':
+          appearance: 'facing=east,bites=1'
+        'facing=east,bites=2':
+          appearance: 'facing=east,bites=2'
+        'facing=east,bites=3':
+          appearance: 'facing=east,bites=3'
+        'facing=south,bites=0':
+          appearance: 'facing=south,bites=0'
+        'facing=south,bites=1':
+          appearance: 'facing=south,bites=1'
+        'facing=south,bites=2':
+          appearance: 'facing=south,bites=2'
+        'facing=south,bites=3':
+          appearance: 'facing=south,bites=3'
+        'facing=west,bites=0':
+          appearance: 'facing=west,bites=0'
+        'facing=west,bites=1':
+          appearance: 'facing=west,bites=1'
+        'facing=west,bites=2':
+          appearance: 'facing=west,bites=2'
+        'facing=west,bites=3':
+          appearance: 'facing=west,bites=3'
+    loot:
+      pools: []
+  kaleidoscope_farmersdelight:pumpkin_pie:
+    settings:
+      hardness: 0.5
+      resistance: 0.5
+      item: minecraft:pumpkin_pie
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:pie
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        bites:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+      appearances:
+        'facing=north,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/0
+            yaw: 0
+        'facing=north,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/1
+            yaw: 0
+        'facing=north,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/2
+            yaw: 0
+        'facing=north,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/3
+            yaw: 0
+        'facing=east,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/0
+            yaw: 90
+        'facing=east,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/1
+            yaw: 90
+        'facing=east,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/2
+            yaw: 90
+        'facing=east,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/3
+            yaw: 90
+        'facing=south,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/0
+            yaw: 180
+        'facing=south,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/1
+            yaw: 180
+        'facing=south,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/2
+            yaw: 180
+        'facing=south,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/3
+            yaw: 180
+        'facing=west,bites=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/0
+            yaw: 270
+        'facing=west,bites=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/1
+            yaw: 270
+        'facing=west,bites=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/2
+            yaw: 270
+        'facing=west,bites=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/3
+            yaw: 270
+      variants:
+        'facing=north,bites=0':
+          appearance: 'facing=north,bites=0'
+        'facing=north,bites=1':
+          appearance: 'facing=north,bites=1'
+        'facing=north,bites=2':
+          appearance: 'facing=north,bites=2'
+        'facing=north,bites=3':
+          appearance: 'facing=north,bites=3'
+        'facing=east,bites=0':
+          appearance: 'facing=east,bites=0'
+        'facing=east,bites=1':
+          appearance: 'facing=east,bites=1'
+        'facing=east,bites=2':
+          appearance: 'facing=east,bites=2'
+        'facing=east,bites=3':
+          appearance: 'facing=east,bites=3'
+        'facing=south,bites=0':
+          appearance: 'facing=south,bites=0'
+        'facing=south,bites=1':
+          appearance: 'facing=south,bites=1'
+        'facing=south,bites=2':
+          appearance: 'facing=south,bites=2'
+        'facing=south,bites=3':
+          appearance: 'facing=south,bites=3'
+        'facing=west,bites=0':
+          appearance: 'facing=west,bites=0'
+        'facing=west,bites=1':
+          appearance: 'facing=west,bites=1'
+        'facing=west,bites=2':
+          appearance: 'facing=west,bites=2'
+        'facing=west,bites=3':
+          appearance: 'facing=west,bites=3'
+    loot:
+      pools: []
+  kaleidoscope_farmersdelight:roast_chicken_block:
+    settings:
+      hardness: 0.5
+      resistance: 0.5
+      item: kaleidoscope_farmersdelight:roast_chicken_block
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:feast
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        servings:
+          type: int
+          min: 0
+          max: 4
+          default: 0
+      appearances:
+        'facing=north,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/0
+            yaw: 0
+        'facing=north,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/1
+            yaw: 0
+        'facing=north,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/2
+            yaw: 0
+        'facing=north,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/3
+            yaw: 0
+        'facing=north,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/4
+            yaw: 0
+        'facing=east,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/0
+            yaw: 90
+        'facing=east,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/1
+            yaw: 90
+        'facing=east,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/2
+            yaw: 90
+        'facing=east,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/3
+            yaw: 90
+        'facing=east,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/4
+            yaw: 90
+        'facing=south,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/0
+            yaw: 180
+        'facing=south,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/1
+            yaw: 180
+        'facing=south,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/2
+            yaw: 180
+        'facing=south,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/3
+            yaw: 180
+        'facing=south,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/4
+            yaw: 180
+        'facing=west,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/0
+            yaw: 270
+        'facing=west,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/1
+            yaw: 270
+        'facing=west,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/2
+            yaw: 270
+        'facing=west,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/3
+            yaw: 270
+        'facing=west,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/4
+            yaw: 270
+      variants:
+        'facing=north,servings=0':
+          appearance: 'facing=north,servings=0'
+        'facing=north,servings=1':
+          appearance: 'facing=north,servings=1'
+        'facing=north,servings=2':
+          appearance: 'facing=north,servings=2'
+        'facing=north,servings=3':
+          appearance: 'facing=north,servings=3'
+        'facing=north,servings=4':
+          appearance: 'facing=north,servings=4'
+        'facing=east,servings=0':
+          appearance: 'facing=east,servings=0'
+        'facing=east,servings=1':
+          appearance: 'facing=east,servings=1'
+        'facing=east,servings=2':
+          appearance: 'facing=east,servings=2'
+        'facing=east,servings=3':
+          appearance: 'facing=east,servings=3'
+        'facing=east,servings=4':
+          appearance: 'facing=east,servings=4'
+        'facing=south,servings=0':
+          appearance: 'facing=south,servings=0'
+        'facing=south,servings=1':
+          appearance: 'facing=south,servings=1'
+        'facing=south,servings=2':
+          appearance: 'facing=south,servings=2'
+        'facing=south,servings=3':
+          appearance: 'facing=south,servings=3'
+        'facing=south,servings=4':
+          appearance: 'facing=south,servings=4'
+        'facing=west,servings=0':
+          appearance: 'facing=west,servings=0'
+        'facing=west,servings=1':
+          appearance: 'facing=west,servings=1'
+        'facing=west,servings=2':
+          appearance: 'facing=west,servings=2'
+        'facing=west,servings=3':
+          appearance: 'facing=west,servings=3'
+        'facing=west,servings=4':
+          appearance: 'facing=west,servings=4'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                servings: '4'
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:roast_chicken_block
+  kaleidoscope_farmersdelight:stuffed_pumpkin_block:
+    settings:
+      hardness: 0.5
+      resistance: 0.5
+      item: kaleidoscope_farmersdelight:stuffed_pumpkin_block
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:feast
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        servings:
+          type: int
+          min: 0
+          max: 4
+          default: 0
+      appearances:
+        'facing=north,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/0
+            yaw: 0
+        'facing=north,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/1
+            yaw: 0
+        'facing=north,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/2
+            yaw: 0
+        'facing=north,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/3
+            yaw: 0
+        'facing=north,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/4
+            yaw: 0
+        'facing=east,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/0
+            yaw: 90
+        'facing=east,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/1
+            yaw: 90
+        'facing=east,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/2
+            yaw: 90
+        'facing=east,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/3
+            yaw: 90
+        'facing=east,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/4
+            yaw: 90
+        'facing=south,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/0
+            yaw: 180
+        'facing=south,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/1
+            yaw: 180
+        'facing=south,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/2
+            yaw: 180
+        'facing=south,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/3
+            yaw: 180
+        'facing=south,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/4
+            yaw: 180
+        'facing=west,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/0
+            yaw: 270
+        'facing=west,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/1
+            yaw: 270
+        'facing=west,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/2
+            yaw: 270
+        'facing=west,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/3
+            yaw: 270
+        'facing=west,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/4
+            yaw: 270
+      variants:
+        'facing=north,servings=0':
+          appearance: 'facing=north,servings=0'
+        'facing=north,servings=1':
+          appearance: 'facing=north,servings=1'
+        'facing=north,servings=2':
+          appearance: 'facing=north,servings=2'
+        'facing=north,servings=3':
+          appearance: 'facing=north,servings=3'
+        'facing=north,servings=4':
+          appearance: 'facing=north,servings=4'
+        'facing=east,servings=0':
+          appearance: 'facing=east,servings=0'
+        'facing=east,servings=1':
+          appearance: 'facing=east,servings=1'
+        'facing=east,servings=2':
+          appearance: 'facing=east,servings=2'
+        'facing=east,servings=3':
+          appearance: 'facing=east,servings=3'
+        'facing=east,servings=4':
+          appearance: 'facing=east,servings=4'
+        'facing=south,servings=0':
+          appearance: 'facing=south,servings=0'
+        'facing=south,servings=1':
+          appearance: 'facing=south,servings=1'
+        'facing=south,servings=2':
+          appearance: 'facing=south,servings=2'
+        'facing=south,servings=3':
+          appearance: 'facing=south,servings=3'
+        'facing=south,servings=4':
+          appearance: 'facing=south,servings=4'
+        'facing=west,servings=0':
+          appearance: 'facing=west,servings=0'
+        'facing=west,servings=1':
+          appearance: 'facing=west,servings=1'
+        'facing=west,servings=2':
+          appearance: 'facing=west,servings=2'
+        'facing=west,servings=3':
+          appearance: 'facing=west,servings=3'
+        'facing=west,servings=4':
+          appearance: 'facing=west,servings=4'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                servings: '4'
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:stuffed_pumpkin_block
+  kaleidoscope_farmersdelight:honey_glazed_ham_block:
+    settings:
+      hardness: 0.5
+      resistance: 0.5
+      item: kaleidoscope_farmersdelight:honey_glazed_ham_block
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:feast
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        servings:
+          type: int
+          min: 0
+          max: 4
+          default: 0
+      appearances:
+        'facing=north,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/0
+            yaw: 0
+        'facing=north,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/1
+            yaw: 0
+        'facing=north,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/2
+            yaw: 0
+        'facing=north,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/3
+            yaw: 0
+        'facing=north,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/4
+            yaw: 0
+        'facing=east,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/0
+            yaw: 90
+        'facing=east,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/1
+            yaw: 90
+        'facing=east,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/2
+            yaw: 90
+        'facing=east,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/3
+            yaw: 90
+        'facing=east,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/4
+            yaw: 90
+        'facing=south,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/0
+            yaw: 180
+        'facing=south,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/1
+            yaw: 180
+        'facing=south,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/2
+            yaw: 180
+        'facing=south,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/3
+            yaw: 180
+        'facing=south,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/4
+            yaw: 180
+        'facing=west,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/0
+            yaw: 270
+        'facing=west,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/1
+            yaw: 270
+        'facing=west,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/2
+            yaw: 270
+        'facing=west,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/3
+            yaw: 270
+        'facing=west,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/4
+            yaw: 270
+      variants:
+        'facing=north,servings=0':
+          appearance: 'facing=north,servings=0'
+        'facing=north,servings=1':
+          appearance: 'facing=north,servings=1'
+        'facing=north,servings=2':
+          appearance: 'facing=north,servings=2'
+        'facing=north,servings=3':
+          appearance: 'facing=north,servings=3'
+        'facing=north,servings=4':
+          appearance: 'facing=north,servings=4'
+        'facing=east,servings=0':
+          appearance: 'facing=east,servings=0'
+        'facing=east,servings=1':
+          appearance: 'facing=east,servings=1'
+        'facing=east,servings=2':
+          appearance: 'facing=east,servings=2'
+        'facing=east,servings=3':
+          appearance: 'facing=east,servings=3'
+        'facing=east,servings=4':
+          appearance: 'facing=east,servings=4'
+        'facing=south,servings=0':
+          appearance: 'facing=south,servings=0'
+        'facing=south,servings=1':
+          appearance: 'facing=south,servings=1'
+        'facing=south,servings=2':
+          appearance: 'facing=south,servings=2'
+        'facing=south,servings=3':
+          appearance: 'facing=south,servings=3'
+        'facing=south,servings=4':
+          appearance: 'facing=south,servings=4'
+        'facing=west,servings=0':
+          appearance: 'facing=west,servings=0'
+        'facing=west,servings=1':
+          appearance: 'facing=west,servings=1'
+        'facing=west,servings=2':
+          appearance: 'facing=west,servings=2'
+        'facing=west,servings=3':
+          appearance: 'facing=west,servings=3'
+        'facing=west,servings=4':
+          appearance: 'facing=west,servings=4'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                servings: '4'
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:honey_glazed_ham_block
+  kaleidoscope_farmersdelight:shepherds_pie_block:
+    settings:
+      hardness: 0.5
+      resistance: 0.5
+      item: kaleidoscope_farmersdelight:shepherds_pie_block
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:feast
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        servings:
+          type: int
+          min: 0
+          max: 4
+          default: 0
+      appearances:
+        'facing=north,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/0
+            yaw: 0
+        'facing=north,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/1
+            yaw: 0
+        'facing=north,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/2
+            yaw: 0
+        'facing=north,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/3
+            yaw: 0
+        'facing=north,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/4
+            yaw: 0
+        'facing=east,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/0
+            yaw: 90
+        'facing=east,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/1
+            yaw: 90
+        'facing=east,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/2
+            yaw: 90
+        'facing=east,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/3
+            yaw: 90
+        'facing=east,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/4
+            yaw: 90
+        'facing=south,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/0
+            yaw: 180
+        'facing=south,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/1
+            yaw: 180
+        'facing=south,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/2
+            yaw: 180
+        'facing=south,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/3
+            yaw: 180
+        'facing=south,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/4
+            yaw: 180
+        'facing=west,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/0
+            yaw: 270
+        'facing=west,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/1
+            yaw: 270
+        'facing=west,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/2
+            yaw: 270
+        'facing=west,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/3
+            yaw: 270
+        'facing=west,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/4
+            yaw: 270
+      variants:
+        'facing=north,servings=0':
+          appearance: 'facing=north,servings=0'
+        'facing=north,servings=1':
+          appearance: 'facing=north,servings=1'
+        'facing=north,servings=2':
+          appearance: 'facing=north,servings=2'
+        'facing=north,servings=3':
+          appearance: 'facing=north,servings=3'
+        'facing=north,servings=4':
+          appearance: 'facing=north,servings=4'
+        'facing=east,servings=0':
+          appearance: 'facing=east,servings=0'
+        'facing=east,servings=1':
+          appearance: 'facing=east,servings=1'
+        'facing=east,servings=2':
+          appearance: 'facing=east,servings=2'
+        'facing=east,servings=3':
+          appearance: 'facing=east,servings=3'
+        'facing=east,servings=4':
+          appearance: 'facing=east,servings=4'
+        'facing=south,servings=0':
+          appearance: 'facing=south,servings=0'
+        'facing=south,servings=1':
+          appearance: 'facing=south,servings=1'
+        'facing=south,servings=2':
+          appearance: 'facing=south,servings=2'
+        'facing=south,servings=3':
+          appearance: 'facing=south,servings=3'
+        'facing=south,servings=4':
+          appearance: 'facing=south,servings=4'
+        'facing=west,servings=0':
+          appearance: 'facing=west,servings=0'
+        'facing=west,servings=1':
+          appearance: 'facing=west,servings=1'
+        'facing=west,servings=2':
+          appearance: 'facing=west,servings=2'
+        'facing=west,servings=3':
+          appearance: 'facing=west,servings=3'
+        'facing=west,servings=4':
+          appearance: 'facing=west,servings=4'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                servings: '4'
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:shepherds_pie_block
+  kaleidoscope_farmersdelight:gleaming_salad_block:
+    settings:
+      hardness: 0.5
+      resistance: 0.5
+      item: kaleidoscope_farmersdelight:gleaming_salad_block
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:feast
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        servings:
+          type: int
+          min: 0
+          max: 4
+          default: 0
+      appearances:
+        'facing=north,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/0
+            yaw: 0
+        'facing=north,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/1
+            yaw: 0
+        'facing=north,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/2
+            yaw: 0
+        'facing=north,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/3
+            yaw: 0
+        'facing=north,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/4
+            yaw: 0
+        'facing=east,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/0
+            yaw: 90
+        'facing=east,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/1
+            yaw: 90
+        'facing=east,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/2
+            yaw: 90
+        'facing=east,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/3
+            yaw: 90
+        'facing=east,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/4
+            yaw: 90
+        'facing=south,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/0
+            yaw: 180
+        'facing=south,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/1
+            yaw: 180
+        'facing=south,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/2
+            yaw: 180
+        'facing=south,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/3
+            yaw: 180
+        'facing=south,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/4
+            yaw: 180
+        'facing=west,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/0
+            yaw: 270
+        'facing=west,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/1
+            yaw: 270
+        'facing=west,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/2
+            yaw: 270
+        'facing=west,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/3
+            yaw: 270
+        'facing=west,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/4
+            yaw: 270
+      variants:
+        'facing=north,servings=0':
+          appearance: 'facing=north,servings=0'
+        'facing=north,servings=1':
+          appearance: 'facing=north,servings=1'
+          settings:
+            light_emission: 3
+        'facing=north,servings=2':
+          appearance: 'facing=north,servings=2'
+          settings:
+            light_emission: 6
+        'facing=north,servings=3':
+          appearance: 'facing=north,servings=3'
+          settings:
+            light_emission: 9
+        'facing=north,servings=4':
+          appearance: 'facing=north,servings=4'
+          settings:
+            light_emission: 12
+        'facing=east,servings=0':
+          appearance: 'facing=east,servings=0'
+        'facing=east,servings=1':
+          appearance: 'facing=east,servings=1'
+          settings:
+            light_emission: 3
+        'facing=east,servings=2':
+          appearance: 'facing=east,servings=2'
+          settings:
+            light_emission: 6
+        'facing=east,servings=3':
+          appearance: 'facing=east,servings=3'
+          settings:
+            light_emission: 9
+        'facing=east,servings=4':
+          appearance: 'facing=east,servings=4'
+          settings:
+            light_emission: 12
+        'facing=south,servings=0':
+          appearance: 'facing=south,servings=0'
+        'facing=south,servings=1':
+          appearance: 'facing=south,servings=1'
+          settings:
+            light_emission: 3
+        'facing=south,servings=2':
+          appearance: 'facing=south,servings=2'
+          settings:
+            light_emission: 6
+        'facing=south,servings=3':
+          appearance: 'facing=south,servings=3'
+          settings:
+            light_emission: 9
+        'facing=south,servings=4':
+          appearance: 'facing=south,servings=4'
+          settings:
+            light_emission: 12
+        'facing=west,servings=0':
+          appearance: 'facing=west,servings=0'
+        'facing=west,servings=1':
+          appearance: 'facing=west,servings=1'
+          settings:
+            light_emission: 3
+        'facing=west,servings=2':
+          appearance: 'facing=west,servings=2'
+          settings:
+            light_emission: 6
+        'facing=west,servings=3':
+          appearance: 'facing=west,servings=3'
+          settings:
+            light_emission: 9
+        'facing=west,servings=4':
+          appearance: 'facing=west,servings=4'
+          settings:
+            light_emission: 12
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                servings: '4'
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:gleaming_salad_block
+  kaleidoscope_farmersdelight:rice_roll_medley_block:
+    settings:
+      hardness: 0.5
+      resistance: 0.5
+      item: kaleidoscope_farmersdelight:rice_roll_medley_block
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:feast
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        servings:
+          type: int
+          min: 0
+          max: 8
+          default: 0
+      appearances:
+        'facing=north,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/0
+            yaw: 0
+        'facing=north,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/1
+            yaw: 0
+        'facing=north,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/2
+            yaw: 0
+        'facing=north,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/3
+            yaw: 0
+        'facing=north,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/4
+            yaw: 0
+        'facing=north,servings=5':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/5
+            yaw: 0
+        'facing=north,servings=6':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/6
+            yaw: 0
+        'facing=north,servings=7':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/7
+            yaw: 0
+        'facing=north,servings=8':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/8
+            yaw: 0
+        'facing=east,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/0
+            yaw: 90
+        'facing=east,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/1
+            yaw: 90
+        'facing=east,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/2
+            yaw: 90
+        'facing=east,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/3
+            yaw: 90
+        'facing=east,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/4
+            yaw: 90
+        'facing=east,servings=5':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/5
+            yaw: 90
+        'facing=east,servings=6':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/6
+            yaw: 90
+        'facing=east,servings=7':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/7
+            yaw: 90
+        'facing=east,servings=8':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/8
+            yaw: 90
+        'facing=south,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/0
+            yaw: 180
+        'facing=south,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/1
+            yaw: 180
+        'facing=south,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/2
+            yaw: 180
+        'facing=south,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/3
+            yaw: 180
+        'facing=south,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/4
+            yaw: 180
+        'facing=south,servings=5':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/5
+            yaw: 180
+        'facing=south,servings=6':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/6
+            yaw: 180
+        'facing=south,servings=7':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/7
+            yaw: 180
+        'facing=south,servings=8':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/8
+            yaw: 180
+        'facing=west,servings=0':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/0
+            yaw: 270
+        'facing=west,servings=1':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/1
+            yaw: 270
+        'facing=west,servings=2':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/2
+            yaw: 270
+        'facing=west,servings=3':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/3
+            yaw: 270
+        'facing=west,servings=4':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/4
+            yaw: 270
+        'facing=west,servings=5':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/5
+            yaw: 270
+        'facing=west,servings=6':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/6
+            yaw: 270
+        'facing=west,servings=7':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/7
+            yaw: 270
+        'facing=west,servings=8':
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/8
+            yaw: 270
+      variants:
+        'facing=north,servings=0':
+          appearance: 'facing=north,servings=0'
+        'facing=north,servings=1':
+          appearance: 'facing=north,servings=1'
+        'facing=north,servings=2':
+          appearance: 'facing=north,servings=2'
+        'facing=north,servings=3':
+          appearance: 'facing=north,servings=3'
+        'facing=north,servings=4':
+          appearance: 'facing=north,servings=4'
+        'facing=north,servings=5':
+          appearance: 'facing=north,servings=5'
+        'facing=north,servings=6':
+          appearance: 'facing=north,servings=6'
+        'facing=north,servings=7':
+          appearance: 'facing=north,servings=7'
+        'facing=north,servings=8':
+          appearance: 'facing=north,servings=8'
+        'facing=east,servings=0':
+          appearance: 'facing=east,servings=0'
+        'facing=east,servings=1':
+          appearance: 'facing=east,servings=1'
+        'facing=east,servings=2':
+          appearance: 'facing=east,servings=2'
+        'facing=east,servings=3':
+          appearance: 'facing=east,servings=3'
+        'facing=east,servings=4':
+          appearance: 'facing=east,servings=4'
+        'facing=east,servings=5':
+          appearance: 'facing=east,servings=5'
+        'facing=east,servings=6':
+          appearance: 'facing=east,servings=6'
+        'facing=east,servings=7':
+          appearance: 'facing=east,servings=7'
+        'facing=east,servings=8':
+          appearance: 'facing=east,servings=8'
+        'facing=south,servings=0':
+          appearance: 'facing=south,servings=0'
+        'facing=south,servings=1':
+          appearance: 'facing=south,servings=1'
+        'facing=south,servings=2':
+          appearance: 'facing=south,servings=2'
+        'facing=south,servings=3':
+          appearance: 'facing=south,servings=3'
+        'facing=south,servings=4':
+          appearance: 'facing=south,servings=4'
+        'facing=south,servings=5':
+          appearance: 'facing=south,servings=5'
+        'facing=south,servings=6':
+          appearance: 'facing=south,servings=6'
+        'facing=south,servings=7':
+          appearance: 'facing=south,servings=7'
+        'facing=south,servings=8':
+          appearance: 'facing=south,servings=8'
+        'facing=west,servings=0':
+          appearance: 'facing=west,servings=0'
+        'facing=west,servings=1':
+          appearance: 'facing=west,servings=1'
+        'facing=west,servings=2':
+          appearance: 'facing=west,servings=2'
+        'facing=west,servings=3':
+          appearance: 'facing=west,servings=3'
+        'facing=west,servings=4':
+          appearance: 'facing=west,servings=4'
+        'facing=west,servings=5':
+          appearance: 'facing=west,servings=5'
+        'facing=west,servings=6':
+          appearance: 'facing=west,servings=6'
+        'facing=west,servings=7':
+          appearance: 'facing=west,servings=7'
+        'facing=west,servings=8':
+          appearance: 'facing=west,servings=8'
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                servings: '8'
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:rice_roll_medley_block

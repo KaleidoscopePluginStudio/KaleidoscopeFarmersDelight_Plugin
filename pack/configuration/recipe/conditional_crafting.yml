@@ -1,0 +1,25 @@
+# Optional cross-addon crafting recipes that activate automatically when sibling addons are installed.
+kaleidoscope_farmersdelight:conditional_crafting:
+  kaleidoscope_farmersdelight:optional/nether/honey_glazed_ham_block_from_nether:
+    required-items:
+      - kaleidoscope_nether:roasted_ham
+    recipe:
+      type: shapeless
+      category: misc
+      result:
+        id: kaleidoscope_farmersdelight:honey_glazed_ham_block
+        count: 1
+      ingredients:
+        - minecraft:sweet_berries
+        - minecraft:honey_bottle
+        - minecraft:sweet_berries
+        - minecraft:sweet_berries
+        - kaleidoscope_nether:roasted_ham
+        - minecraft:sweet_berries
+        -
+          - kaleidoscope_farmersdelight:cooked_rice
+          - kaleidoscopecookery:cooked_rice
+        - minecraft:bowl
+        -
+          - kaleidoscope_farmersdelight:cooked_rice
+          - kaleidoscopecookery:cooked_rice

@@ -1,0 +1,270 @@
+blocks:
+  kaleidoscope_farmersdelight:sandy_shrub:
+    settings:
+      item: kaleidoscope_farmersdelight:sandy_shrub
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.grass.break
+        step: minecraft:block.grass.step
+        place: minecraft:block.grass.place
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    state:
+      auto_state:
+        type: sugar_cane
+        id: kaleidoscope/hidden_plant_dry
+      transparent: true
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/wild/sandy_shrub
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:straw
+              functions:
+                - type: set_count
+                  count: 1
+  kaleidoscope_farmersdelight:wild_cabbages:
+    settings:
+      item: kaleidoscope_farmersdelight:wild_cabbages
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.grass.break
+        step: minecraft:block.grass.step
+        place: minecraft:block.grass.place
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    state:
+      auto_state:
+        type: sugar_cane
+        id: kaleidoscope/hidden_plant_dry
+      transparent: true
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/wild/wild_cabbages
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:cabbage
+              functions:
+                - type: set_count
+                  count: 1
+  kaleidoscope_farmersdelight:wild_onions:
+    settings:
+      item: kaleidoscope_farmersdelight:wild_onions
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.grass.break
+        step: minecraft:block.grass.step
+        place: minecraft:block.grass.place
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    state:
+      auto_state:
+        type: sugar_cane
+        id: kaleidoscope/hidden_plant_dry
+      transparent: true
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/wild/wild_onions
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:onion
+              functions:
+                - type: set_count
+                  count: 1
+  kaleidoscope_farmersdelight:wild_tomatoes:
+    settings:
+      item: kaleidoscope_farmersdelight:wild_tomatoes
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.grass.break
+        step: minecraft:block.grass.step
+        place: minecraft:block.grass.place
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    state:
+      auto_state:
+        type: sugar_cane
+        id: kaleidoscope/hidden_plant_dry
+      transparent: true
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/wild/wild_tomatoes
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:tomato
+              functions:
+                - type: set_count
+                  count: 1
+  kaleidoscope_farmersdelight:wild_carrots:
+    settings:
+      item: kaleidoscope_farmersdelight:wild_carrots
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.grass.break
+        step: minecraft:block.grass.step
+        place: minecraft:block.grass.place
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    state:
+      auto_state:
+        type: sugar_cane
+        id: kaleidoscope/hidden_plant_dry
+      transparent: true
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/wild/wild_carrots
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: minecraft:carrot
+              functions:
+                - type: set_count
+                  count: 1
+  kaleidoscope_farmersdelight:wild_potatoes:
+    settings:
+      item: kaleidoscope_farmersdelight:wild_potatoes
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.grass.break
+        step: minecraft:block.grass.step
+        place: minecraft:block.grass.place
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    state:
+      auto_state:
+        type: sugar_cane
+        id: kaleidoscope/hidden_plant_dry
+      transparent: true
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/wild/wild_potatoes
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: minecraft:potato
+              functions:
+                - type: set_count
+                  count: 1
+  kaleidoscope_farmersdelight:wild_beetroots:
+    settings:
+      item: kaleidoscope_farmersdelight:wild_beetroots
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.grass.break
+        step: minecraft:block.grass.step
+        place: minecraft:block.grass.place
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    state:
+      auto_state:
+        type: sugar_cane
+        id: kaleidoscope/hidden_plant_dry
+      transparent: true
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/wild/wild_beetroots
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: minecraft:beetroot
+              functions:
+                - type: set_count
+                  count: 1
+  kaleidoscope_farmersdelight:wild_rice:
+    settings:
+      item: kaleidoscope_farmersdelight:wild_rice
+      hardness: 0
+      resistance: 0
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.grass.break
+        step: minecraft:block.grass.step
+        place: minecraft:block.grass.place
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    states:
+      properties:
+        half:
+          type: double_block_half
+          default: lower
+      appearances:
+        half=lower:
+          auto_state:
+            type: kelp
+            id: kaleidoscope/hidden_kelp_wet
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wild/wild_rice_bottom
+        half=upper:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/wild/wild_rice_top
+      variants:
+        half=lower:
+          appearance: half=lower
+          settings:
+            fluid_state: water
+        half=upper:
+          appearance: half=upper
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                half: lower
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:rice

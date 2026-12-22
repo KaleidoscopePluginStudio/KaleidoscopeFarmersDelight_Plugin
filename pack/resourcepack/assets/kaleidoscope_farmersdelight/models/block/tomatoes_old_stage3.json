@@ -1,0 +1,9 @@
+{
+  "parent": "kaleidoscope_farmersdelight:block/template_crop_with_rope",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "crop": "kaleidoscope_farmersdelight:block/tomatoes_old_stage3",
+    "rope_side": "kaleidoscope_farmersdelight:block/tomatoes_coiled_rope",
+    "rope_top": "kaleidoscope_farmersdelight:block/rope_top"
+  }
+}

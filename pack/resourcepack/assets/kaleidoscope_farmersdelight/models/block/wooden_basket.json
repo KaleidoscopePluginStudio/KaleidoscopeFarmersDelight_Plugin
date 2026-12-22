@@ -1,0 +1,9 @@
+{
+  "parent": "kaleidoscope_farmersdelight:block/template_basket",
+  "textures": {
+    "bottom": "kaleidoscope_farmersdelight:block/wooden_basket_bottom",
+    "handle": "kaleidoscope_farmersdelight:block/wooden_basket_handle",
+    "side": "kaleidoscope_farmersdelight:block/wooden_basket_side",
+    "top": "kaleidoscope_farmersdelight:block/wooden_basket_top"
+  }
+}

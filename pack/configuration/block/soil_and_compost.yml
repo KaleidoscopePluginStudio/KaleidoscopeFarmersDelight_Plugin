@@ -1,0 +1,344 @@
+blocks:
+  kaleidoscope_farmersdelight:organic_compost:
+    settings:
+      hardness: 1.2
+      resistance: 1.2
+      item: kaleidoscope_farmersdelight:organic_compost
+      is_randomly_ticking: true
+      tags:
+        - minecraft:mineable/shovel
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.crop.break
+        step: minecraft:block.crop.step
+        place: minecraft:block.crop.place
+        hit: minecraft:block.crop.hit
+        fall: minecraft:block.crop.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:organic_compost
+    states:
+      properties:
+        composting:
+          type: int
+          min: 0
+          max: 7
+          default: 0
+      appearances:
+        composting=0:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/compost/0
+        composting=1:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/compost/1
+        composting=2:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/compost/2
+        composting=3:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/compost/3
+        composting=4:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/compost/4
+        composting=5:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/compost/5
+        composting=6:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/compost/6
+        composting=7:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/compost/7
+      variants:
+        composting=0:
+          appearance: composting=0
+        composting=1:
+          appearance: composting=1
+        composting=2:
+          appearance: composting=2
+        composting=3:
+          appearance: composting=3
+        composting=4:
+          appearance: composting=4
+        composting=5:
+          appearance: composting=5
+        composting=6:
+          appearance: composting=6
+        composting=7:
+          appearance: composting=7
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:organic_compost
+  kaleidoscope_farmersdelight:rich_soil:
+    settings:
+      hardness: 0.5
+      resistance: 0.5
+      item: kaleidoscope_farmersdelight:rich_soil
+      is_randomly_ticking: true
+      tags:
+        - minecraft:mineable/shovel
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.gravel.break
+        step: minecraft:block.gravel.step
+        place: minecraft:block.gravel.place
+        hit: minecraft:block.gravel.hit
+        fall: minecraft:block.gravel.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:rich_soil
+    state:
+      state: minecraft:barrier
+      entity_renderer:
+        item: show:kaleidoscope_farmersdelight/rich_soil
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:rich_soil
+  kaleidoscope_farmersdelight:rich_soil_farmland:
+    settings:
+      hardness: 0.6
+      resistance: 0.6
+      item: kaleidoscope_farmersdelight:rich_soil_farmland
+      is_randomly_ticking: true
+      tags:
+        - minecraft:mineable/shovel
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.gravel.break
+        step: minecraft:block.gravel.step
+        place: minecraft:block.gravel.place
+        hit: minecraft:block.gravel.hit
+        fall: minecraft:block.gravel.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:rich_soil_farmland
+    states:
+      properties:
+        moisture:
+          type: int
+          min: 0
+          max: 7
+          default: 0
+      appearances:
+        moisture=0:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rich_soil_farmland/dry
+        moisture=1:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rich_soil_farmland/dry
+        moisture=2:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rich_soil_farmland/dry
+        moisture=3:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rich_soil_farmland/dry
+        moisture=4:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rich_soil_farmland/dry
+        moisture=5:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rich_soil_farmland/dry
+        moisture=6:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rich_soil_farmland/dry
+        moisture=7:
+          state: minecraft:barrier
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/rich_soil_farmland/moist
+      variants:
+        moisture=0:
+          appearance: moisture=0
+        moisture=1:
+          appearance: moisture=1
+        moisture=2:
+          appearance: moisture=2
+        moisture=3:
+          appearance: moisture=3
+        moisture=4:
+          appearance: moisture=4
+        moisture=5:
+          appearance: moisture=5
+        moisture=6:
+          appearance: moisture=6
+        moisture=7:
+          appearance: moisture=7
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:rich_soil
+  kaleidoscope_farmersdelight:brown_mushroom_colony:
+    settings:
+      hardness: 0.0
+      resistance: 0.0
+      item: kaleidoscope_farmersdelight:brown_mushroom_colony
+      is_randomly_ticking: true
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.grass.break
+        step: minecraft:block.grass.step
+        place: minecraft:block.grass.place
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:mushroom_colony
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+      appearances:
+        age=0:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/brown_mushroom_colony/0
+        age=1:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/brown_mushroom_colony/1
+        age=2:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/brown_mushroom_colony/2
+        age=3:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/brown_mushroom_colony/3
+      variants:
+        age=0:
+          appearance: age=0
+        age=1:
+          appearance: age=1
+        age=2:
+          appearance: age=2
+        age=3:
+          appearance: age=3
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: minecraft:brown_mushroom
+              functions:
+                - type: set_count
+                  count: 2
+  kaleidoscope_farmersdelight:red_mushroom_colony:
+    settings:
+      hardness: 0.0
+      resistance: 0.0
+      item: kaleidoscope_farmersdelight:red_mushroom_colony
+      is_randomly_ticking: true
+      push_reaction: popped
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.grass.break
+        step: minecraft:block.grass.step
+        place: minecraft:block.grass.place
+        hit: minecraft:block.grass.hit
+        fall: minecraft:block.grass.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:mushroom_colony
+    states:
+      properties:
+        age:
+          type: int
+          min: 0
+          max: 3
+          default: 0
+      appearances:
+        age=0:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/red_mushroom_colony/0
+        age=1:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/red_mushroom_colony/1
+        age=2:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/red_mushroom_colony/2
+        age=3:
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope/hidden_plant_dry
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_farmersdelight/red_mushroom_colony/3
+      variants:
+        age=0:
+          appearance: age=0
+        age=1:
+          appearance: age=1
+        age=2:
+          appearance: age=2
+        age=3:
+          appearance: age=3
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: minecraft:red_mushroom
+              functions:
+                - type: set_count
+                  count: 2

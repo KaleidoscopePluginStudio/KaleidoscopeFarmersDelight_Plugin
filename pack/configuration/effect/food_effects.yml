@@ -1,0 +1,352 @@
+kaleidoscope_farmersdelight:food_effects:
+  kaleidoscope_farmersdelight:wheat_dough:
+    effects:
+      - id: minecraft:hunger
+        duration: 600
+        amplifier: 0
+        probability: 0.3
+    declared_effects:
+      - minecraft:hunger
+    source_quality: true
+  kaleidoscope_farmersdelight:raw_pasta:
+    effects:
+      - id: minecraft:hunger
+        duration: 600
+        amplifier: 0
+        probability: 0.3
+    declared_effects:
+      - minecraft:hunger
+    source_quality: true
+  kaleidoscope_farmersdelight:chicken_cuts:
+    effects:
+      - id: minecraft:hunger
+        duration: 600
+        amplifier: 0
+        probability: 0.3
+    declared_effects:
+      - minecraft:hunger
+    source_quality: true
+  kaleidoscope_farmersdelight:cake_slice:
+    effects:
+      - id: minecraft:speed
+        duration: 400
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - minecraft:speed
+    source_quality: true
+  kaleidoscope_farmersdelight:apple_pie_slice:
+    effects:
+      - id: minecraft:speed
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - minecraft:speed
+    source_quality: true
+  kaleidoscope_farmersdelight:sweet_berry_cheesecake_slice:
+    effects:
+      - id: minecraft:speed
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - minecraft:speed
+    source_quality: true
+  kaleidoscope_farmersdelight:chocolate_pie_slice:
+    effects:
+      - id: minecraft:speed
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - minecraft:speed
+    source_quality: true
+  kaleidoscope_farmersdelight:pumpkin_pie_slice:
+    effects:
+      - id: minecraft:speed
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - minecraft:speed
+    source_quality: true
+  kaleidoscope_farmersdelight:fruit_salad:
+    effects:
+      - id: minecraft:regeneration
+        duration: 100
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - minecraft:regeneration
+    source_quality: true
+  kaleidoscope_farmersdelight:glow_berry_custard:
+    effects:
+      - id: minecraft:glowing
+        duration: 100
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - minecraft:glowing
+    source_quality: true
+  kaleidoscope_farmersdelight:mixed_salad:
+    effects:
+      - id: minecraft:regeneration
+        duration: 100
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - minecraft:regeneration
+    source_quality: true
+  kaleidoscope_farmersdelight:nether_salad:
+    effects:
+      - id: minecraft:nausea
+        duration: 240
+        amplifier: 0
+        probability: 0.3
+    declared_effects:
+      - minecraft:nausea
+    source_quality: true
+  kaleidoscope_farmersdelight:cooked_rice:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:bone_broth:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:beef_stew:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:vegetable_soup:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:fish_stew:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:onion_soup:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:chicken_soup:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:fried_rice:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:pumpkin_soup:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:baked_cod_stew:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:noodle_soup:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:bacon_and_eggs:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:ratatouille:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:steak_and_potatoes:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:pasta_with_meatballs:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:pasta_with_mutton_chop:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:mushroom_rice:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:roasted_mutton_chops:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:vegetable_noodles:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:squid_ink_pasta:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:grilled_salmon:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:roast_chicken:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:stuffed_pumpkin:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:honey_glazed_ham:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:shepherds_pie:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:gleaming_salad:
+    effects:
+      - id: kaleidoscope_farmersdelight:nourishment
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_farmersdelight:nourishment
+    source_quality: true
+  kaleidoscope_farmersdelight:apple_cider:
+    effects:
+      - id: minecraft:absorption
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - minecraft:absorption
+    source_quality: true

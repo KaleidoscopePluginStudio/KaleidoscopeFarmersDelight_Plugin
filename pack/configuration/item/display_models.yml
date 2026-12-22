@@ -1,0 +1,709 @@
+items:
+  show:kaleidoscope_farmersdelight/stove/off:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/stove
+  show:kaleidoscope_farmersdelight/stove/on:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/stove_on
+  show:kaleidoscope_farmersdelight/cooking_pot/none:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cooking_pot
+  show:kaleidoscope_farmersdelight/cooking_pot/tray:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cooking_pot_tray
+  show:kaleidoscope_farmersdelight/cooking_pot/handle:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cooking_pot_handle
+  show:kaleidoscope_farmersdelight/skillet/base:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/skillet
+  show:kaleidoscope_farmersdelight/skillet/tray:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/skillet_tray
+  show:kaleidoscope_farmersdelight/cutting_board:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cutting_board
+  show:kaleidoscope_farmersdelight/wooden_basket:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/wooden_basket
+  show:kaleidoscope_farmersdelight/bamboo_basket:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/bamboo_basket
+  show:kaleidoscope_farmersdelight/cabinet/oak_closed:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/oak_cabinet
+  show:kaleidoscope_farmersdelight/cabinet/oak_open:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/oak_cabinet_open
+  show:kaleidoscope_farmersdelight/cabinet/spruce_closed:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/spruce_cabinet
+  show:kaleidoscope_farmersdelight/cabinet/spruce_open:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/spruce_cabinet_open
+  show:kaleidoscope_farmersdelight/cabinet/birch_closed:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/birch_cabinet
+  show:kaleidoscope_farmersdelight/cabinet/birch_open:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/birch_cabinet_open
+  show:kaleidoscope_farmersdelight/cabinet/jungle_closed:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/jungle_cabinet
+  show:kaleidoscope_farmersdelight/cabinet/jungle_open:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/jungle_cabinet_open
+  show:kaleidoscope_farmersdelight/cabinet/acacia_closed:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/acacia_cabinet
+  show:kaleidoscope_farmersdelight/cabinet/acacia_open:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/acacia_cabinet_open
+  show:kaleidoscope_farmersdelight/cabinet/dark_oak_closed:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/dark_oak_cabinet
+  show:kaleidoscope_farmersdelight/cabinet/dark_oak_open:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/dark_oak_cabinet_open
+  show:kaleidoscope_farmersdelight/cabinet/mangrove_closed:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/mangrove_cabinet
+  show:kaleidoscope_farmersdelight/cabinet/mangrove_open:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/mangrove_cabinet_open
+  show:kaleidoscope_farmersdelight/cabinet/cherry_closed:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cherry_cabinet
+  show:kaleidoscope_farmersdelight/cabinet/cherry_open:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cherry_cabinet_open
+  show:kaleidoscope_farmersdelight/cabinet/bamboo_closed:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/bamboo_cabinet
+  show:kaleidoscope_farmersdelight/cabinet/bamboo_open:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/bamboo_cabinet_open
+  show:kaleidoscope_farmersdelight/cabinet/crimson_closed:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/crimson_cabinet
+  show:kaleidoscope_farmersdelight/cabinet/crimson_open:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/crimson_cabinet_open
+  show:kaleidoscope_farmersdelight/cabinet/warped_closed:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/warped_cabinet
+  show:kaleidoscope_farmersdelight/cabinet/warped_open:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/warped_cabinet_open
+  show:kaleidoscope_farmersdelight/carrot_crate:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/carrot_crate
+  show:kaleidoscope_farmersdelight/potato_crate:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/potato_crate
+  show:kaleidoscope_farmersdelight/beetroot_crate:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/beetroot_crate
+  show:kaleidoscope_farmersdelight/cabbage_crate:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cabbage_crate
+  show:kaleidoscope_farmersdelight/tomato_crate:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tomato_crate
+  show:kaleidoscope_farmersdelight/onion_crate:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/onion_crate
+  show:kaleidoscope_farmersdelight/rice_bag:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_bag
+  show:kaleidoscope_farmersdelight/rice_bale:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_bale
+  show:kaleidoscope_farmersdelight/straw_bale/y:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/straw_bale
+  show:kaleidoscope_farmersdelight/straw_bale/h:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/straw_bale_horizontal
+  show:kaleidoscope_farmersdelight/rope/post:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rope_post
+  show:kaleidoscope_farmersdelight/rope/bell:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rope_bell_tie
+  show:kaleidoscope_farmersdelight/safety_net:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/safety_net
+  show:kaleidoscope_farmersdelight/rope_fence:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rope_fence_inventory
+  show:kaleidoscope_farmersdelight/rope_fence_gate/closed:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rope_fence_gate
+  show:kaleidoscope_farmersdelight/rope_fence_gate/open:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rope_fence_gate_open
+  show:kaleidoscope_farmersdelight/canvas_rug:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_rug
+  show:kaleidoscope_farmersdelight/tatami:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tatami_odd
+  show:kaleidoscope_farmersdelight/tatami/foot:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tatami_mat_foot
+  show:kaleidoscope_farmersdelight/tatami/head:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tatami_mat_head
+  show:kaleidoscope_farmersdelight/tatami/half:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tatami_mat_half
+  show:kaleidoscope_farmersdelight/compost/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/organic_compost_stage0
+  show:kaleidoscope_farmersdelight/compost/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/organic_compost_stage0
+  show:kaleidoscope_farmersdelight/compost/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/organic_compost_stage1
+  show:kaleidoscope_farmersdelight/compost/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/organic_compost_stage1
+  show:kaleidoscope_farmersdelight/compost/4:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/organic_compost_stage2
+  show:kaleidoscope_farmersdelight/compost/5:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/organic_compost_stage2
+  show:kaleidoscope_farmersdelight/compost/6:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/organic_compost_stage3
+  show:kaleidoscope_farmersdelight/compost/7:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/organic_compost_stage3
+  show:kaleidoscope_farmersdelight/rich_soil:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rich_soil
+  show:kaleidoscope_farmersdelight/rich_soil_farmland/dry:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rich_soil_farmland
+  show:kaleidoscope_farmersdelight/rich_soil_farmland/moist:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rich_soil_farmland_moist
+  show:kaleidoscope_farmersdelight/brown_mushroom_colony/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/brown_mushroom_colony_stage0
+  show:kaleidoscope_farmersdelight/brown_mushroom_colony/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/brown_mushroom_colony_stage1
+  show:kaleidoscope_farmersdelight/brown_mushroom_colony/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/brown_mushroom_colony_stage2
+  show:kaleidoscope_farmersdelight/brown_mushroom_colony/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/brown_mushroom_colony_stage3
+  show:kaleidoscope_farmersdelight/red_mushroom_colony/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/red_mushroom_colony_stage0
+  show:kaleidoscope_farmersdelight/red_mushroom_colony/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/red_mushroom_colony_stage1
+  show:kaleidoscope_farmersdelight/red_mushroom_colony/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/red_mushroom_colony_stage2
+  show:kaleidoscope_farmersdelight/red_mushroom_colony/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/red_mushroom_colony_stage3
+  show:kaleidoscope_farmersdelight/pie/apple_pie/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/apple_pie
+  show:kaleidoscope_farmersdelight/pie/apple_pie/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/apple_pie_slice1
+  show:kaleidoscope_farmersdelight/pie/apple_pie/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/apple_pie_slice2
+  show:kaleidoscope_farmersdelight/pie/apple_pie/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/apple_pie_slice3
+  show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/sweet_berry_cheesecake
+  show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/sweet_berry_cheesecake_slice1
+  show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/sweet_berry_cheesecake_slice2
+  show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/sweet_berry_cheesecake_slice3
+  show:kaleidoscope_farmersdelight/pie/chocolate_pie/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/chocolate_pie
+  show:kaleidoscope_farmersdelight/pie/chocolate_pie/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/chocolate_pie_slice1
+  show:kaleidoscope_farmersdelight/pie/chocolate_pie/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/chocolate_pie_slice2
+  show:kaleidoscope_farmersdelight/pie/chocolate_pie/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/chocolate_pie_slice3
+  show:kaleidoscope_farmersdelight/pie/pumpkin_pie/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/pumpkin_pie
+  show:kaleidoscope_farmersdelight/pie/pumpkin_pie/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/pumpkin_pie_slice1
+  show:kaleidoscope_farmersdelight/pie/pumpkin_pie/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/pumpkin_pie_slice2
+  show:kaleidoscope_farmersdelight/pie/pumpkin_pie/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/pumpkin_pie_slice3
+  show:kaleidoscope_farmersdelight/feast/roast_chicken_block/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/roast_chicken_block_stage3
+  show:kaleidoscope_farmersdelight/feast/roast_chicken_block/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/roast_chicken_block_stage3
+  show:kaleidoscope_farmersdelight/feast/roast_chicken_block/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/roast_chicken_block_stage2
+  show:kaleidoscope_farmersdelight/feast/roast_chicken_block/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/roast_chicken_block_stage1
+  show:kaleidoscope_farmersdelight/feast/roast_chicken_block/4:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/roast_chicken_block_stage0
+  show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/stuffed_pumpkin_block_stage3
+  show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/stuffed_pumpkin_block_stage3
+  show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/stuffed_pumpkin_block_stage2
+  show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/stuffed_pumpkin_block_stage1
+  show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/4:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/stuffed_pumpkin_block_stage0
+  show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/honey_glazed_ham_block_stage3
+  show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/honey_glazed_ham_block_stage3
+  show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/honey_glazed_ham_block_stage2
+  show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/honey_glazed_ham_block_stage1
+  show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/4:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/honey_glazed_ham_block_stage0
+  show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/shepherds_pie_block_stage3
+  show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/shepherds_pie_block_stage3
+  show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/shepherds_pie_block_stage2
+  show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/shepherds_pie_block_stage1
+  show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/4:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/shepherds_pie_block_stage0
+  show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/gleaming_salad_block_stage3
+  show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/gleaming_salad_block_stage3
+  show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/gleaming_salad_block_stage2
+  show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/gleaming_salad_block_stage1
+  show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/4:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/gleaming_salad_block_stage0
+  show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage3
+  show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage7
+  show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage6
+  show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage5
+  show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/4:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage4
+  show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/5:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage3
+  show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/6:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage2
+  show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/7:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage1
+  show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/8:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage0
+  show:kaleidoscope_farmersdelight/crop/cabbages/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cabbages_stage0
+  show:kaleidoscope_farmersdelight/crop/cabbages/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cabbages_stage1
+  show:kaleidoscope_farmersdelight/crop/cabbages/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cabbages_stage2
+  show:kaleidoscope_farmersdelight/crop/cabbages/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cabbages_stage3
+  show:kaleidoscope_farmersdelight/crop/cabbages/4:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cabbages_stage4
+  show:kaleidoscope_farmersdelight/crop/cabbages/5:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cabbages_stage5
+  show:kaleidoscope_farmersdelight/crop/cabbages/6:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cabbages_stage6
+  show:kaleidoscope_farmersdelight/crop/cabbages/7:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cabbages_stage7
+  show:kaleidoscope_farmersdelight/crop/onions/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/onions_stage0
+  show:kaleidoscope_farmersdelight/crop/onions/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/onions_stage0
+  show:kaleidoscope_farmersdelight/crop/onions/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/onions_stage1
+  show:kaleidoscope_farmersdelight/crop/onions/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/onions_stage1
+  show:kaleidoscope_farmersdelight/crop/onions/4:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/onions_stage2
+  show:kaleidoscope_farmersdelight/crop/onions/5:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/onions_stage2
+  show:kaleidoscope_farmersdelight/crop/onions/6:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/onions_stage2
+  show:kaleidoscope_farmersdelight/crop/onions/7:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/onions_stage3
+  show:kaleidoscope_farmersdelight/crop/budding_tomatoes/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/budding_tomatoes_stage0
+  show:kaleidoscope_farmersdelight/crop/budding_tomatoes/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/budding_tomatoes_stage1
+  show:kaleidoscope_farmersdelight/crop/budding_tomatoes/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/budding_tomatoes_stage2
+  show:kaleidoscope_farmersdelight/crop/budding_tomatoes/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/budding_tomatoes_stage3
+  show:kaleidoscope_farmersdelight/crop/budding_tomatoes/4:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/budding_tomatoes_stage3
+  show:kaleidoscope_farmersdelight/crop/tomatoes/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tomatoes_stage0
+  show:kaleidoscope_farmersdelight/crop/tomatoes/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tomatoes_stage1
+  show:kaleidoscope_farmersdelight/crop/tomatoes/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tomatoes_stage2
+  show:kaleidoscope_farmersdelight/crop/tomatoes/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tomatoes_stage3
+  show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tomatoes_on_rope_stage0
+  show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tomatoes_on_rope_stage1
+  show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tomatoes_on_rope_stage2
+  show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tomatoes_on_rope_stage3
+  show:kaleidoscope_farmersdelight/crop/rice/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_stage0
+  show:kaleidoscope_farmersdelight/crop/rice/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_stage1
+  show:kaleidoscope_farmersdelight/crop/rice/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_stage2
+  show:kaleidoscope_farmersdelight/crop/rice/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_stage3
+  show:kaleidoscope_farmersdelight/crop/rice_panicles/0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_panicles_stage0
+  show:kaleidoscope_farmersdelight/crop/rice_panicles/1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_panicles_stage1
+  show:kaleidoscope_farmersdelight/crop/rice_panicles/2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_panicles_stage2
+  show:kaleidoscope_farmersdelight/crop/rice_panicles/3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/rice_panicles_stage3
+  show:kaleidoscope_farmersdelight/wild/sandy_shrub:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/sandy_shrub
+  show:kaleidoscope_farmersdelight/wild/wild_cabbages:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/wild_cabbages
+  show:kaleidoscope_farmersdelight/wild/wild_onions:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/wild_onions
+  show:kaleidoscope_farmersdelight/wild/wild_tomatoes:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/wild_tomatoes
+  show:kaleidoscope_farmersdelight/wild/wild_carrots:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/wild_carrots
+  show:kaleidoscope_farmersdelight/wild/wild_potatoes:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/wild_potatoes
+  show:kaleidoscope_farmersdelight/wild/wild_beetroots:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/wild_beetroots
+  show:kaleidoscope_farmersdelight/wild/wild_rice_bottom:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/wild_rice_bottom
+  show:kaleidoscope_farmersdelight/wild/wild_rice_top:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/wild_rice_top
+  show:kaleidoscope_farmersdelight/canvas_sign/default_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/default_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/default_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/default_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/default_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/default_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/default_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/default_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/white_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/white_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/white_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/white_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/white_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/white_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/white_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/white_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/orange_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/orange_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/orange_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/orange_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/orange_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/orange_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/orange_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/orange_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/magenta_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/magenta_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/magenta_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/magenta_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/magenta_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/magenta_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/magenta_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/magenta_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/light_blue_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/light_blue_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/light_blue_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/light_blue_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/light_blue_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/light_blue_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/light_blue_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/light_blue_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/yellow_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/yellow_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/yellow_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/yellow_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/yellow_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/yellow_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/yellow_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/yellow_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/lime_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/lime_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/lime_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/lime_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/lime_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/lime_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/lime_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/lime_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/pink_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/pink_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/pink_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/pink_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/pink_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/pink_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/pink_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/pink_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/gray_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/gray_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/gray_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/gray_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/gray_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/gray_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/gray_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/gray_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/light_gray_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/light_gray_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/light_gray_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/light_gray_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/light_gray_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/light_gray_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/light_gray_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/light_gray_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/cyan_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/cyan_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/cyan_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/cyan_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/cyan_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/cyan_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/cyan_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/cyan_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/purple_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/purple_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/purple_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/purple_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/purple_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/purple_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/purple_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/purple_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/blue_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/blue_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/blue_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/blue_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/blue_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/blue_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/blue_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/blue_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/brown_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/brown_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/brown_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/brown_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/brown_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/brown_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/brown_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/brown_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/green_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/green_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/green_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/green_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/green_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/green_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/green_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/green_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/red_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/red_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/red_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/red_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/red_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/red_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/red_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/red_wall_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/black_standing:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/black_standing
+  show:kaleidoscope_farmersdelight/canvas_sign/black_wall:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/black_wall
+  show:kaleidoscope_farmersdelight/canvas_sign/black_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/black_hanging
+  show:kaleidoscope_farmersdelight/canvas_sign/black_wall_hanging:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/black_wall_hanging

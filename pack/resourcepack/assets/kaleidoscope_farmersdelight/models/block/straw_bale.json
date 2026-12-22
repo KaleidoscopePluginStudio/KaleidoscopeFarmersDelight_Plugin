@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "kaleidoscope_farmersdelight:block/straw_bale_end",
+    "side": "kaleidoscope_farmersdelight:block/straw_bale_side"
+  }
+}

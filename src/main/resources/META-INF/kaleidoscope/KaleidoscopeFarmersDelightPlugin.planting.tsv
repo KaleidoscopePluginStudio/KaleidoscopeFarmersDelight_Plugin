@@ -1,0 +1,5 @@
+# block	name	produce	seed	reset-limit-exclusive	[additional block]
+cabbages	卷心菜	cabbage	cabbage_seeds	7
+onions	洋葱	onion	-	7
+tomatoes	番茄藤	tomato	tomato_seeds	3	budding_tomatoes
+rice_panicles	水稻	rice_panicle	rice	3	rice

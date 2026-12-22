@@ -1,0 +1,11 @@
+images:
+  kaleidoscope_farmersdelight:status/kaleidoscope_farmersdelight/nourishment:
+    font: kaleidoscope_farmersdelight:effects
+    file: kaleidoscope_farmersdelight:mob_effect/nourishment.png
+    height: 12
+    ascent: 10
+  kaleidoscope_farmersdelight:status/kaleidoscope_farmersdelight/comfort:
+    font: kaleidoscope_farmersdelight:effects
+    file: kaleidoscope_farmersdelight:mob_effect/comfort.png
+    height: 12
+    ascent: 10

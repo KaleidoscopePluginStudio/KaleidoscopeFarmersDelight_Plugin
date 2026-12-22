@@ -1,0 +1,139 @@
+plugins { id 'java' }
+
+group = 'ict.minesunshineone'
+version = providers.gradleProperty('version').orElse('26.12.20').get()
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url = 'https://repo.momirealms.net/releases/' }
+    if (providers.gradleProperty('craftEngineVersion').orElse('').get().endsWith('-SNAPSHOT')) {
+        maven {
+            url = 'https://repo.momirealms.net/snapshots/'
+            mavenContent { snapshotsOnly() }
+            content { includeGroup 'net.momirealms' }
+        }
+    }
+}
+
+def craftEngineVersion = providers.gradleProperty('craftEngineVersion').orElse('26.11').get()
+def kaleidoscopeLibVersion = providers.gradleProperty('kaleidoscopeLibVersion').orElse('26.12.20').get()
+def kaleidoscopeCookeryVersion = providers.gradleProperty('kaleidoscopeCookeryVersion').orElse('26.12.20').get()
+def serverDir = providers.gradleProperty('serverDir').orElse(providers.environmentVariable('KALEIDOSCOPE_SERVER_DIR'))
+def serverHome = file(serverDir.orElse('local-server').get())
+def detectServerJar = { File home ->
+    def dir = new File(home, 'versions/26.3')
+    if (!dir.isDirectory()) return ''
+    for (def name : ['paper-26.3.jar']) {
+        def candidate = new File(dir, name)
+        if (candidate.isFile()) return candidate.absolutePath
+    }
+    def jars = dir.listFiles({ File f -> f.isFile() && f.name.endsWith('.jar') } as FileFilter)
+    if (jars != null && jars.length > 0) {
+        Arrays.sort(jars, Comparator.comparing { File f -> f.name })
+        return jars[0].absolutePath
+    }
+    return ''
+}
+def nativeRuntimePath = providers.gradleProperty('nativeServerJar').orElse(detectServerJar(serverHome)).get()
+def nativeRuntimeFile = nativeRuntimePath ? file(nativeRuntimePath) : null
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+    disableAutoTargetJvm()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(21)
+}
+
+sourceSets {
+    compat {
+        java.srcDir('src/compat/java')
+    }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
+    compileOnly "net.momirealms:craft-engine-core:${craftEngineVersion}"
+    compileOnly "net.momirealms:craft-engine-bukkit:${craftEngineVersion}"
+    compileOnly "net.momirealms:craft-engine-bukkit-proxy:${craftEngineVersion}"
+    compileOnly "net.kaleidoscope:kaleidoscope-lib:${kaleidoscopeLibVersion}"
+    compileOnly "net.kaleidoscope:kaleidoscope-cookery:${kaleidoscopeCookeryVersion}"
+
+    compatCompileOnly 'io.papermc.paper:paper-api:26.3.build.222-stable'
+    if (nativeRuntimeFile != null && nativeRuntimeFile.isFile()) {
+        compatCompileOnly files(nativeRuntimeFile)
+    }
+    compatCompileOnly fileTree(new File(serverHome, 'plugins/CraftEngine/libs')) {
+        include 'net/bytebuddy/**/*-remapped.jar', 'net/kyori/**/*-remapped.jar',
+                'org/snakeyaml/**/*-remapped.jar'
+    }
+    compatCompileOnly fileTree(new File(serverHome, 'libraries/io/netty')) {
+        include 'netty-transport/**/*.jar', 'netty-common/**/*.jar', 'netty-buffer/**/*.jar'
+    }
+    compatCompileOnly fileTree(new File(serverHome, 'libraries/com/mojang/datafixerupper')) { include '**/*.jar' }
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+    testImplementation 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
+    testImplementation "net.momirealms:craft-engine-core:${craftEngineVersion}"
+    testImplementation "net.momirealms:craft-engine-bukkit:${craftEngineVersion}"
+    testImplementation "net.momirealms:craft-engine-bukkit-proxy:${craftEngineVersion}"
+    testImplementation "net.kaleidoscope:kaleidoscope-lib:${kaleidoscopeLibVersion}"
+    testImplementation "net.kaleidoscope:kaleidoscope-cookery:${kaleidoscopeCookeryVersion}"
+}
+
+sourceSets.named('compat') {
+    compileClasspath = configurations.compatCompileClasspath + sourceSets.main.output + sourceSets.main.compileClasspath
+    runtimeClasspath = output + compileClasspath
+}
+
+tasks.named('compileCompatJava') {
+    onlyIf { !sourceSets.compat.allJava.isEmpty() }
+    doFirst {
+        if (!serverDir.isPresent() || !new File(serverHome, 'plugins/CraftEngine/libs').isDirectory()
+                || nativeRuntimeFile == null || !nativeRuntimeFile.isFile()) {
+            throw new GradleException('Set -PserverDir to an initialized 26.3 server directory with CraftEngine 26.11.')
+        }
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+def includeResourcePack = providers.gradleProperty('includeResourcePack').map { it.toBoolean() }.orElse(true).get()
+
+def bundleCraftEnginePack = tasks.register('bundleCraftEnginePack', Zip) {
+    inputs.property('includeResourcePack', includeResourcePack)
+    from(layout.projectDirectory.dir('pack')) {
+        if (!includeResourcePack) {
+            exclude 'resourcepack/**'
+        }
+    }
+    destinationDirectory = layout.buildDirectory.dir('generated/ce')
+    archiveFileName = 'pack.zip'
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+processResources {
+    from(bundleCraftEnginePack.flatMap { it.archiveFile })
+    filesMatching(['paper-plugin.yml']) { expand(version: project.version) }
+}
+
+jar {
+    archiveBaseName = 'KaleidoscopeFarmersDelightPlugin'
+    from(sourceSets.compat.output)
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    manifest { attributes('paperweight-mappings-namespace': 'mojang') }
+}
+
+if (file('local-tests.gradle').isFile()) {
+    ext.localCheckInputs = [serverHome: serverHome]
+    apply from: 'local-tests.gradle'
+}
