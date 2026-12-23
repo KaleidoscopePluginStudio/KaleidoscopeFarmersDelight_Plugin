@@ -4,7 +4,7 @@
 
 ## 默认配置：双击迁移
 
-适用于 **MC 26.3（DataVersion 5023） + CraftEngine 26.12 + 森罗 26.12.22 八插件默认联装**。其他安装组合、改过方块或物品配置的服务器，请用下方的自定义模板。
+适用于 **MC 26.3（DataVersion 5023） + CraftEngine 26.12 + 森罗 26.12.23 八插件默认联装**。本版已核对默认导出模板，499 个方块状态与 184 件物品均与下方 v26.12.22 迁移工具内置模板一致。其他安装组合、改过方块或物品配置的服务器，请用下方的自定义模板。
 
 1. **停服备份。** 在旧服结束烹饪、收起煎锅、清空厨具并取走贵重物品。正常停服，完整备份所有世界、玩家、插件、CE 数据和缓存、外部数据库。另取一份世界副本操作，预留至少一份世界的磁盘空间。不要先用新插件打开旧世界。
 2. **双击 [KFD-Migrate.jar](https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases/download/v26.12.22/KFD-Migrate.jar)**（[SHA-256](https://github.com/KaleidoscopePluginStudio/KaleidoscopeFarmersDelight_Plugin/releases/download/v26.12.22/KFD-Migrate.jar.sha256)）。用 Java 21 或更高版本打开，选含 `level.dat` 的世界副本目录，例如 `world`，点「开始迁移」。无需联网或安装脚本环境，**不要放进 `plugins/`**。
@@ -26,7 +26,7 @@ java -jar KFD-Migrate.jar "world"
 java -jar KFD-Migrate.jar "world" --catalog "migration-target.tsv"
 ```
 
-导出命令只生成模板，不迁移存档。模板不能用来跨 MC 数据版本升级；其他 MC 版本未经本次验证。
+导出命令只生成模板，不迁移存档。若使用厨房 `rendering.profile: shared`、`performance`（原名 `terrain`），或默认 `balanced` 因外观槽不足回退到展示，必须在目标服重新导出，不要沿用内置模板。卷心菜和洋葱的 16 个阶段、炉灶的 8 个方向与点燃组合是否需要静态展示记录取决于实际分配。炉灶仍保留方块实体、烹饪进度与动态食物展示。模板不能用来跨 MC 数据版本升级；其他 MC 版本未经本次验证。
 
 ## 转换范围和回滚
 

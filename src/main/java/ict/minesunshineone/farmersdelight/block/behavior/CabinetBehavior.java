@@ -1,6 +1,7 @@
 package ict.minesunshineone.farmersdelight.block.behavior;
 
 import ict.minesunshineone.farmersdelight.block.entity.CabinetController;
+import ict.minesunshineone.farmersdelight.block.entity.BasketController;
 import ict.minesunshineone.farmersdelight.plugin.KaleidoscopeFarmersDelightPlugin;
 import net.momirealms.craftengine.bukkit.block.behavior.BukkitBlockBehavior;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
@@ -76,8 +77,11 @@ public final class CabinetBehavior extends BukkitBlockBehavior implements Entity
     public static final class CloseListener implements Listener {
         @EventHandler(priority = EventPriority.MONITOR)
         public void onClose(InventoryCloseEvent event) {
-            if (event.getInventory().getHolder() instanceof CabinetController cabinet) {
+            var holder = event.getInventory().getHolder(false);
+            if (holder instanceof CabinetController cabinet) {
                 cabinet.onViewerClose(event.getPlayer());
+            } else if (holder instanceof BasketController basket && basket.owned()) {
+                basket.changed();
             }
         }
     }

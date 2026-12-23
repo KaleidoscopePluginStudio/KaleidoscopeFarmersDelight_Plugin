@@ -65,6 +65,40 @@ final class FarmersDelightContractTest {
     }
 
     @Test
+    void browserCoversEveryItemExactlyOnceAndSignsHaveAllMounts() throws Exception {
+        var items = new YamlConfiguration();
+        items.load(Path.of("pack/configuration/item/items.yml").toFile());
+        var browser = new YamlConfiguration();
+        browser.load(Path.of("pack/configuration/gui/categories.yml").toFile());
+        var furniture = new YamlConfiguration();
+        furniture.load(Path.of("pack/configuration/furniture/canvas_signs.yml").toFile());
+        var groups = browser.getStringList("categories.kaleidoscope_farmersdelight:catalog.list");
+        assertEquals(19, groups.size());
+        var listed = new java.util.HashSet<String>();
+        for (String group : groups) {
+            assertTrue(group.startsWith("#"));
+            var entry = browser.getConfigurationSection("categories." + group.substring(1));
+            assertNotNull(entry, group);
+            var ids = entry.getStringList("list");
+            assertTrue(ids.contains(entry.getString("icon")), group);
+            for (String id : ids) assertTrue(listed.add(id), id);
+        }
+        assertEquals(items.getConfigurationSection("items").getKeys(false), listed);
+        int count = 0;
+        for (String id : listed) {
+            if (!id.endsWith("canvas_sign")) continue;
+            count++;
+            assertEquals("kaleidoscope_farmersdelight:canvas_sign", items.getString("items." + id + ".behavior.type"));
+            assertEquals(id, items.getString("items." + id + ".behavior.furniture"));
+            var mounts = furniture.getConfigurationSection("furniture." + id + ".variants");
+            assertNotNull(mounts, id);
+            assertEquals(id.endsWith("hanging_canvas_sign") ? Set.of("wall", "ceiling", "ceiling_attached")
+                    : Set.of("ground", "wall"), mounts.getKeys(false), id);
+        }
+        assertEquals(34, count);
+    }
+
+    @Test
     void connectedPartsAndGateModelsCoverEveryState() throws Exception {
         var data = new YamlConfiguration();
         data.load(Path.of("pack/configuration/block/storage_and_building.yml").toFile());
@@ -76,6 +110,11 @@ final class FarmersDelightContractTest {
                 for (int bell = 0; bell <= (rope ? 1 : 0); bell++) {
                     String key = "links=" + mask + (rope ? ",tied_to_bell=" + (bell == 1) : "");
                     assertEquals(key, data.getString(states + "variants." + key + ".appearance"));
+                    if (!rope) {
+                        String app = states + "appearances." + key;
+                        assertTrue(data.getBoolean(app + ".transparent"));
+                        assertTrue(data.getString(app + ".state").endsWith(",in_wall=false,open=false,powered=true]"));
+                    }
                     int id = mask + 16 * bell;
                     String renderer = states + "appearances." + key + ".entity_renderer";
                     assertEquals("show:kaleidoscope_farmersdelight/" + name + "/links_" + id, data.getString(renderer + ".item"));
@@ -103,7 +142,10 @@ final class FarmersDelightContractTest {
                 String states = blocks + "rope_fence_gate.states.";
                 assertEquals(key, data.getString(states + "variants." + key + ".appearance"));
                 String app = states + "appearances." + key;
-                assertEquals(!open, "minecraft:barrier".equals(data.getString(app + ".state")));
+                String axis = dir.equals("north") || dir.equals("south") ? "north" : "east";
+                assertEquals("minecraft:warped_fence_gate[facing=" + axis + ",in_wall=false,open=" + open + ",powered=true]",
+                        data.getString(app + ".state"));
+                assertTrue(data.getBoolean(app + ".transparent"));
                 assertEquals("show:kaleidoscope_farmersdelight/rope_fence_gate/" + (wall ? "wall_" : "") + (open ? "open" : "closed"),
                         data.getString(app + ".entity_renderer.item"));
             }

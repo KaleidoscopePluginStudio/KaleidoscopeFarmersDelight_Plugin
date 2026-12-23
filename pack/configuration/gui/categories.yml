@@ -5,18 +5,48 @@ categories:
     icon: kaleidoscope_farmersdelight:cooking_pot
     list:
       - '#kaleidoscope_farmersdelight:workstations'
+      - '#kaleidoscope_farmersdelight:knives'
+      - '#kaleidoscope_farmersdelight:storage'
       - '#kaleidoscope_farmersdelight:crops_and_soil'
+      - '#kaleidoscope_farmersdelight:wild_plants'
+      - '#kaleidoscope_farmersdelight:soil'
+      - '#kaleidoscope_farmersdelight:crates'
+      - '#kaleidoscope_farmersdelight:ingredients'
+      - '#kaleidoscope_farmersdelight:meats'
+      - '#kaleidoscope_farmersdelight:snacks'
+      - '#kaleidoscope_farmersdelight:rice'
+      - '#kaleidoscope_farmersdelight:soups'
+      - '#kaleidoscope_farmersdelight:mains'
+      - '#kaleidoscope_farmersdelight:salads'
+      - '#kaleidoscope_farmersdelight:desserts'
       - '#kaleidoscope_farmersdelight:foods_and_feasts'
       - '#kaleidoscope_farmersdelight:building_and_signs'
+      - '#kaleidoscope_farmersdelight:signs'
+      - '#kaleidoscope_farmersdelight:hanging_signs'
   kaleidoscope_farmersdelight:workstations:
     hidden: true
     name: '<!i><white><lang:category.kaleidoscope_farmersdelight.workstations>'
-    icon: kaleidoscope_farmersdelight:stove
+    icon: kaleidoscope_farmersdelight:cooking_pot
     list:
-      - kaleidoscope_farmersdelight:stove
       - kaleidoscope_farmersdelight:cooking_pot
+      - kaleidoscope_farmersdelight:stove
       - kaleidoscope_farmersdelight:skillet
       - kaleidoscope_farmersdelight:cutting_board
+  kaleidoscope_farmersdelight:knives:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.knives>'
+    icon: kaleidoscope_farmersdelight:flint_knife
+    list:
+      - kaleidoscope_farmersdelight:flint_knife
+      - kaleidoscope_farmersdelight:iron_knife
+      - kaleidoscope_farmersdelight:golden_knife
+      - kaleidoscope_farmersdelight:diamond_knife
+      - kaleidoscope_farmersdelight:netherite_knife
+  kaleidoscope_farmersdelight:storage:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.storage>'
+    icon: kaleidoscope_farmersdelight:wooden_basket
+    list:
       - kaleidoscope_farmersdelight:wooden_basket
       - kaleidoscope_farmersdelight:bamboo_basket
       - kaleidoscope_farmersdelight:oak_cabinet
@@ -30,21 +60,11 @@ categories:
       - kaleidoscope_farmersdelight:bamboo_cabinet
       - kaleidoscope_farmersdelight:crimson_cabinet
       - kaleidoscope_farmersdelight:warped_cabinet
-      - kaleidoscope_farmersdelight:flint_knife
-      - kaleidoscope_farmersdelight:iron_knife
-      - kaleidoscope_farmersdelight:golden_knife
-      - kaleidoscope_farmersdelight:diamond_knife
-      - kaleidoscope_farmersdelight:netherite_knife
   kaleidoscope_farmersdelight:crops_and_soil:
     hidden: true
     name: '<!i><white><lang:category.kaleidoscope_farmersdelight.crops_and_soil>'
     icon: kaleidoscope_farmersdelight:cabbage
     list:
-      - kaleidoscope_farmersdelight:organic_compost
-      - kaleidoscope_farmersdelight:rich_soil
-      - kaleidoscope_farmersdelight:rich_soil_farmland
-      - kaleidoscope_farmersdelight:brown_mushroom_colony
-      - kaleidoscope_farmersdelight:red_mushroom_colony
       - kaleidoscope_farmersdelight:cabbage
       - kaleidoscope_farmersdelight:cabbage_seeds
       - kaleidoscope_farmersdelight:tomato
@@ -53,7 +73,11 @@ categories:
       - kaleidoscope_farmersdelight:onion
       - kaleidoscope_farmersdelight:rice
       - kaleidoscope_farmersdelight:rice_panicle
-      - kaleidoscope_farmersdelight:sandy_shrub
+  kaleidoscope_farmersdelight:wild_plants:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.wild_plants>'
+    icon: kaleidoscope_farmersdelight:wild_cabbages
+    list:
       - kaleidoscope_farmersdelight:wild_cabbages
       - kaleidoscope_farmersdelight:wild_onions
       - kaleidoscope_farmersdelight:wild_tomatoes
@@ -61,9 +85,27 @@ categories:
       - kaleidoscope_farmersdelight:wild_potatoes
       - kaleidoscope_farmersdelight:wild_beetroots
       - kaleidoscope_farmersdelight:wild_rice
+      - kaleidoscope_farmersdelight:sandy_shrub
+      - kaleidoscope_farmersdelight:brown_mushroom_colony
+      - kaleidoscope_farmersdelight:red_mushroom_colony
+  kaleidoscope_farmersdelight:soil:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.soil>'
+    icon: kaleidoscope_farmersdelight:rich_soil
+    list:
+      - kaleidoscope_farmersdelight:rich_soil
+      - kaleidoscope_farmersdelight:rich_soil_farmland
+      - kaleidoscope_farmersdelight:organic_compost
       - kaleidoscope_farmersdelight:straw
       - kaleidoscope_farmersdelight:canvas
       - kaleidoscope_farmersdelight:tree_bark
+      - kaleidoscope_farmersdelight:horse_feed
+      - kaleidoscope_farmersdelight:dog_food
+  kaleidoscope_farmersdelight:crates:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.crates>'
+    icon: kaleidoscope_farmersdelight:carrot_crate
+    list:
       - kaleidoscope_farmersdelight:carrot_crate
       - kaleidoscope_farmersdelight:potato_crate
       - kaleidoscope_farmersdelight:beetroot_crate
@@ -73,35 +115,112 @@ categories:
       - kaleidoscope_farmersdelight:rice_bale
       - kaleidoscope_farmersdelight:rice_bag
       - kaleidoscope_farmersdelight:straw_bale
-  kaleidoscope_farmersdelight:foods_and_feasts:
+  kaleidoscope_farmersdelight:ingredients:
     hidden: true
-    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.foods_and_feasts>'
-    icon: kaleidoscope_farmersdelight:roast_chicken_block
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.ingredients>'
+    icon: kaleidoscope_farmersdelight:tomato_sauce
     list:
-      - kaleidoscope_farmersdelight:cabbage
-      - kaleidoscope_farmersdelight:tomato
-      - kaleidoscope_farmersdelight:onion
-      - kaleidoscope_farmersdelight:fried_egg
       - kaleidoscope_farmersdelight:tomato_sauce
       - kaleidoscope_farmersdelight:wheat_dough
       - kaleidoscope_farmersdelight:raw_pasta
       - kaleidoscope_farmersdelight:pie_crust
       - kaleidoscope_farmersdelight:pumpkin_slice
       - kaleidoscope_farmersdelight:cabbage_leaf
+      - kaleidoscope_farmersdelight:fried_egg
+  kaleidoscope_farmersdelight:meats:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.meats>'
+    icon: kaleidoscope_farmersdelight:bacon
+    list:
+      - kaleidoscope_farmersdelight:bacon
+      - kaleidoscope_farmersdelight:cooked_bacon
       - kaleidoscope_farmersdelight:minced_beef
       - kaleidoscope_farmersdelight:beef_patty
       - kaleidoscope_farmersdelight:chicken_cuts
       - kaleidoscope_farmersdelight:cooked_chicken_cuts
-      - kaleidoscope_farmersdelight:bacon
-      - kaleidoscope_farmersdelight:cooked_bacon
-      - kaleidoscope_farmersdelight:cod_slice
-      - kaleidoscope_farmersdelight:cooked_cod_slice
-      - kaleidoscope_farmersdelight:salmon_slice
-      - kaleidoscope_farmersdelight:cooked_salmon_slice
       - kaleidoscope_farmersdelight:mutton_chops
       - kaleidoscope_farmersdelight:cooked_mutton_chops
       - kaleidoscope_farmersdelight:ham
       - kaleidoscope_farmersdelight:smoked_ham
+      - kaleidoscope_farmersdelight:cod_slice
+      - kaleidoscope_farmersdelight:cooked_cod_slice
+      - kaleidoscope_farmersdelight:salmon_slice
+      - kaleidoscope_farmersdelight:cooked_salmon_slice
+  kaleidoscope_farmersdelight:snacks:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.snacks>'
+    icon: kaleidoscope_farmersdelight:hamburger
+    list:
+      - kaleidoscope_farmersdelight:hamburger
+      - kaleidoscope_farmersdelight:egg_sandwich
+      - kaleidoscope_farmersdelight:chicken_sandwich
+      - kaleidoscope_farmersdelight:bacon_sandwich
+      - kaleidoscope_farmersdelight:mutton_wrap
+      - kaleidoscope_farmersdelight:barbecue_stick
+      - kaleidoscope_farmersdelight:dumplings
+      - kaleidoscope_farmersdelight:stuffed_potato
+      - kaleidoscope_farmersdelight:cabbage_rolls
+  kaleidoscope_farmersdelight:rice:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.rice>'
+    icon: kaleidoscope_farmersdelight:fried_rice
+    list:
+      - kaleidoscope_farmersdelight:fried_rice
+      - kaleidoscope_farmersdelight:cooked_rice
+      - kaleidoscope_farmersdelight:mushroom_rice
+      - kaleidoscope_farmersdelight:salmon_roll
+      - kaleidoscope_farmersdelight:cod_roll
+      - kaleidoscope_farmersdelight:kelp_roll
+      - kaleidoscope_farmersdelight:kelp_roll_slice
+      - kaleidoscope_farmersdelight:rice_roll_medley_block
+  kaleidoscope_farmersdelight:soups:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.soups>'
+    icon: kaleidoscope_farmersdelight:beef_stew
+    list:
+      - kaleidoscope_farmersdelight:beef_stew
+      - kaleidoscope_farmersdelight:bone_broth
+      - kaleidoscope_farmersdelight:vegetable_soup
+      - kaleidoscope_farmersdelight:fish_stew
+      - kaleidoscope_farmersdelight:onion_soup
+      - kaleidoscope_farmersdelight:chicken_soup
+      - kaleidoscope_farmersdelight:pumpkin_soup
+      - kaleidoscope_farmersdelight:baked_cod_stew
+      - kaleidoscope_farmersdelight:noodle_soup
+  kaleidoscope_farmersdelight:mains:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.mains>'
+    icon: kaleidoscope_farmersdelight:steak_and_potatoes
+    list:
+      - kaleidoscope_farmersdelight:steak_and_potatoes
+      - kaleidoscope_farmersdelight:bacon_and_eggs
+      - kaleidoscope_farmersdelight:ratatouille
+      - kaleidoscope_farmersdelight:pasta_with_meatballs
+      - kaleidoscope_farmersdelight:pasta_with_mutton_chop
+      - kaleidoscope_farmersdelight:roasted_mutton_chops
+      - kaleidoscope_farmersdelight:vegetable_noodles
+      - kaleidoscope_farmersdelight:squid_ink_pasta
+      - kaleidoscope_farmersdelight:grilled_salmon
+  kaleidoscope_farmersdelight:salads:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.salads>'
+    icon: kaleidoscope_farmersdelight:apple_cider
+    list:
+      - kaleidoscope_farmersdelight:apple_cider
+      - kaleidoscope_farmersdelight:mixed_salad
+      - kaleidoscope_farmersdelight:nether_salad
+      - kaleidoscope_farmersdelight:fruit_salad
+      - kaleidoscope_farmersdelight:milk_bottle
+      - kaleidoscope_farmersdelight:hot_cocoa
+      - kaleidoscope_farmersdelight:melon_juice
+  kaleidoscope_farmersdelight:desserts:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.desserts>'
+    icon: kaleidoscope_farmersdelight:sweet_berry_cheesecake
+    list:
+      - kaleidoscope_farmersdelight:sweet_berry_cheesecake
+      - kaleidoscope_farmersdelight:apple_pie
+      - kaleidoscope_farmersdelight:chocolate_pie
       - kaleidoscope_farmersdelight:melon_popsicle
       - kaleidoscope_farmersdelight:sweet_berry_cookie
       - kaleidoscope_farmersdelight:honey_cookie
@@ -110,77 +229,40 @@ categories:
       - kaleidoscope_farmersdelight:sweet_berry_cheesecake_slice
       - kaleidoscope_farmersdelight:chocolate_pie_slice
       - kaleidoscope_farmersdelight:pumpkin_pie_slice
-      - kaleidoscope_farmersdelight:fruit_salad
       - kaleidoscope_farmersdelight:glow_berry_custard
-      - kaleidoscope_farmersdelight:mixed_salad
-      - kaleidoscope_farmersdelight:nether_salad
-      - kaleidoscope_farmersdelight:barbecue_stick
-      - kaleidoscope_farmersdelight:egg_sandwich
-      - kaleidoscope_farmersdelight:chicken_sandwich
-      - kaleidoscope_farmersdelight:hamburger
-      - kaleidoscope_farmersdelight:bacon_sandwich
-      - kaleidoscope_farmersdelight:mutton_wrap
-      - kaleidoscope_farmersdelight:dumplings
-      - kaleidoscope_farmersdelight:stuffed_potato
-      - kaleidoscope_farmersdelight:cabbage_rolls
-      - kaleidoscope_farmersdelight:salmon_roll
-      - kaleidoscope_farmersdelight:cod_roll
-      - kaleidoscope_farmersdelight:kelp_roll
-      - kaleidoscope_farmersdelight:kelp_roll_slice
-      - kaleidoscope_farmersdelight:cooked_rice
-      - kaleidoscope_farmersdelight:bone_broth
-      - kaleidoscope_farmersdelight:beef_stew
-      - kaleidoscope_farmersdelight:vegetable_soup
-      - kaleidoscope_farmersdelight:fish_stew
-      - kaleidoscope_farmersdelight:onion_soup
-      - kaleidoscope_farmersdelight:chicken_soup
-      - kaleidoscope_farmersdelight:fried_rice
-      - kaleidoscope_farmersdelight:pumpkin_soup
-      - kaleidoscope_farmersdelight:baked_cod_stew
-      - kaleidoscope_farmersdelight:noodle_soup
-      - kaleidoscope_farmersdelight:bacon_and_eggs
-      - kaleidoscope_farmersdelight:ratatouille
-      - kaleidoscope_farmersdelight:steak_and_potatoes
-      - kaleidoscope_farmersdelight:pasta_with_meatballs
-      - kaleidoscope_farmersdelight:pasta_with_mutton_chop
-      - kaleidoscope_farmersdelight:mushroom_rice
-      - kaleidoscope_farmersdelight:roasted_mutton_chops
-      - kaleidoscope_farmersdelight:vegetable_noodles
-      - kaleidoscope_farmersdelight:squid_ink_pasta
-      - kaleidoscope_farmersdelight:grilled_salmon
-      - kaleidoscope_farmersdelight:roast_chicken
-      - kaleidoscope_farmersdelight:stuffed_pumpkin
-      - kaleidoscope_farmersdelight:honey_glazed_ham
-      - kaleidoscope_farmersdelight:shepherds_pie
-      - kaleidoscope_farmersdelight:gleaming_salad
-      - kaleidoscope_farmersdelight:dog_food
-      - kaleidoscope_farmersdelight:milk_bottle
-      - kaleidoscope_farmersdelight:hot_cocoa
-      - kaleidoscope_farmersdelight:apple_cider
-      - kaleidoscope_farmersdelight:melon_juice
-      - kaleidoscope_farmersdelight:apple_pie
-      - kaleidoscope_farmersdelight:sweet_berry_cheesecake
-      - kaleidoscope_farmersdelight:chocolate_pie
+  kaleidoscope_farmersdelight:foods_and_feasts:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.foods_and_feasts>'
+    icon: kaleidoscope_farmersdelight:roast_chicken_block
+    list:
       - kaleidoscope_farmersdelight:roast_chicken_block
+      - kaleidoscope_farmersdelight:roast_chicken
       - kaleidoscope_farmersdelight:stuffed_pumpkin_block
+      - kaleidoscope_farmersdelight:stuffed_pumpkin
       - kaleidoscope_farmersdelight:honey_glazed_ham_block
+      - kaleidoscope_farmersdelight:honey_glazed_ham
       - kaleidoscope_farmersdelight:shepherds_pie_block
+      - kaleidoscope_farmersdelight:shepherds_pie
       - kaleidoscope_farmersdelight:gleaming_salad_block
-      - kaleidoscope_farmersdelight:rice_roll_medley_block
-      - kaleidoscope_farmersdelight:horse_feed
+      - kaleidoscope_farmersdelight:gleaming_salad
   kaleidoscope_farmersdelight:building_and_signs:
     hidden: true
     name: '<!i><white><lang:category.kaleidoscope_farmersdelight.building_and_signs>'
-    icon: kaleidoscope_farmersdelight:canvas_sign
+    icon: kaleidoscope_farmersdelight:rope_fence
     list:
-      - kaleidoscope_farmersdelight:rope
-      - kaleidoscope_farmersdelight:safety_net
       - kaleidoscope_farmersdelight:rope_fence
       - kaleidoscope_farmersdelight:rope_fence_gate
+      - kaleidoscope_farmersdelight:rope
+      - kaleidoscope_farmersdelight:safety_net
       - kaleidoscope_farmersdelight:canvas_rug
       - kaleidoscope_farmersdelight:tatami
       - kaleidoscope_farmersdelight:full_tatami_mat
       - kaleidoscope_farmersdelight:half_tatami_mat
+  kaleidoscope_farmersdelight:signs:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.signs>'
+    icon: kaleidoscope_farmersdelight:canvas_sign
+    list:
       - kaleidoscope_farmersdelight:canvas_sign
       - kaleidoscope_farmersdelight:white_canvas_sign
       - kaleidoscope_farmersdelight:orange_canvas_sign
@@ -198,6 +280,11 @@ categories:
       - kaleidoscope_farmersdelight:green_canvas_sign
       - kaleidoscope_farmersdelight:red_canvas_sign
       - kaleidoscope_farmersdelight:black_canvas_sign
+  kaleidoscope_farmersdelight:hanging_signs:
+    hidden: true
+    name: '<!i><white><lang:category.kaleidoscope_farmersdelight.hanging_signs>'
+    icon: kaleidoscope_farmersdelight:hanging_canvas_sign
+    list:
       - kaleidoscope_farmersdelight:hanging_canvas_sign
       - kaleidoscope_farmersdelight:white_hanging_canvas_sign
       - kaleidoscope_farmersdelight:orange_hanging_canvas_sign

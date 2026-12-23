@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version override (e.g. 26.12.22; defaults to repo version)'
+        description: 'Version override (e.g. 26.12.23; defaults to repo version)'
         required: false
         default: ''
       create_release:

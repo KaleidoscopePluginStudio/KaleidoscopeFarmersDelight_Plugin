@@ -151,17 +151,62 @@ public final class CookingPotRecipes extends ItemRecipeCatalog<CookingPotRecipes
                 present.add(Items.id(stack));
             }
         }
-        if (present.isEmpty()) {
-            return null;
-        }
-        for (Recipe recipe : index().byIngredientCount().getOrDefault(present.size(), List.of())) {
+        return matchIds(present, index(), interopAliases);
+    }
+
+    private static Recipe matchIds(List<String> present, Index index, Map<String, Set<String>> aliases) {
+        if (present.isEmpty()) return null;
+        for (Recipe recipe : index.byIngredientCount().getOrDefault(present.size(), List.of())) {
             if (!CraftingPolicy.allowed(recipe.id(), recipe.result())) {
                 continue;
             }
-            if (CookingPotMatcher.matchesUnordered(present, recipe.ingredients(), this.interopAliases)) {
+            if (CookingPotMatcher.matchesUnordered(present, recipe.ingredients(), aliases)) {
                 return recipe;
             }
         }
         return null;
+    }
+
+    /** One bounded entry per active pot, including misses. Match rules only depend on IDs, not counts. */
+    public final class Lookup {
+        private final ArrayList<String> ids = new ArrayList<>(6);
+        private Index catalog;
+        private Map<String, Set<String>> aliases;
+        private Object policy;
+        private Recipe result;
+
+        public Recipe resolve(org.bukkit.inventory.Inventory inventory, int[] slots) {
+            Index current = index();
+            var interop = interopAliases;
+            Object rules = CraftingPolicy.revision();
+            boolean stale = current != catalog || aliases != interop || rules != policy;
+            int count = 0;
+            for (int slot : slots) {
+                ItemStack stack = inventory.getItem(slot);
+                if (stack == null || stack.isEmpty()) continue;
+                String id = Items.id(stack);
+                if (count == ids.size()) {
+                    ids.add(id);
+                    stale = true;
+                } else if (!id.equals(ids.get(count))) {
+                    ids.set(count, id);
+                    stale = true;
+                }
+                count++;
+            }
+            if (ids.size() > count) {
+                ids.subList(count, ids.size()).clear();
+                stale = true;
+            }
+            if (stale) {
+                result = matchIds(ids, current, interop);
+                catalog = current;
+                aliases = interop;
+                policy = rules;
+            }
+            return result;
+        }
+
+        public boolean empty() { return ids.isEmpty(); }
     }
 }

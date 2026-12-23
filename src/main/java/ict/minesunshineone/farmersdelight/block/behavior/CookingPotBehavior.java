@@ -109,7 +109,7 @@ public final class CookingPotBehavior extends BukkitBlockBehavior implements Ent
         @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
         public void onClick(InventoryClickEvent event) {
             Inventory top = event.getView().getTopInventory();
-            if (!(top.getHolder() instanceof CookingPotController pot)) {
+            if (!(top.getHolder(false) instanceof CookingPotController pot)) {
                 return;
             }
             if (!pot.owned()) {
@@ -166,13 +166,13 @@ public final class CookingPotBehavior extends BukkitBlockBehavior implements Ent
                         pot.awardExperience(event.getWhoClicked().getLocation());
                     }
                 }
+                pot.changed();
             }
-            pot.changed();
         }
 
         @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
         public void onDrag(InventoryDragEvent event) {
-            if (!(event.getView().getTopInventory().getHolder() instanceof CookingPotController pot)) {
+            if (!(event.getView().getTopInventory().getHolder(false) instanceof CookingPotController pot)) {
                 return;
             }
             if (!pot.owned()) {
@@ -186,16 +186,19 @@ public final class CookingPotBehavior extends BukkitBlockBehavior implements Ent
                     return;
                 }
             }
-            if (!pot.requiredContainer().isEmpty() && event.getCursor() != null && !event.getCursor().isEmpty()) {
-                for (int raw : event.getRawSlots()) {
-                    if (raw == CookingPotController.SLOT_CONTAINER
-                            && !pot.requiredContainer().equals(Items.id(event.getCursor()))) {
-                        event.setCancelled(true);
-                        return;
-                    }
+            // The cursor is the remainder AFTER dragging; it can be empty even for an invalid deposit.
+            var deposited = event.getNewItems().get(CookingPotController.SLOT_CONTAINER);
+            if (deposited != null && !deposited.isEmpty() && !pot.requiredContainer().isEmpty()
+                    && !pot.requiredContainer().equals(Items.id(deposited))) {
+                event.setCancelled(true);
+                return;
+            }
+            for (int raw : event.getRawSlots()) {
+                if (raw >= 0 && raw < event.getView().getTopInventory().getSize()) {
+                    pot.changed();
+                    break;
                 }
             }
-            pot.changed();
         }
     }
 }

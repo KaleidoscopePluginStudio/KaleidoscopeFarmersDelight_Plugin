@@ -14,6 +14,7 @@ import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.BlockEntityController;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.block.entity.tick.BlockEntityTicker;
+import net.momirealms.craftengine.core.block.entity.tick.SleepingBlockEntityTicker;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
 import org.bukkit.Bukkit;
@@ -36,6 +37,8 @@ public final class SkilletController extends BlockEntityController {
     private int cookingTime;
     private int totalTime;
     private final ItemDisplaySlots display;
+    private final SleepingBlockEntityTicker<SkilletController> ticker = new SleepingBlockEntityTicker<>(
+            (level, pos, state, controller) -> controller.tick());
     private boolean removed;
     private boolean unloaded;
 
@@ -174,7 +177,13 @@ public final class SkilletController extends BlockEntityController {
         )));
     }
 
+    // Only empty appliances sleep. A loaded ingredient must still react to external heat changes.
+    private void syncTicker() {
+        if (this.stored.isEmpty()) this.ticker.sleep(); else this.ticker.wakeUp();
+    }
+
     private void changed() {
+        syncTicker();
         if (this.blockEntity.world != null) {
             this.blockEntity.world.blockEntityChanged(this.blockEntity.pos);
         }
@@ -182,7 +191,7 @@ public final class SkilletController extends BlockEntityController {
 
     @Override
     public <C extends BlockEntityController> BlockEntityTicker<C> createBlockEntityTicker(CEWorld world, ImmutableBlockState state) {
-        return createTickerHelper((BlockEntityTicker<SkilletController>) (lvl, pos, st, ctrl) -> ctrl.tick());
+        return createTickerHelper(this.ticker);
     }
 
     @Override public boolean hasElement() { return true; }
@@ -191,6 +200,7 @@ public final class SkilletController extends BlockEntityController {
     @Override
     public void onLoad() {
         this.unloaded = false;
+        syncTicker();
         this.display.activate();
         render();
     }

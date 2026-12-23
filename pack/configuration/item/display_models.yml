@@ -899,3 +899,54 @@ items:
   show:kaleidoscope_farmersdelight/pot_ui/progress_8:
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:item/pot_ui/progress_8
+  show:kaleidoscope_farmersdelight/canvas_sign/default_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/default_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/white_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/white_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/orange_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/orange_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/magenta_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/magenta_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/light_blue_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/light_blue_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/yellow_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/yellow_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/lime_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/lime_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/pink_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/pink_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/gray_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/gray_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/light_gray_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/light_gray_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/cyan_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/cyan_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/purple_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/purple_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/blue_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/blue_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/brown_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/brown_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/green_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/green_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/red_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/red_attached
+  show:kaleidoscope_farmersdelight/canvas_sign/black_attached:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/canvas_sign/black_attached

@@ -1,5 +1,7 @@
 furniture:
   kaleidoscope_farmersdelight:canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:canvas_sign
       hit_times: 2
@@ -39,6 +41,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:canvas_sign
   kaleidoscope_farmersdelight:hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:hanging_canvas_sign
       hit_times: 2
@@ -50,6 +54,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/default_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/default_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -78,6 +94,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:hanging_canvas_sign
   kaleidoscope_farmersdelight:white_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:white_canvas_sign
       hit_times: 2
@@ -117,6 +135,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:white_canvas_sign
   kaleidoscope_farmersdelight:white_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:white_hanging_canvas_sign
       hit_times: 2
@@ -128,6 +148,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/white_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/white_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -156,6 +188,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:white_hanging_canvas_sign
   kaleidoscope_farmersdelight:orange_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:orange_canvas_sign
       hit_times: 2
@@ -195,6 +229,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:orange_canvas_sign
   kaleidoscope_farmersdelight:orange_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:orange_hanging_canvas_sign
       hit_times: 2
@@ -206,6 +242,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/orange_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/orange_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -234,6 +282,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:orange_hanging_canvas_sign
   kaleidoscope_farmersdelight:magenta_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:magenta_canvas_sign
       hit_times: 2
@@ -273,6 +323,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:magenta_canvas_sign
   kaleidoscope_farmersdelight:magenta_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:magenta_hanging_canvas_sign
       hit_times: 2
@@ -284,6 +336,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/magenta_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/magenta_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -312,6 +376,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:magenta_hanging_canvas_sign
   kaleidoscope_farmersdelight:light_blue_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:light_blue_canvas_sign
       hit_times: 2
@@ -351,6 +417,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:light_blue_canvas_sign
   kaleidoscope_farmersdelight:light_blue_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:light_blue_hanging_canvas_sign
       hit_times: 2
@@ -362,6 +430,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/light_blue_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/light_blue_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -390,6 +470,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:light_blue_hanging_canvas_sign
   kaleidoscope_farmersdelight:yellow_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:yellow_canvas_sign
       hit_times: 2
@@ -429,6 +511,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:yellow_canvas_sign
   kaleidoscope_farmersdelight:yellow_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:yellow_hanging_canvas_sign
       hit_times: 2
@@ -440,6 +524,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/yellow_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/yellow_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -468,6 +564,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:yellow_hanging_canvas_sign
   kaleidoscope_farmersdelight:lime_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:lime_canvas_sign
       hit_times: 2
@@ -507,6 +605,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:lime_canvas_sign
   kaleidoscope_farmersdelight:lime_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:lime_hanging_canvas_sign
       hit_times: 2
@@ -518,6 +618,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/lime_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/lime_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -546,6 +658,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:lime_hanging_canvas_sign
   kaleidoscope_farmersdelight:pink_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:pink_canvas_sign
       hit_times: 2
@@ -585,6 +699,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:pink_canvas_sign
   kaleidoscope_farmersdelight:pink_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:pink_hanging_canvas_sign
       hit_times: 2
@@ -596,6 +712,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/pink_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/pink_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -624,6 +752,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:pink_hanging_canvas_sign
   kaleidoscope_farmersdelight:gray_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:gray_canvas_sign
       hit_times: 2
@@ -663,6 +793,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:gray_canvas_sign
   kaleidoscope_farmersdelight:gray_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:gray_hanging_canvas_sign
       hit_times: 2
@@ -674,6 +806,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/gray_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/gray_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -702,6 +846,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:gray_hanging_canvas_sign
   kaleidoscope_farmersdelight:light_gray_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:light_gray_canvas_sign
       hit_times: 2
@@ -741,6 +887,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:light_gray_canvas_sign
   kaleidoscope_farmersdelight:light_gray_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:light_gray_hanging_canvas_sign
       hit_times: 2
@@ -752,6 +900,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/light_gray_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/light_gray_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -780,6 +940,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:light_gray_hanging_canvas_sign
   kaleidoscope_farmersdelight:cyan_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:cyan_canvas_sign
       hit_times: 2
@@ -819,6 +981,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:cyan_canvas_sign
   kaleidoscope_farmersdelight:cyan_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:cyan_hanging_canvas_sign
       hit_times: 2
@@ -830,6 +994,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/cyan_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/cyan_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -858,6 +1034,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:cyan_hanging_canvas_sign
   kaleidoscope_farmersdelight:purple_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:purple_canvas_sign
       hit_times: 2
@@ -897,6 +1075,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:purple_canvas_sign
   kaleidoscope_farmersdelight:purple_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:purple_hanging_canvas_sign
       hit_times: 2
@@ -908,6 +1088,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/purple_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/purple_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -936,6 +1128,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:purple_hanging_canvas_sign
   kaleidoscope_farmersdelight:blue_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:blue_canvas_sign
       hit_times: 2
@@ -975,6 +1169,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:blue_canvas_sign
   kaleidoscope_farmersdelight:blue_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:blue_hanging_canvas_sign
       hit_times: 2
@@ -986,6 +1182,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/blue_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/blue_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -1014,6 +1222,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:blue_hanging_canvas_sign
   kaleidoscope_farmersdelight:brown_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:brown_canvas_sign
       hit_times: 2
@@ -1053,6 +1263,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:brown_canvas_sign
   kaleidoscope_farmersdelight:brown_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:brown_hanging_canvas_sign
       hit_times: 2
@@ -1064,6 +1276,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/brown_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/brown_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -1092,6 +1316,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:brown_hanging_canvas_sign
   kaleidoscope_farmersdelight:green_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:green_canvas_sign
       hit_times: 2
@@ -1131,6 +1357,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:green_canvas_sign
   kaleidoscope_farmersdelight:green_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:green_hanging_canvas_sign
       hit_times: 2
@@ -1142,6 +1370,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/green_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/green_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -1170,6 +1410,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:green_hanging_canvas_sign
   kaleidoscope_farmersdelight:red_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:red_canvas_sign
       hit_times: 2
@@ -1209,6 +1451,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:red_canvas_sign
   kaleidoscope_farmersdelight:red_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:red_hanging_canvas_sign
       hit_times: 2
@@ -1220,6 +1464,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/red_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/red_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:
@@ -1248,6 +1504,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:red_hanging_canvas_sign
   kaleidoscope_farmersdelight:black_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:black_canvas_sign
       hit_times: 2
@@ -1287,6 +1545,8 @@ furniture:
             - type: item
               item: kaleidoscope_farmersdelight:black_canvas_sign
   kaleidoscope_farmersdelight:black_hanging_canvas_sign:
+    behaviors:
+      - type: kaleidoscope_farmersdelight:canvas_sign
     settings:
       item: kaleidoscope_farmersdelight:black_hanging_canvas_sign
       hit_times: 2
@@ -1298,6 +1558,18 @@ furniture:
       ceiling:
         elements:
           - item: show:kaleidoscope_farmersdelight/canvas_sign/black_hanging
+            display_transform: NONE
+            translation: '0,-0.5,0'
+        hitboxes:
+          - type: interaction
+            position: '0,-1.0,0'
+            width: 0.85
+            height: 0.9
+            interactive: true
+            blocks_building: false
+      ceiling_attached:
+        elements:
+          - item: show:kaleidoscope_farmersdelight/canvas_sign/black_attached
             display_transform: NONE
             translation: '0,-0.5,0'
         hitboxes:

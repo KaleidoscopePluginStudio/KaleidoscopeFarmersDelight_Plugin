@@ -6,6 +6,7 @@ import net.kaleidoscope.lib.block.FixedBlockShape;
 import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
 import net.momirealms.craftengine.bukkit.block.behavior.BukkitBlockBehavior;
+import net.momirealms.craftengine.bukkit.block.behavior.FenceBlockBehavior;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
 import net.momirealms.craftengine.bukkit.util.DirectionUtils;
@@ -117,7 +118,9 @@ public final class BuildingBehaviors {
                 if (FarmersDelightIds.ROPE_FENCE_GATE.equals(id(other))) {
                     return fence && other.get(other.<Direction>getProperty("facing")).axis() != side.axis();
                 }
-            } else if (!fence) {
+            } else if (fence) {
+                if (FenceBlockBehavior.isExceptionForConnection(BlockStateUtils.toBlockStateWrapper(raw))) return false;
+            } else {
                 String name = BlockStateUtils.getBlockOwnerIdFromState(raw).value();
                 if (name.endsWith("_wall") || name.endsWith("_pane") || name.equals("iron_bars")) return true;
             }
@@ -417,33 +420,31 @@ public final class BuildingBehaviors {
 
         @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
         public void onMove(PlayerMoveEvent event) {
-            if (event.getFrom().getBlockX() == event.getTo().getBlockX()
-                    && event.getFrom().getBlockY() == event.getTo().getBlockY()
-                    && event.getFrom().getBlockZ() == event.getTo().getBlockZ()) {
-                return;
-            }
+            if (!event.hasChangedBlock()) return;
             Player player = event.getPlayer();
             if (!Bukkit.isOwnedByCurrentRegion(player) || player.getGameMode() == GameMode.SPECTATOR) return;
 
             // Rope gentle climbing assistance when holding jump / looking up inside rope block
-            Block at = event.getTo().getBlock();
+            Location to = event.getTo();
+            if (!Bukkit.isOwnedByCurrentRegion(to) || !to.isChunkLoaded()) return;
+            Block at = to.getBlock();
             ImmutableBlockState atCe = CraftEngineBlocks.getCustomBlockState(at);
             if (atCe != null && !atCe.isEmpty() && FarmersDelightIds.ROPE.equals(atCe.owner().value().id().asString())) {
                 player.setFallDistance(0f);
-                if (!player.isSneaking() && event.getTo().getPitch() < -25f && player.getVelocity().getY() < 0.18) {
+                if (!player.isSneaking() && to.getPitch() < -25f) {
                     Vector vel = player.getVelocity();
-                    player.setVelocity(new Vector(vel.getX() * 0.8, 0.18, vel.getZ() * 0.8));
+                    if (vel.getY() < 0.18) player.setVelocity(new Vector(vel.getX() * 0.8, 0.18, vel.getZ() * 0.8));
                 }
             }
 
             // Lit Stove step damage (like vanilla Campfire)
-            if (player.getGameMode() == GameMode.CREATIVE || player.isSneaking()
-                    || player.hasPotionEffect(PotionEffectType.FIRE_RESISTANCE)) return;
-            Block below = event.getTo().clone().subtract(0, 0.2, 0).getBlock();
-            ImmutableBlockState belowCe = CraftEngineBlocks.getCustomBlockState(below);
+            if (player.getGameMode() == GameMode.CREATIVE || player.isSneaking()) return;
+            // At most one extra CE lookup; for most vertical offsets both probes are in the same cell.
+            ImmutableBlockState belowCe = Location.locToBlock(to.getY() - 0.2) == at.getY()
+                    ? atCe : CraftEngineBlocks.getCustomBlockState(at.getRelative(BlockFace.DOWN));
             if (belowCe != null && !belowCe.isEmpty() && FarmersDelightIds.STOVE.equals(belowCe.owner().value().id().asString())) {
                 var lit = belowCe.<Boolean>getProperty("lit");
-                if (lit != null && Boolean.TRUE.equals(belowCe.get(lit))) {
+                if (lit != null && Boolean.TRUE.equals(belowCe.get(lit)) && !player.hasPotionEffect(PotionEffectType.FIRE_RESISTANCE)) {
                     player.damage(1.0);
                 }
             }

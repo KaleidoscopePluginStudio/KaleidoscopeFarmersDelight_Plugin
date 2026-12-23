@@ -6,13 +6,18 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.UUID;
 import net.kaleidoscope.lib.scheduler.SafeScheduler;
+import net.kaleidoscope.lib.item.Items;
+import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
+import net.momirealms.craftengine.libraries.antigrieflib.Flag;
 import net.kaleidoscope.lib.ui.input.AnvilTextPrompt;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
-import net.momirealms.craftengine.bukkit.api.event.FurnitureBreakEvent;
+import net.momirealms.craftengine.bukkit.api.event.FurniturePlaceEvent;
+import net.momirealms.craftengine.bukkit.entity.furniture.BukkitFurniture;
 import net.momirealms.craftengine.bukkit.api.event.FurnitureInteractEvent;
 import net.momirealms.craftengine.core.entity.furniture.Furniture;
+import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.GameMode;
@@ -62,13 +67,15 @@ public final class CanvasSignListener implements Listener {
     );
 
     private final KaleidoscopeFarmersDelightPlugin plugin;
+    private final CanvasSignSupports supports;
     private final NamespacedKey signOwnerKey;
     private final NamespacedKey signTextKey;
     private final NamespacedKey signColorKey;
     private final NamespacedKey signGlowKey;
     private final NamespacedKey signWaxKey;
 
-    public CanvasSignListener(KaleidoscopeFarmersDelightPlugin plugin) {
+    public CanvasSignListener(KaleidoscopeFarmersDelightPlugin plugin, CanvasSignSupports supports) {
+        this.supports = supports;
         this.plugin = plugin;
         this.signOwnerKey = new NamespacedKey(plugin, "canvas_sign_owner");
         this.signTextKey = new NamespacedKey(plugin, "canvas_sign_text");
@@ -77,93 +84,117 @@ public final class CanvasSignListener implements Listener {
         this.signWaxKey = new NamespacedKey(plugin, "canvas_sign_wax");
     }
 
-    private static boolean isCanvasSign(Furniture furniture) {
+    static boolean isCanvasSign(Furniture furniture) {
         if (furniture == null) return false;
         String id = furniture.id().asString();
         return id.startsWith(FarmersDelightIds.NAMESPACE + ":") && id.endsWith("canvas_sign");
     }
 
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPlace(FurniturePlaceEvent event) {
+        var furniture = event.furniture();
+        if (!isCanvasSign(furniture)) return;
+        var player = event.player();
+        Location loc = furniture.location().clone();
+        boolean attached = furniture.currentVariant().name().equals("ceiling") && supports.centerChain(
+                loc.getBlock(), player.getYaw(), player.isSneaking());
+        // Wait until CE has committed the placement and consumed the item.
+        SafeScheduler.runEntityDelayed(plugin, player, () -> {
+            if (!Bukkit.isOwnedByCurrentRegion(loc) || !furniture.isValid() || player.getWorld() != loc.getWorld()
+                    || player.getLocation().distanceSquared(loc) > 64) return;
+            if (attached) furniture.setVariant("ceiling_attached", true);
+            if (player.getOpenInventory().getType() == org.bukkit.event.inventory.InventoryType.CRAFTING)
+                edit(player, furniture, loc, "");
+        }, 1L);
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onInteract(FurnitureInteractEvent event) {
-        Furniture furniture = event.furniture();
+        BukkitFurniture furniture = event.furniture();
         if (!isCanvasSign(furniture)) return;
         Player player = event.player();
         if (player == null || player.getGameMode() == GameMode.SPECTATOR || !Bukkit.isOwnedByCurrentRegion(player)) {
             return;
         }
-        Location loc = event.location();
+        Location loc = furniture.location().clone();
         if (loc == null || loc.getWorld() == null || !Bukkit.isOwnedByCurrentRegion(loc)) return;
 
+        if (!mayEdit(player, loc)) {
+            event.setCancelled(true);
+            return;
+        }
+        if (CanvasSignItemBehavior.extend(event)) {
+            event.setCancelled(true);
+            return;
+        }
         UUID ownerId = furniture.uuid();
         TextDisplay existing = findTextDisplay(loc, ownerId);
         boolean waxed = existing != null && existing.getPersistentDataContainer().getOrDefault(this.signWaxKey, PersistentDataType.BYTE, (byte) 0) != 0;
-        ItemStack held = player.getInventory().getItemInMainHand();
+        ItemStack held = event.hand() == InteractionHand.MAIN_HAND
+                ? player.getInventory().getItemInMainHand() : player.getInventory().getItemInOffHand();
 
-        if (held.getType() == Material.HONEYCOMB && !waxed) {
-            TextDisplay td = existing != null ? existing : spawnTextDisplay(loc, ownerId, furniture.id().value().contains("hanging"));
-            td.getPersistentDataContainer().set(this.signWaxKey, PersistentDataType.BYTE, (byte) 1);
-            if (player.getGameMode() != GameMode.CREATIVE) held.setAmount(held.getAmount() - 1);
-            loc.getWorld().playSound(loc, Sound.ITEM_HONEYCOMB_WAX_ON, SoundCategory.BLOCKS, 1.0f, 1.0f);
-            player.sendActionBar(Component.text("画布告示牌已涂蜡锁定", NamedTextColor.GOLD));
-            event.setCancelled(true);
-            return;
-        }
-
+        event.setCancelled(true);
         if (waxed) {
             player.sendActionBar(Component.text("画布告示牌已涂蜡锁定", NamedTextColor.GRAY));
-            event.setCancelled(true);
             return;
         }
-
-        if (held.getType() == Material.GLOW_INK_SAC) {
-            TextDisplay td = existing != null ? existing : spawnTextDisplay(loc, ownerId, furniture.id().value().contains("hanging"));
-            td.getPersistentDataContainer().set(this.signGlowKey, PersistentDataType.BYTE, (byte) 1);
-            refreshDisplay(td);
-            if (player.getGameMode() != GameMode.CREATIVE) held.setAmount(held.getAmount() - 1);
-            loc.getWorld().playSound(loc, Sound.ITEM_GLOW_INK_SAC_USE, SoundCategory.BLOCKS, 1.0f, 1.0f);
-            event.setCancelled(true);
-            return;
-        }
-
-        if (held.getType() == Material.INK_SAC) {
-            if (existing != null) {
-                existing.getPersistentDataContainer().set(this.signGlowKey, PersistentDataType.BYTE, (byte) 0);
-                refreshDisplay(existing);
-                if (player.getGameMode() != GameMode.CREATIVE) held.setAmount(held.getAmount() - 1);
-                loc.getWorld().playSound(loc, Sound.ITEM_INK_SAC_USE, SoundCategory.BLOCKS, 1.0f, 1.0f);
-                event.setCancelled(true);
-            }
-            return;
-        }
-
-        Integer dyeRgb = DYE_RGB.get(held.getType());
-        if (dyeRgb != null) {
-            TextDisplay td = existing != null ? existing : spawnTextDisplay(loc, ownerId, furniture.id().value().contains("hanging"));
-            td.getPersistentDataContainer().set(this.signColorKey, PersistentDataType.INTEGER, dyeRgb);
-            refreshDisplay(td);
-            if (player.getGameMode() != GameMode.CREATIVE) held.setAmount(held.getAmount() - 1);
-            loc.getWorld().playSound(loc, Sound.ITEM_DYE_USE, SoundCategory.BLOCKS, 1.0f, 1.0f);
-            event.setCancelled(true);
-            return;
-        }
-
         String currentText = existing == null ? ""
                 : existing.getPersistentDataContainer().getOrDefault(this.signTextKey, PersistentDataType.STRING, "");
-        boolean hanging = furniture.id().value().contains("hanging");
-        event.setCancelled(true);
+        Material material = held.getType();
+        Integer dye = DYE_RGB.get(material);
+        boolean ink = material == Material.GLOW_INK_SAC || material == Material.INK_SAC;
+        if ((material == Material.HONEYCOMB || ink || dye != null) && Items.key(held).equals(Items.vanillaKey(material))) {
+            Sound sound;
+            if (material == Material.HONEYCOMB) {
+                var td = existing != null ? existing : spawnTextDisplay(loc, furniture);
+                td.getPersistentDataContainer().set(signWaxKey, PersistentDataType.BYTE, (byte) 1);
+                sound = Sound.ITEM_HONEYCOMB_WAX_ON;
+                player.sendActionBar(Component.text("画布告示牌已涂蜡锁定", NamedTextColor.GOLD));
+            } else {
+                if (currentText.isBlank()) return;
+                var data = existing.getPersistentDataContainer();
+                if (ink) {
+                    boolean glow = material == Material.GLOW_INK_SAC;
+                    if ((data.getOrDefault(signGlowKey, PersistentDataType.BYTE, (byte) 0) != 0) == glow) return;
+                    data.set(signGlowKey, PersistentDataType.BYTE, glow ? (byte) 1 : (byte) 0);
+                    sound = glow ? Sound.ITEM_GLOW_INK_SAC_USE : Sound.ITEM_INK_SAC_USE;
+                } else {
+                    if (dye.equals(data.getOrDefault(signColorKey, PersistentDataType.INTEGER, 0x1D1D21))) return;
+                    data.set(signColorKey, PersistentDataType.INTEGER, dye);
+                    sound = Sound.ITEM_DYE_USE;
+                }
+                refreshDisplay(existing);
+            }
+            Items.consume(player, held);
+            loc.getWorld().playSound(loc, sound, SoundCategory.BLOCKS, 1.0f, 1.0f);
+            return;
+        }
+        edit(player, furniture, loc, currentText);
+    }
+
+    private static boolean mayEdit(Player player, Location loc) {
+        return Bukkit.isOwnedByCurrentRegion(player) && player.isOnline() && !player.isDead()
+                && player.getGameMode() != GameMode.SPECTATOR && player.getGameMode() != GameMode.ADVENTURE
+                && player.getWorld() == loc.getWorld() && player.getLocation().distanceSquared(loc) <= 64
+                && BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.INTERACT, loc);
+    }
+
+    private void edit(Player player, BukkitFurniture furniture, Location loc, String currentText) {
+        UUID ownerId = furniture.uuid();
         AnvilTextPrompt.open(player, "编辑画布告示牌（用 | 换行）", currentText, input -> {
             SafeScheduler.runRegion(this.plugin, loc, () -> {
-                if (!this.plugin.isEnabled() || !Bukkit.isOwnedByCurrentRegion(loc)) return;
+                if (!plugin.isEnabled() || !Bukkit.isOwnedByCurrentRegion(loc) || !mayEdit(player, loc)
+                        || !furniture.isValid() || !loc.equals(furniture.location())) return;
+                TextDisplay current = findTextDisplay(loc, ownerId);
+                if (current != null && current.getPersistentDataContainer().has(signWaxKey, PersistentDataType.BYTE)) return;
+                String latest = current == null ? "" : current.getPersistentDataContainer().getOrDefault(signTextKey, PersistentDataType.STRING, "");
+                if (!currentText.equals(latest)) return;
                 String cleaned = input == null ? "" : input.trim();
                 if (cleaned.isEmpty()) {
-                    TextDisplay td = findTextDisplay(loc, ownerId);
-                    if (td != null) td.remove();
+                    if (current != null) current.remove();
                     return;
                 }
-                TextDisplay td = findTextDisplay(loc, ownerId);
-                if (td == null) {
-                    td = spawnTextDisplay(loc, ownerId, hanging);
-                }
+                TextDisplay td = current == null ? spawnTextDisplay(loc, furniture) : current;
                 td.getPersistentDataContainer().set(this.signTextKey, PersistentDataType.STRING, cleaned);
                 refreshDisplay(td);
                 loc.getWorld().playSound(loc, Sound.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundCategory.BLOCKS, 0.7f, 1.1f);
@@ -171,15 +202,13 @@ public final class CanvasSignListener implements Listener {
         }, () -> { });
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onBreak(FurnitureBreakEvent event) {
-        Furniture furniture = event.furniture();
-        if (!isCanvasSign(furniture)) return;
-        Location loc = event.location();
-        if (loc == null || loc.getWorld() == null || !Bukkit.isOwnedByCurrentRegion(loc)) return;
-        TextDisplay td = findTextDisplay(loc, furniture.uuid());
-        if (td != null) {
-            td.remove();
+    static void clearText(org.bukkit.plugin.Plugin plugin, BukkitFurniture furniture) {
+        Location loc = furniture.location();
+        if (!Bukkit.isOwnedByCurrentRegion(loc)) return;
+        var key = new NamespacedKey(plugin, "canvas_sign_owner");
+        String owner = furniture.uuid().toString();
+        for (var td : loc.getWorld().getNearbyEntitiesByType(TextDisplay.class, loc, 1.5)) {
+            if (Bukkit.isOwnedByCurrentRegion(td) && owner.equals(td.getPersistentDataContainer().get(key, PersistentDataType.STRING))) td.remove();
         }
     }
 
@@ -187,16 +216,21 @@ public final class CanvasSignListener implements Listener {
         String wanted = ownerId.toString();
         Collection<Entity> entities = loc.getWorld().getNearbyEntities(loc, 1.5, 1.5, 1.5, e -> e instanceof TextDisplay);
         for (Entity e : entities) {
-            if (e instanceof TextDisplay td && wanted.equals(td.getPersistentDataContainer().get(this.signOwnerKey, PersistentDataType.STRING))) {
+            if (e instanceof TextDisplay td && Bukkit.isOwnedByCurrentRegion(td) && wanted.equals(td.getPersistentDataContainer().get(this.signOwnerKey, PersistentDataType.STRING))) {
                 return td;
             }
         }
         return null;
     }
 
-    private TextDisplay spawnTextDisplay(Location loc, UUID ownerId, boolean hanging) {
-        double yOffset = hanging ? -0.35 : 0.78;
-        Location spawnAt = loc.clone().add(0.0, yOffset, 0.0);
+    private TextDisplay spawnTextDisplay(Location loc, Furniture furniture) {
+        UUID ownerId = furniture.uuid();
+        boolean hanging = furniture.id().value().endsWith("hanging_canvas_sign");
+        boolean wall = furniture.currentVariant().name().equals("wall");
+        double vertical = hanging ? (wall ? -.24 : -.74) : (wall ? -.055 : .76);
+        double forward = hanging ? .073 : (wall ? -.395 : .052);
+        Location spawnAt = loc.clone().add(0, vertical, 0);
+        spawnAt.add(spawnAt.getDirection().multiply(forward));
         return loc.getWorld().spawn(spawnAt, TextDisplay.class, td -> {
             td.setPersistent(true);
             td.setBillboard(Display.Billboard.FIXED);
@@ -204,7 +238,7 @@ public final class CanvasSignListener implements Listener {
             td.setAlignment(TextDisplay.TextAlignment.CENTER);
             td.setSeeThrough(false);
             td.setTransformation(new Transformation(
-                    new Vector3f(0f, 0f, 0.09f),
+                    new Vector3f(),
                     new AxisAngle4f(0, 0, 1, 0),
                     new Vector3f(0.45f, 0.45f, 0.45f),
                     new AxisAngle4f(0, 0, 1, 0)

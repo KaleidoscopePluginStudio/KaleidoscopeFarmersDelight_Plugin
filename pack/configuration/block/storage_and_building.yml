@@ -708,67 +708,83 @@ blocks:
           default: 0
       appearances:
         'links=0':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_0
         'links=1':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=east,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_1
         'links=2':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_2
         'links=3':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_3
         'links=4':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=east,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_4
         'links=5':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=east,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_5
         'links=6':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_6
         'links=7':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=east,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_7
         'links=8':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_8
         'links=9':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_9
         'links=10':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_10
         'links=11':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_11
         'links=12':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_12
         'links=13':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=east,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_13
         'links=14':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_14
         'links=15':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence/links_15
       variants:
@@ -843,105 +859,97 @@ blocks:
           default: false
       appearances:
         'facing=north,open=false,in_wall=false':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
             yaw: 0
         'facing=north,open=true,in_wall=false':
-          auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=true,powered=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
             yaw: 0
         'facing=east,open=false,in_wall=false':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=east,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
             yaw: 90
         'facing=east,open=true,in_wall=false':
-          auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+          state: minecraft:warped_fence_gate[facing=east,in_wall=false,open=true,powered=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
             yaw: 90
         'facing=south,open=false,in_wall=false':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
             yaw: 180
         'facing=south,open=true,in_wall=false':
-          auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=true,powered=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
             yaw: 180
         'facing=west,open=false,in_wall=false':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=east,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
             yaw: 270
         'facing=west,open=true,in_wall=false':
-          auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+          state: minecraft:warped_fence_gate[facing=east,in_wall=false,open=true,powered=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
             yaw: 270
         'facing=north,open=false,in_wall=true':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed
             yaw: 0
         'facing=north,open=true,in_wall=true':
-          auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=true,powered=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open
             yaw: 0
         'facing=east,open=false,in_wall=true':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=east,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed
             yaw: 90
         'facing=east,open=true,in_wall=true':
-          auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+          state: minecraft:warped_fence_gate[facing=east,in_wall=false,open=true,powered=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open
             yaw: 90
         'facing=south,open=false,in_wall=true':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed
             yaw: 180
         'facing=south,open=true,in_wall=true':
-          auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+          state: minecraft:warped_fence_gate[facing=north,in_wall=false,open=true,powered=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open
             yaw: 180
         'facing=west,open=false,in_wall=true':
-          state: minecraft:barrier
+          state: minecraft:warped_fence_gate[facing=east,in_wall=false,open=false,powered=true]
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed
             yaw: 270
         'facing=west,open=true,in_wall=true':
-          auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+          state: minecraft:warped_fence_gate[facing=east,in_wall=false,open=true,powered=true]
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open

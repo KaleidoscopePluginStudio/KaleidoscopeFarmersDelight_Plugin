@@ -1,6 +1,10 @@
 package ict.minesunshineone.farmersdelight.plugin;
 
 import ict.minesunshineone.farmersdelight.block.CanvasSignListener;
+import ict.minesunshineone.farmersdelight.block.CanvasSignItemBehavior;
+import ict.minesunshineone.farmersdelight.block.CanvasSignSupports;
+import net.momirealms.craftengine.core.entity.furniture.behavior.FurnitureBehaviors;
+import net.momirealms.craftengine.core.item.behavior.ItemBehaviors;
 import ict.minesunshineone.farmersdelight.block.behavior.BasketBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.BuildingBehaviors;
 import ict.minesunshineone.farmersdelight.block.behavior.CabinetBehavior;
@@ -174,6 +178,13 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
 
     private void registerBlockBehaviorsAndCrops() {
         CabinetDoorProperty.register();
+        var signs = manage(new CanvasSignSupports(this));
+        getServer().getPluginManager().registerEvents(signs, this);
+        getServer().getPluginManager().registerEvents(new CanvasSignListener(this, signs), this);
+        var signKey = Key.of(FarmersDelightIds.NAMESPACE + ":canvas_sign");
+        FurnitureBehaviors.register(signKey, (definition, section) -> signs.template(definition));
+        ItemBehaviors.register(signKey, (pack, path, id, section) ->
+                new CanvasSignItemBehavior(section.getNonNullIdentifier("furniture"), signs));
         // Workstations & storage
         BlockBehaviors.register(Key.of(FarmersDelightIds.STOVE), (block, cfg) -> new StoveBehavior(block, this));
         BlockBehaviors.register(Key.of(FarmersDelightIds.COOKING_POT), (block, cfg) -> new CookingPotBehavior(block, this));
@@ -261,7 +272,6 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
         pm.registerEvents(new CookingPotBehavior.GuiListener(), this);
         pm.registerEvents(new CabinetBehavior.CloseListener(), this);
         pm.registerEvents(new BuildingBehaviors.WorldMechanicsListener(), this);
-        pm.registerEvents(new CanvasSignListener(this), this);
         pm.registerEvents(new FarmerTradeListener(this), this);
 
         SourceFeatureDecoration wildCrops = manage(new SourceFeatureDecoration(getClassLoader(), List.of(

@@ -16,7 +16,6 @@ entries:
     block: kaleidoscope_farmersdelight:onions
     group: farmland
     pool: tripwire
-    fallback-pool: twisting_vines
     models:
       '0': kaleidoscope_farmersdelight:block/onions_stage0
       '1': kaleidoscope_farmersdelight:block/onions_stage0
@@ -26,3 +25,16 @@ entries:
       '5': kaleidoscope_farmersdelight:block/onions_stage2
       '6': kaleidoscope_farmersdelight:block/onions_stage2
       '7': kaleidoscope_farmersdelight:block/onions_stage3
+  - file: configuration/block/workstations.yml
+    block: kaleidoscope_farmersdelight:stove
+    group: full-cube
+    pool: note_block
+    models:
+      'facing=north,lit=false': kaleidoscope_farmersdelight:block/stove
+      'facing=north,lit=true': kaleidoscope_farmersdelight:block/stove_on
+      'facing=east,lit=false': kaleidoscope_farmersdelight:block/stove
+      'facing=east,lit=true': kaleidoscope_farmersdelight:block/stove_on
+      'facing=south,lit=false': kaleidoscope_farmersdelight:block/stove
+      'facing=south,lit=true': kaleidoscope_farmersdelight:block/stove_on
+      'facing=west,lit=false': kaleidoscope_farmersdelight:block/stove
+      'facing=west,lit=true': kaleidoscope_farmersdelight:block/stove_on

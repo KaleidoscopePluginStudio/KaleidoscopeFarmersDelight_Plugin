@@ -15,6 +15,7 @@ import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.BlockEntityController;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.block.entity.tick.BlockEntityTicker;
+import net.momirealms.craftengine.core.block.entity.tick.SleepingBlockEntityTicker;
 import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
@@ -44,6 +45,8 @@ public final class StoveController extends BlockEntityController {
     private final int[] cookingTimes = new int[SLOTS];
     private final int[] totalTimes = new int[SLOTS];
     private final ItemDisplaySlots display;
+    private final SleepingBlockEntityTicker<StoveController> ticker = new SleepingBlockEntityTicker<>(
+            (level, pos, state, controller) -> controller.tick());
     private boolean removed;
     private boolean unloaded;
 
@@ -207,7 +210,16 @@ public final class StoveController extends BlockEntityController {
         this.display.publish(draws);
     }
 
+    // Only empty appliances sleep. A loaded ingredient must still react to external heat changes.
+    private void syncTicker() {
+        for (ItemStack item : this.items) {
+            if (!item.isEmpty()) { this.ticker.wakeUp(); return; }
+        }
+        this.ticker.sleep();
+    }
+
     private void changed() {
+        syncTicker();
         if (this.blockEntity.world != null) {
             this.blockEntity.world.blockEntityChanged(this.blockEntity.pos);
         }
@@ -215,7 +227,7 @@ public final class StoveController extends BlockEntityController {
 
     @Override
     public <C extends BlockEntityController> BlockEntityTicker<C> createBlockEntityTicker(CEWorld world, ImmutableBlockState state) {
-        return createTickerHelper((BlockEntityTicker<StoveController>) (lvl, pos, st, ctrl) -> ctrl.tick());
+        return createTickerHelper(this.ticker);
     }
 
     @Override public boolean hasElement() { return true; }
@@ -224,6 +236,7 @@ public final class StoveController extends BlockEntityController {
     @Override
     public void onLoad() {
         this.unloaded = false;
+        syncTicker();
         this.display.activate();
         render();
     }

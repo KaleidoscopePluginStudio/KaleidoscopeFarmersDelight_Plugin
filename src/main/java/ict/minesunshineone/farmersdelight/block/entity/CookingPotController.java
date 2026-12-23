@@ -17,6 +17,7 @@ import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.BlockEntityController;
 import net.momirealms.craftengine.core.block.entity.tick.BlockEntityTicker;
+import net.momirealms.craftengine.core.block.entity.tick.SleepingBlockEntityTicker;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
@@ -58,6 +59,9 @@ public final class CookingPotController extends BlockEntityController implements
 
     private final KaleidoscopeFarmersDelightPlugin plugin;
     private final Inventory inventory;
+    private final SleepingBlockEntityTicker<CookingPotController> ticker =
+            new SleepingBlockEntityTicker<>((level, pos, state, controller) -> controller.tick());
+    private CookingPotRecipes.Lookup lookup;
     private int cookTime;
     private int cookTimeTotal = 200;
     private String activeRecipeId = "";
@@ -161,7 +165,8 @@ public final class CookingPotController extends BlockEntityController implements
         }
         this.inventory.setItem(SLOT_BOOK, icon("book", "厨锅食谱", "点击查看食材和盛菜容器"));
         updateIndicator();
-        player.openInventory(this.inventory);
+        if (player.openInventory(this.inventory) == null) return false;
+        ticker.wakeUp();
         return true;
     }
 
@@ -216,23 +221,22 @@ public final class CookingPotController extends BlockEntityController implements
             return;
         }
         boolean dirty = false;
-        boolean heated = isHeated();
-        CookingPotRecipes.Recipe match = heated ? findMatchingRecipe() : null;
-
-        if (match != null && canAcceptMeal(match)) {
+        if (lookup == null) lookup = plugin.cookingPotRecipes().new Lookup();
+        CookingPotRecipes.Recipe match = lookup.resolve(inventory, INPUT_SLOTS);
+        int previousTime = cookTime;
+        if (match != null && canAcceptMeal(match) && FarmersDelightIds.isHeated(location().getBlock())) {
             this.cookTimeTotal = match.time();
             if (!match.id().equals(this.activeRecipeId)) {
                 this.activeRecipeId = match.id();
                 this.cookTime = 0;
             }
             this.cookTime++;
-            Location top = location().add(0.5, 0.65, 0.5);
-            ThreadLocalRandom rng = ThreadLocalRandom.current();
-            if (rng.nextInt(12) == 0) {
-                world().spawnParticle(Particle.BUBBLE_POP, top, 1, 0.15, 0.05, 0.15, 0.01);
-            }
-            if (this.cookTime % 45 == 0) {
-                world().playSound(top, "kaleidoscope_farmersdelight:block.cooking_pot.boil", SoundCategory.BLOCKS, 0.45f, 1.0f);
+            boolean bubble = ThreadLocalRandom.current().nextInt(12) == 0;
+            boolean boil = cookTime % 45 == 0;
+            if (bubble || boil) {
+                Location top = location().add(0.5, 0.65, 0.5);
+                if (bubble) world().spawnParticle(Particle.BUBBLE_POP, top, 1, 0.15, 0.05, 0.15, 0.01);
+                if (boil) world().playSound(top, "kaleidoscope_farmersdelight:block.cooking_pot.boil", SoundCategory.BLOCKS, 0.45f, 1.0f);
             }
             if (this.cookTime >= this.cookTimeTotal) {
                 finishRecipe(match);
@@ -255,24 +259,15 @@ public final class CookingPotController extends BlockEntityController implements
             if (!this.inventory.getViewers().isEmpty()) {
                 updateIndicator();
             }
-            if (dirty) {
-                changed();
-            }
         }
-    }
-
-    private CookingPotRecipes.Recipe findMatchingRecipe() {
-        List<ItemStack> inputs = new ArrayList<>(6);
-        for (int s : INPUT_SLOTS) {
-            ItemStack st = this.inventory.getItem(s);
-            if (st != null && !st.isEmpty()) {
-                inputs.add(st);
-            }
+        if (dirty || previousTime != cookTime && (previousTime == 0 || cookTime == 0 || previousTime / 20 != cookTime / 20)) {
+            changed();
         }
-        if (inputs.isEmpty()) {
-            return null;
+        // Only a settled pot may sleep. Never suspend a batch waiting for its external heat source.
+        if (!dirty && cookTime == 0 && lookup.empty() && inventory.getViewers().isEmpty()) {
+            lookup = null;
+            ticker.sleep();
         }
-        return this.plugin.cookingPotRecipes().match(inputs);
     }
 
     private boolean canAcceptMeal(CookingPotRecipes.Recipe recipe) {
@@ -280,7 +275,7 @@ public final class CookingPotController extends BlockEntityController implements
         if (meal == null || meal.isEmpty()) {
             return true;
         }
-        if (!Items.id(meal).equals(recipe.result())) {
+        if (!mealContainer.equals(recipe.container()) || !Items.id(meal).equals(recipe.result())) {
             return false;
         }
         return meal.getAmount() + recipe.count() <= meal.getMaxStackSize();
@@ -401,24 +396,27 @@ public final class CookingPotController extends BlockEntityController implements
 
     public void changed() {
         if (this.blockEntity.world != null) {
+            ticker.wakeUp();
             this.blockEntity.world.blockEntityChanged(this.blockEntity.pos);
         }
     }
 
     @Override
     public <C extends BlockEntityController> BlockEntityTicker<C> createBlockEntityTicker(CEWorld world, ImmutableBlockState state) {
-        return createTickerHelper((BlockEntityTicker<CookingPotController>) (lvl, pos, st, ctrl) -> ctrl.tick());
+        return createTickerHelper(ticker);
     }
 
     @Override
     public void onLoad() {
         this.unloaded = false;
+        ticker.wakeUp();
         this.lastPercent = -1;
     }
 
     @Override
     public void onUnload() {
         this.unloaded = true;
+        this.lookup = null;
         List.copyOf(this.inventory.getViewers()).forEach(org.bukkit.entity.HumanEntity::closeInventory);
     }
 
@@ -444,6 +442,7 @@ public final class CookingPotController extends BlockEntityController implements
     public void saveCustomData(CompoundTag tag) {
         CompoundTag data = new CompoundTag();
         data.putInt("cookTime", this.cookTime);
+        if (cookTime > 0) data.putString("recipe", activeRecipeId);
         data.putInt("cookTimeTotal", this.cookTimeTotal);
         data.putString("container", this.mealContainer);
         data.putDouble("exp", this.storedExperience);
@@ -463,11 +462,14 @@ public final class CookingPotController extends BlockEntityController implements
         }
         this.cookTime = 0;
         this.cookTimeTotal = 200;
+        this.activeRecipeId = "";
+        this.lookup = null;
         this.mealContainer = "";
         this.storedExperience = 0.0;
         CompoundTag data = tag.getCompound("kfd:cooking_pot");
         if (data == null) return;
         this.cookTime = Math.max(0, data.getInt("cookTime", 0));
+        this.activeRecipeId = data.getString("recipe", "");
         this.cookTimeTotal = Math.max(20, data.getInt("cookTimeTotal", 200));
         this.mealContainer = data.getString("container", "");
         this.storedExperience = Math.max(0.0, data.getDouble("exp", 0.0));

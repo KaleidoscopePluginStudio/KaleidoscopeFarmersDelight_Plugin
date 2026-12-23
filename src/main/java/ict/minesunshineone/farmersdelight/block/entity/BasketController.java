@@ -66,9 +66,9 @@ public final class BasketController extends BlockEntityController implements Inv
     }
 
     private void tick() {
-        if (!owned()) return;
         if (++this.cooldown < 8) return;
         this.cooldown = 0;
+        if (!owned()) return;
         Location blockLoc = location();
         if (blockLoc.getBlock().isBlockIndirectlyPowered()) {
             return;
@@ -78,12 +78,12 @@ public final class BasketController extends BlockEntityController implements Inv
         double ox = dir.stepX() * 0.75;
         double oy = dir.stepY() * 0.75;
         double oz = dir.stepZ() * 0.75;
-        Location probe = blockLoc.clone().add(0.5 + ox, 0.5 + oy, 0.5 + oz);
+        Location probe = blockLoc.add(0.5 + ox, 0.5 + oy, 0.5 + oz);
         Collection<Entity> nearby = world().getNearbyEntities(probe, 0.65, 0.65, 0.65, e -> e instanceof Item);
         boolean modified = false;
         for (Entity e : nearby) {
-            if (!(e instanceof Item itemEntity) || itemEntity.isDead() || !itemEntity.isValid()) continue;
-            if (!Bukkit.isOwnedByCurrentRegion(itemEntity)) continue;
+            if (!(e instanceof Item itemEntity) || !Bukkit.isOwnedByCurrentRegion(itemEntity)
+                    || itemEntity.isDead() || !itemEntity.isValid()) continue;
             ItemStack stack = itemEntity.getItemStack();
             if (stack.isEmpty()) continue;
             Map<Integer, ItemStack> leftover = this.inventory.addItem(stack.clone());

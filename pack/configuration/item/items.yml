@@ -490,7 +490,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:canvas_sign
   kaleidoscope_farmersdelight:hanging_canvas_sign:
     material: minecraft:paper
@@ -500,7 +500,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:hanging_canvas_sign
   kaleidoscope_farmersdelight:white_canvas_sign:
     material: minecraft:paper
@@ -510,7 +510,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/white_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:white_canvas_sign
   kaleidoscope_farmersdelight:white_hanging_canvas_sign:
     material: minecraft:paper
@@ -520,7 +520,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/white_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:white_hanging_canvas_sign
   kaleidoscope_farmersdelight:orange_canvas_sign:
     material: minecraft:paper
@@ -530,7 +530,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/orange_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:orange_canvas_sign
   kaleidoscope_farmersdelight:orange_hanging_canvas_sign:
     material: minecraft:paper
@@ -540,7 +540,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/orange_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:orange_hanging_canvas_sign
   kaleidoscope_farmersdelight:magenta_canvas_sign:
     material: minecraft:paper
@@ -550,7 +550,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/magenta_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:magenta_canvas_sign
   kaleidoscope_farmersdelight:magenta_hanging_canvas_sign:
     material: minecraft:paper
@@ -560,7 +560,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/magenta_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:magenta_hanging_canvas_sign
   kaleidoscope_farmersdelight:light_blue_canvas_sign:
     material: minecraft:paper
@@ -570,7 +570,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/light_blue_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:light_blue_canvas_sign
   kaleidoscope_farmersdelight:light_blue_hanging_canvas_sign:
     material: minecraft:paper
@@ -580,7 +580,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/light_blue_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:light_blue_hanging_canvas_sign
   kaleidoscope_farmersdelight:yellow_canvas_sign:
     material: minecraft:paper
@@ -590,7 +590,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/yellow_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:yellow_canvas_sign
   kaleidoscope_farmersdelight:yellow_hanging_canvas_sign:
     material: minecraft:paper
@@ -600,7 +600,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/yellow_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:yellow_hanging_canvas_sign
   kaleidoscope_farmersdelight:lime_canvas_sign:
     material: minecraft:paper
@@ -610,7 +610,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/lime_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:lime_canvas_sign
   kaleidoscope_farmersdelight:lime_hanging_canvas_sign:
     material: minecraft:paper
@@ -620,7 +620,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/lime_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:lime_hanging_canvas_sign
   kaleidoscope_farmersdelight:pink_canvas_sign:
     material: minecraft:paper
@@ -630,7 +630,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/pink_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:pink_canvas_sign
   kaleidoscope_farmersdelight:pink_hanging_canvas_sign:
     material: minecraft:paper
@@ -640,7 +640,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/pink_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:pink_hanging_canvas_sign
   kaleidoscope_farmersdelight:gray_canvas_sign:
     material: minecraft:paper
@@ -650,7 +650,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/gray_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:gray_canvas_sign
   kaleidoscope_farmersdelight:gray_hanging_canvas_sign:
     material: minecraft:paper
@@ -660,7 +660,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/gray_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:gray_hanging_canvas_sign
   kaleidoscope_farmersdelight:light_gray_canvas_sign:
     material: minecraft:paper
@@ -670,7 +670,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/light_gray_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:light_gray_canvas_sign
   kaleidoscope_farmersdelight:light_gray_hanging_canvas_sign:
     material: minecraft:paper
@@ -680,7 +680,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/light_gray_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:light_gray_hanging_canvas_sign
   kaleidoscope_farmersdelight:cyan_canvas_sign:
     material: minecraft:paper
@@ -690,7 +690,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/cyan_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:cyan_canvas_sign
   kaleidoscope_farmersdelight:cyan_hanging_canvas_sign:
     material: minecraft:paper
@@ -700,7 +700,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/cyan_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:cyan_hanging_canvas_sign
   kaleidoscope_farmersdelight:purple_canvas_sign:
     material: minecraft:paper
@@ -710,7 +710,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/purple_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:purple_canvas_sign
   kaleidoscope_farmersdelight:purple_hanging_canvas_sign:
     material: minecraft:paper
@@ -720,7 +720,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/purple_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:purple_hanging_canvas_sign
   kaleidoscope_farmersdelight:blue_canvas_sign:
     material: minecraft:paper
@@ -730,7 +730,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/blue_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:blue_canvas_sign
   kaleidoscope_farmersdelight:blue_hanging_canvas_sign:
     material: minecraft:paper
@@ -740,7 +740,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/blue_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:blue_hanging_canvas_sign
   kaleidoscope_farmersdelight:brown_canvas_sign:
     material: minecraft:paper
@@ -750,7 +750,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/brown_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:brown_canvas_sign
   kaleidoscope_farmersdelight:brown_hanging_canvas_sign:
     material: minecraft:paper
@@ -760,7 +760,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/brown_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:brown_hanging_canvas_sign
   kaleidoscope_farmersdelight:green_canvas_sign:
     material: minecraft:paper
@@ -770,7 +770,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/green_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:green_canvas_sign
   kaleidoscope_farmersdelight:green_hanging_canvas_sign:
     material: minecraft:paper
@@ -780,7 +780,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/green_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:green_hanging_canvas_sign
   kaleidoscope_farmersdelight:red_canvas_sign:
     material: minecraft:paper
@@ -790,7 +790,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/red_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:red_canvas_sign
   kaleidoscope_farmersdelight:red_hanging_canvas_sign:
     material: minecraft:paper
@@ -800,7 +800,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/red_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:red_hanging_canvas_sign
   kaleidoscope_farmersdelight:black_canvas_sign:
     material: minecraft:paper
@@ -810,7 +810,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/black_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:black_canvas_sign
   kaleidoscope_farmersdelight:black_hanging_canvas_sign:
     material: minecraft:paper
@@ -820,7 +820,7 @@ items:
         minecraft:max_stack_size: 16
     model: kaleidoscope_farmersdelight:item/black_hanging_canvas_sign
     behavior:
-      type: furniture_item
+      type: kaleidoscope_farmersdelight:canvas_sign
       furniture: kaleidoscope_farmersdelight:black_hanging_canvas_sign
   kaleidoscope_farmersdelight:flint_knife:
     material: minecraft:stone_sword
