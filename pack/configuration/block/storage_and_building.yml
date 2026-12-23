@@ -222,37 +222,37 @@ blocks:
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rice_bale
             pitch: 0
-            yaw: 0
+            yaw: 180
         facing=down:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rice_bale
             pitch: 180
-            yaw: 0
+            yaw: 180
         facing=north:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rice_bale
             pitch: 90
-            yaw: 0
+            yaw: 180
         facing=south:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rice_bale
             pitch: 90
-            yaw: 180
+            yaw: 0
         facing=east:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rice_bale
             pitch: 90
-            yaw: 90
+            yaw: 270
         facing=west:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rice_bale
             pitch: 90
-            yaw: 270
+            yaw: 90
       variants:
         facing=up:
           appearance: facing=up
@@ -846,7 +846,7 @@ blocks:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
-            yaw: 180
+            yaw: 0
         'facing=north,open=true,in_wall=false':
           auto_state:
             type: sugar_cane
@@ -854,12 +854,12 @@ blocks:
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
-            yaw: 180
+            yaw: 0
         'facing=east,open=false,in_wall=false':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
-            yaw: 270
+            yaw: 90
         'facing=east,open=true,in_wall=false':
           auto_state:
             type: sugar_cane
@@ -867,12 +867,12 @@ blocks:
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
-            yaw: 270
+            yaw: 90
         'facing=south,open=false,in_wall=false':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
-            yaw: 0
+            yaw: 180
         'facing=south,open=true,in_wall=false':
           auto_state:
             type: sugar_cane
@@ -880,12 +880,12 @@ blocks:
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
-            yaw: 0
+            yaw: 180
         'facing=west,open=false,in_wall=false':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/closed
-            yaw: 90
+            yaw: 270
         'facing=west,open=true,in_wall=false':
           auto_state:
             type: sugar_cane
@@ -893,12 +893,12 @@ blocks:
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/open
-            yaw: 90
+            yaw: 270
         'facing=north,open=false,in_wall=true':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed
-            yaw: 180
+            yaw: 0
         'facing=north,open=true,in_wall=true':
           auto_state:
             type: sugar_cane
@@ -906,12 +906,12 @@ blocks:
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open
-            yaw: 180
+            yaw: 0
         'facing=east,open=false,in_wall=true':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed
-            yaw: 270
+            yaw: 90
         'facing=east,open=true,in_wall=true':
           auto_state:
             type: sugar_cane
@@ -919,12 +919,12 @@ blocks:
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open
-            yaw: 270
+            yaw: 90
         'facing=south,open=false,in_wall=true':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed
-            yaw: 0
+            yaw: 180
         'facing=south,open=true,in_wall=true':
           auto_state:
             type: sugar_cane
@@ -932,12 +932,12 @@ blocks:
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open
-            yaw: 0
+            yaw: 180
         'facing=west,open=false,in_wall=true':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed
-            yaw: 90
+            yaw: 270
         'facing=west,open=true,in_wall=true':
           auto_state:
             type: sugar_cane
@@ -945,7 +945,7 @@ blocks:
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open
-            yaw: 90
+            yaw: 270
       variants:
         'facing=north,open=false,in_wall=false':
           appearance: 'facing=north,open=false,in_wall=false'
@@ -1030,6 +1030,8 @@ blocks:
         place: minecraft:block.wool.place
         hit: minecraft:block.wool.hit
         fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:tatami
     states:
       properties:
         facing:
@@ -1041,37 +1043,37 @@ blocks:
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/tatami
             pitch: 0
-            yaw: 0
+            yaw: 180
         facing=down:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/tatami
             pitch: 180
-            yaw: 0
+            yaw: 180
         facing=north:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/tatami
             pitch: 90
-            yaw: 0
+            yaw: 180
         facing=south:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/tatami
             pitch: 90
-            yaw: 180
+            yaw: 0
         facing=east:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/tatami
             pitch: 90
-            yaw: 90
+            yaw: 270
         facing=west:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/tatami
             pitch: 90
-            yaw: 270
+            yaw: 90
       variants:
         facing=up:
           appearance: facing=up
@@ -1224,6 +1226,8 @@ blocks:
         place: minecraft:block.wool.place
         hit: minecraft:block.wool.hit
         fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:half_tatami_mat
     states:
       properties:
         facing:
@@ -1237,7 +1241,7 @@ blocks:
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/tatami/half
-            yaw: 0
+            yaw: 180
         facing=east:
           auto_state:
             type: sugar_cane
@@ -1245,7 +1249,7 @@ blocks:
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/tatami/half
-            yaw: 90
+            yaw: 270
         facing=south:
           auto_state:
             type: sugar_cane
@@ -1253,7 +1257,7 @@ blocks:
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/tatami/half
-            yaw: 180
+            yaw: 0
         facing=west:
           auto_state:
             type: sugar_cane
@@ -1261,7 +1265,7 @@ blocks:
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/tatami/half
-            yaw: 270
+            yaw: 90
       variants:
         facing=north:
           appearance: facing=north

@@ -191,7 +191,12 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
         BlockBehaviors.register(Key.of(FarmersDelightIds.SAFETY_NET), (block, cfg) -> new BuildingBehaviors.SimpleBehavior(block));
         BlockBehaviors.register(Key.of(FarmersDelightIds.ROPE_FENCE), (block, cfg) -> new BuildingBehaviors.RopeFenceBehavior(block));
         BlockBehaviors.register(Key.of(FarmersDelightIds.ROPE_FENCE_GATE), (block, cfg) -> new BuildingBehaviors.RopeFenceGateBehavior(block));
-        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":bale"), (block, cfg) -> new BuildingBehaviors.SimpleBehavior(block));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":bale"), (block, cfg) ->
+                new BuildingBehaviors.OrientedBehavior(block, context -> context.getClickedFace()));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":tatami"), (block, cfg) ->
+                new BuildingBehaviors.OrientedBehavior(block, context -> context.getClickedFace().opposite()));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":half_tatami_mat"), (block, cfg) ->
+                new BuildingBehaviors.OrientedBehavior(block, context -> context.getHorizontalDirection().opposite()));
         BlockBehaviors.register(Key.of(FarmersDelightIds.FULL_TATAMI_MAT), (block, cfg) -> new BuildingBehaviors.FullTatamiMatBehavior(block));
 
         // Soil & compost

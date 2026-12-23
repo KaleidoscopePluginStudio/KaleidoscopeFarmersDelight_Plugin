@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaleidoscope_farmersdelight:item/pot_ui/progress_7"
+  },
+  "display": {
+    "gui": {
+      "translation": [
+        6,
+        -8,
+        0
+      ],
+      "scale": [
+        1.5,
+        1.5,
+        1
+      ]
+    }
+  }
+}

@@ -128,7 +128,13 @@ public final class CookingPotBehavior extends BukkitBlockBehavior implements Ent
                 event.setCancelled(true);
                 return;
             }
-            if (raw >= 0 && raw < 27) {
+            if (raw == CookingPotController.SLOT_BOOK) {
+                event.setCancelled(true);
+                if (event.getClick() == ClickType.LEFT && event.getWhoClicked() instanceof Player player
+                        && (event.getCursor() == null || event.getCursor().isEmpty())) pot.browseRecipes(player);
+                return;
+            }
+            if (raw >= 0 && raw < top.getSize()) {
                 if (!CookingPotController.isInteractiveSlot(raw)) {
                     event.setCancelled(true);
                     return;

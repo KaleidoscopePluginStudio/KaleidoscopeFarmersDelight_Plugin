@@ -44,7 +44,7 @@ public final class BasketBehavior extends BukkitBlockBehavior implements EntityB
         }
         var facing = next.<Direction>getProperty("facing");
         if (facing != null) {
-            next = next.with(facing, context.getClickedFace());
+            next = next.with(facing, context.getNearestLookingDirection().opposite());
         }
         return next;
     }

@@ -113,6 +113,42 @@ final class FarmersDelightContractTest {
     }
 
     @Test
+    void itemDisplaysFaceTheSameWayAsTheirBlockModels() throws Exception {
+        int checked = 0;
+        for (String file : List.of("workstations", "feasts_and_pies", "storage_and_building")) {
+            var data = new YamlConfiguration();
+            data.load(Path.of("pack/configuration/block/" + file + ".yml").toFile());
+            for (String id : data.getConfigurationSection("blocks").getKeys(false)) {
+                var states = data.getConfigurationSection("blocks." + id + ".states");
+                if (states == null || !states.contains("properties.facing") || FarmersDelightIds.CABINETS.contains(id)) continue;
+                var appearances = states.getConfigurationSection("appearances");
+                for (String key : appearances.getKeys(false)) {
+                    String facing = key.split(",")[0].substring("facing=".length());
+                    int y = switch (facing) {
+                        case "north", "up", "down" -> 0;
+                        case "east" -> 90;
+                        case "south" -> 180;
+                        case "west" -> 270;
+                        default -> throw new AssertionError(key);
+                    };
+                    // The gate and double mat models start at south. Other horizontal models start at north.
+                    boolean south = id.equals(FarmersDelightIds.FULL_TATAMI_MAT) || id.equals(FarmersDelightIds.ROPE_FENCE_GATE);
+                    String renderer = key + ".entity_renderer.";
+                    assertEquals((y + (south ? 0 : 180)) % 360, appearances.getInt(renderer + "yaw", -1), id + key);
+                    int pitch = switch (facing) {
+                        case "up" -> 0;
+                        case "down" -> 180;
+                        default -> "6-direction".equals(states.getString("properties.facing.type")) ? 90 : 0;
+                    };
+                    assertEquals(pitch, appearances.getInt(renderer + "pitch"), id + key);
+                    checked++;
+                }
+            }
+        }
+        assertEquals(320, checked);
+    }
+
+    @Test
     void cabinetsReuseLegacyClosedKeysAndKeepBothModels() throws Exception {
         var blocks = new YamlConfiguration();
         blocks.load(Path.of("pack/configuration/block/workstations.yml").toFile());

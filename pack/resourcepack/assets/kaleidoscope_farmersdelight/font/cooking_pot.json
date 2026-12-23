@@ -1,0 +1,20 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\ue000": -2,
+        "\ue002": -163
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "kaleidoscope_farmersdelight:gui/cooking_pot_menu.png",
+      "height": 73,
+      "ascent": 13,
+      "chars": [
+        "\ue001"
+      ]
+    }
+  ]
+}

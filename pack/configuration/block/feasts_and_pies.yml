@@ -31,82 +31,82 @@ blocks:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/0
-            yaw: 0
+            yaw: 180
         'facing=north,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/1
-            yaw: 0
+            yaw: 180
         'facing=north,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/2
-            yaw: 0
+            yaw: 180
         'facing=north,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/3
-            yaw: 0
+            yaw: 180
         'facing=east,bites=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/0
-            yaw: 90
+            yaw: 270
         'facing=east,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/1
-            yaw: 90
+            yaw: 270
         'facing=east,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/2
-            yaw: 90
+            yaw: 270
         'facing=east,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/3
-            yaw: 90
+            yaw: 270
         'facing=south,bites=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/0
-            yaw: 180
+            yaw: 0
         'facing=south,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/1
-            yaw: 180
+            yaw: 0
         'facing=south,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/2
-            yaw: 180
+            yaw: 0
         'facing=south,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/3
-            yaw: 180
+            yaw: 0
         'facing=west,bites=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/0
-            yaw: 270
+            yaw: 90
         'facing=west,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/1
-            yaw: 270
+            yaw: 90
         'facing=west,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/2
-            yaw: 270
+            yaw: 90
         'facing=west,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/apple_pie/3
-            yaw: 270
+            yaw: 90
       variants:
         'facing=north,bites=0':
           appearance: 'facing=north,bites=0'
@@ -174,82 +174,82 @@ blocks:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/0
-            yaw: 0
+            yaw: 180
         'facing=north,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/1
-            yaw: 0
+            yaw: 180
         'facing=north,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/2
-            yaw: 0
+            yaw: 180
         'facing=north,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/3
-            yaw: 0
+            yaw: 180
         'facing=east,bites=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/0
-            yaw: 90
+            yaw: 270
         'facing=east,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/1
-            yaw: 90
+            yaw: 270
         'facing=east,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/2
-            yaw: 90
+            yaw: 270
         'facing=east,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/3
-            yaw: 90
+            yaw: 270
         'facing=south,bites=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/0
-            yaw: 180
+            yaw: 0
         'facing=south,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/1
-            yaw: 180
+            yaw: 0
         'facing=south,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/2
-            yaw: 180
+            yaw: 0
         'facing=south,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/3
-            yaw: 180
+            yaw: 0
         'facing=west,bites=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/0
-            yaw: 270
+            yaw: 90
         'facing=west,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/1
-            yaw: 270
+            yaw: 90
         'facing=west,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/2
-            yaw: 270
+            yaw: 90
         'facing=west,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/3
-            yaw: 270
+            yaw: 90
       variants:
         'facing=north,bites=0':
           appearance: 'facing=north,bites=0'
@@ -317,82 +317,82 @@ blocks:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/0
-            yaw: 0
+            yaw: 180
         'facing=north,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/1
-            yaw: 0
+            yaw: 180
         'facing=north,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/2
-            yaw: 0
+            yaw: 180
         'facing=north,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/3
-            yaw: 0
+            yaw: 180
         'facing=east,bites=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/0
-            yaw: 90
+            yaw: 270
         'facing=east,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/1
-            yaw: 90
+            yaw: 270
         'facing=east,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/2
-            yaw: 90
+            yaw: 270
         'facing=east,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/3
-            yaw: 90
+            yaw: 270
         'facing=south,bites=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/0
-            yaw: 180
+            yaw: 0
         'facing=south,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/1
-            yaw: 180
+            yaw: 0
         'facing=south,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/2
-            yaw: 180
+            yaw: 0
         'facing=south,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/3
-            yaw: 180
+            yaw: 0
         'facing=west,bites=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/0
-            yaw: 270
+            yaw: 90
         'facing=west,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/1
-            yaw: 270
+            yaw: 90
         'facing=west,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/2
-            yaw: 270
+            yaw: 90
         'facing=west,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/chocolate_pie/3
-            yaw: 270
+            yaw: 90
       variants:
         'facing=north,bites=0':
           appearance: 'facing=north,bites=0'
@@ -460,82 +460,82 @@ blocks:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/0
-            yaw: 0
+            yaw: 180
         'facing=north,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/1
-            yaw: 0
+            yaw: 180
         'facing=north,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/2
-            yaw: 0
+            yaw: 180
         'facing=north,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/3
-            yaw: 0
+            yaw: 180
         'facing=east,bites=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/0
-            yaw: 90
+            yaw: 270
         'facing=east,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/1
-            yaw: 90
+            yaw: 270
         'facing=east,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/2
-            yaw: 90
+            yaw: 270
         'facing=east,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/3
-            yaw: 90
+            yaw: 270
         'facing=south,bites=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/0
-            yaw: 180
+            yaw: 0
         'facing=south,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/1
-            yaw: 180
+            yaw: 0
         'facing=south,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/2
-            yaw: 180
+            yaw: 0
         'facing=south,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/3
-            yaw: 180
+            yaw: 0
         'facing=west,bites=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/0
-            yaw: 270
+            yaw: 90
         'facing=west,bites=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/1
-            yaw: 270
+            yaw: 90
         'facing=west,bites=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/2
-            yaw: 270
+            yaw: 90
         'facing=west,bites=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/pie/pumpkin_pie/3
-            yaw: 270
+            yaw: 90
       variants:
         'facing=north,bites=0':
           appearance: 'facing=north,bites=0'
@@ -603,102 +603,102 @@ blocks:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/0
-            yaw: 0
+            yaw: 180
         'facing=north,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/1
-            yaw: 0
+            yaw: 180
         'facing=north,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/2
-            yaw: 0
+            yaw: 180
         'facing=north,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/3
-            yaw: 0
+            yaw: 180
         'facing=north,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/4
-            yaw: 0
+            yaw: 180
         'facing=east,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/0
-            yaw: 90
+            yaw: 270
         'facing=east,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/1
-            yaw: 90
+            yaw: 270
         'facing=east,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/2
-            yaw: 90
+            yaw: 270
         'facing=east,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/3
-            yaw: 90
+            yaw: 270
         'facing=east,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/4
-            yaw: 90
+            yaw: 270
         'facing=south,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/0
-            yaw: 180
+            yaw: 0
         'facing=south,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/1
-            yaw: 180
+            yaw: 0
         'facing=south,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/2
-            yaw: 180
+            yaw: 0
         'facing=south,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/3
-            yaw: 180
+            yaw: 0
         'facing=south,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/4
-            yaw: 180
+            yaw: 0
         'facing=west,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/0
-            yaw: 270
+            yaw: 90
         'facing=west,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/1
-            yaw: 270
+            yaw: 90
         'facing=west,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/2
-            yaw: 270
+            yaw: 90
         'facing=west,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/3
-            yaw: 270
+            yaw: 90
         'facing=west,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/roast_chicken_block/4
-            yaw: 270
+            yaw: 90
       variants:
         'facing=north,servings=0':
           appearance: 'facing=north,servings=0'
@@ -782,102 +782,102 @@ blocks:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/0
-            yaw: 0
+            yaw: 180
         'facing=north,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/1
-            yaw: 0
+            yaw: 180
         'facing=north,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/2
-            yaw: 0
+            yaw: 180
         'facing=north,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/3
-            yaw: 0
+            yaw: 180
         'facing=north,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/4
-            yaw: 0
+            yaw: 180
         'facing=east,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/0
-            yaw: 90
+            yaw: 270
         'facing=east,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/1
-            yaw: 90
+            yaw: 270
         'facing=east,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/2
-            yaw: 90
+            yaw: 270
         'facing=east,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/3
-            yaw: 90
+            yaw: 270
         'facing=east,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/4
-            yaw: 90
+            yaw: 270
         'facing=south,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/0
-            yaw: 180
+            yaw: 0
         'facing=south,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/1
-            yaw: 180
+            yaw: 0
         'facing=south,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/2
-            yaw: 180
+            yaw: 0
         'facing=south,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/3
-            yaw: 180
+            yaw: 0
         'facing=south,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/4
-            yaw: 180
+            yaw: 0
         'facing=west,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/0
-            yaw: 270
+            yaw: 90
         'facing=west,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/1
-            yaw: 270
+            yaw: 90
         'facing=west,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/2
-            yaw: 270
+            yaw: 90
         'facing=west,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/3
-            yaw: 270
+            yaw: 90
         'facing=west,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/4
-            yaw: 270
+            yaw: 90
       variants:
         'facing=north,servings=0':
           appearance: 'facing=north,servings=0'
@@ -961,102 +961,102 @@ blocks:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/0
-            yaw: 0
+            yaw: 180
         'facing=north,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/1
-            yaw: 0
+            yaw: 180
         'facing=north,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/2
-            yaw: 0
+            yaw: 180
         'facing=north,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/3
-            yaw: 0
+            yaw: 180
         'facing=north,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/4
-            yaw: 0
+            yaw: 180
         'facing=east,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/0
-            yaw: 90
+            yaw: 270
         'facing=east,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/1
-            yaw: 90
+            yaw: 270
         'facing=east,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/2
-            yaw: 90
+            yaw: 270
         'facing=east,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/3
-            yaw: 90
+            yaw: 270
         'facing=east,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/4
-            yaw: 90
+            yaw: 270
         'facing=south,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/0
-            yaw: 180
+            yaw: 0
         'facing=south,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/1
-            yaw: 180
+            yaw: 0
         'facing=south,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/2
-            yaw: 180
+            yaw: 0
         'facing=south,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/3
-            yaw: 180
+            yaw: 0
         'facing=south,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/4
-            yaw: 180
+            yaw: 0
         'facing=west,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/0
-            yaw: 270
+            yaw: 90
         'facing=west,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/1
-            yaw: 270
+            yaw: 90
         'facing=west,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/2
-            yaw: 270
+            yaw: 90
         'facing=west,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/3
-            yaw: 270
+            yaw: 90
         'facing=west,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/4
-            yaw: 270
+            yaw: 90
       variants:
         'facing=north,servings=0':
           appearance: 'facing=north,servings=0'
@@ -1140,102 +1140,102 @@ blocks:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/0
-            yaw: 0
+            yaw: 180
         'facing=north,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/1
-            yaw: 0
+            yaw: 180
         'facing=north,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/2
-            yaw: 0
+            yaw: 180
         'facing=north,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/3
-            yaw: 0
+            yaw: 180
         'facing=north,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/4
-            yaw: 0
+            yaw: 180
         'facing=east,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/0
-            yaw: 90
+            yaw: 270
         'facing=east,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/1
-            yaw: 90
+            yaw: 270
         'facing=east,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/2
-            yaw: 90
+            yaw: 270
         'facing=east,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/3
-            yaw: 90
+            yaw: 270
         'facing=east,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/4
-            yaw: 90
+            yaw: 270
         'facing=south,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/0
-            yaw: 180
+            yaw: 0
         'facing=south,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/1
-            yaw: 180
+            yaw: 0
         'facing=south,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/2
-            yaw: 180
+            yaw: 0
         'facing=south,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/3
-            yaw: 180
+            yaw: 0
         'facing=south,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/4
-            yaw: 180
+            yaw: 0
         'facing=west,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/0
-            yaw: 270
+            yaw: 90
         'facing=west,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/1
-            yaw: 270
+            yaw: 90
         'facing=west,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/2
-            yaw: 270
+            yaw: 90
         'facing=west,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/3
-            yaw: 270
+            yaw: 90
         'facing=west,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/4
-            yaw: 270
+            yaw: 90
       variants:
         'facing=north,servings=0':
           appearance: 'facing=north,servings=0'
@@ -1319,102 +1319,102 @@ blocks:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/0
-            yaw: 0
+            yaw: 180
         'facing=north,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/1
-            yaw: 0
+            yaw: 180
         'facing=north,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/2
-            yaw: 0
+            yaw: 180
         'facing=north,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/3
-            yaw: 0
+            yaw: 180
         'facing=north,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/4
-            yaw: 0
+            yaw: 180
         'facing=east,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/0
-            yaw: 90
+            yaw: 270
         'facing=east,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/1
-            yaw: 90
+            yaw: 270
         'facing=east,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/2
-            yaw: 90
+            yaw: 270
         'facing=east,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/3
-            yaw: 90
+            yaw: 270
         'facing=east,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/4
-            yaw: 90
+            yaw: 270
         'facing=south,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/0
-            yaw: 180
+            yaw: 0
         'facing=south,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/1
-            yaw: 180
+            yaw: 0
         'facing=south,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/2
-            yaw: 180
+            yaw: 0
         'facing=south,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/3
-            yaw: 180
+            yaw: 0
         'facing=south,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/4
-            yaw: 180
+            yaw: 0
         'facing=west,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/0
-            yaw: 270
+            yaw: 90
         'facing=west,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/1
-            yaw: 270
+            yaw: 90
         'facing=west,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/2
-            yaw: 270
+            yaw: 90
         'facing=west,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/3
-            yaw: 270
+            yaw: 90
         'facing=west,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/4
-            yaw: 270
+            yaw: 90
       variants:
         'facing=north,servings=0':
           appearance: 'facing=north,servings=0'
@@ -1530,182 +1530,182 @@ blocks:
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/0
-            yaw: 0
+            yaw: 180
         'facing=north,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/1
-            yaw: 0
+            yaw: 180
         'facing=north,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/2
-            yaw: 0
+            yaw: 180
         'facing=north,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/3
-            yaw: 0
+            yaw: 180
         'facing=north,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/4
-            yaw: 0
+            yaw: 180
         'facing=north,servings=5':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/5
-            yaw: 0
+            yaw: 180
         'facing=north,servings=6':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/6
-            yaw: 0
+            yaw: 180
         'facing=north,servings=7':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/7
-            yaw: 0
+            yaw: 180
         'facing=north,servings=8':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/8
-            yaw: 0
+            yaw: 180
         'facing=east,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/0
-            yaw: 90
+            yaw: 270
         'facing=east,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/1
-            yaw: 90
+            yaw: 270
         'facing=east,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/2
-            yaw: 90
+            yaw: 270
         'facing=east,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/3
-            yaw: 90
+            yaw: 270
         'facing=east,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/4
-            yaw: 90
+            yaw: 270
         'facing=east,servings=5':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/5
-            yaw: 90
+            yaw: 270
         'facing=east,servings=6':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/6
-            yaw: 90
+            yaw: 270
         'facing=east,servings=7':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/7
-            yaw: 90
+            yaw: 270
         'facing=east,servings=8':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/8
-            yaw: 90
+            yaw: 270
         'facing=south,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/0
-            yaw: 180
+            yaw: 0
         'facing=south,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/1
-            yaw: 180
+            yaw: 0
         'facing=south,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/2
-            yaw: 180
+            yaw: 0
         'facing=south,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/3
-            yaw: 180
+            yaw: 0
         'facing=south,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/4
-            yaw: 180
+            yaw: 0
         'facing=south,servings=5':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/5
-            yaw: 180
+            yaw: 0
         'facing=south,servings=6':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/6
-            yaw: 180
+            yaw: 0
         'facing=south,servings=7':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/7
-            yaw: 180
+            yaw: 0
         'facing=south,servings=8':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/8
-            yaw: 180
+            yaw: 0
         'facing=west,servings=0':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/0
-            yaw: 270
+            yaw: 90
         'facing=west,servings=1':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/1
-            yaw: 270
+            yaw: 90
         'facing=west,servings=2':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/2
-            yaw: 270
+            yaw: 90
         'facing=west,servings=3':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/3
-            yaw: 270
+            yaw: 90
         'facing=west,servings=4':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/4
-            yaw: 270
+            yaw: 90
         'facing=west,servings=5':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/5
-            yaw: 270
+            yaw: 90
         'facing=west,servings=6':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/6
-            yaw: 270
+            yaw: 90
         'facing=west,servings=7':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/7
-            yaw: 270
+            yaw: 90
         'facing=west,servings=8':
           state: minecraft:barrier
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/8
-            yaw: 270
+            yaw: 90
       variants:
         'facing=north,servings=0':
           appearance: 'facing=north,servings=0'

@@ -34,8 +34,8 @@ import org.joml.Vector3f;
 public final class StoveController extends BlockEntityController {
     public static final int SLOTS = 6;
     private static final float[][] OFFSETS = {
-            {-0.30f, -0.18f}, {0.0f, -0.18f}, {0.30f, -0.18f},
-            {-0.30f,  0.18f}, {0.0f,  0.18f}, {0.30f,  0.18f}
+            {0.30f,  0.20f}, {0.0f,  0.20f}, {-0.30f,  0.20f},
+            {0.30f, -0.20f}, {0.0f, -0.20f}, {-0.30f, -0.20f}
     };
 
     private final KaleidoscopeFarmersDelightPlugin plugin;
@@ -189,13 +189,9 @@ public final class StoveController extends BlockEntityController {
     private void render() {
         var facingProp = this.blockEntity.blockState.<Direction>getProperty("facing");
         Direction dir = facingProp != null ? this.blockEntity.blockState.get(facingProp) : Direction.NORTH;
-        float yaw = switch (dir) {
-            case SOUTH -> 180f;
-            case WEST -> 90f;
-            case EAST -> 270f;
-            default -> 0f;
-        };
-        Quaternionf baseRot = new Quaternionf().rotateY((float) Math.toRadians(-yaw));
+        // Rotate local positions with the block, not with the item display's model correction.
+        int turns = (dir.data2d() + 2) & 3;
+        Quaternionf baseRot = new Quaternionf().rotateY((float) (-turns * Math.PI / 2));
         Quaternionf flatRot = new Quaternionf(baseRot).rotateX((float) (Math.PI / 2.0));
         List<ItemDisplaySlots.Draw> draws = new ArrayList<>(SLOTS);
         for (int i = 0; i < SLOTS; i++) {

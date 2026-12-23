@@ -45,7 +45,7 @@ public final class SkilletBehavior extends BukkitBlockBehavior implements Entity
         }
         var facing = next.<Direction>getProperty("facing");
         if (facing != null) {
-            next = next.with(facing, context.getHorizontalDirection().opposite());
+            next = next.with(facing, context.getHorizontalDirection());
         }
         var support = next.<Boolean>getProperty("support");
         if (support != null) {

@@ -40,7 +40,7 @@ public final class PieBehavior extends BukkitBlockBehavior {
     @Override
     public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context, ImmutableBlockState state) {
         var facing = state.<Direction>getProperty("facing");
-        return facing != null ? state.with(facing, context.getHorizontalDirection().opposite()) : state;
+        return facing != null ? state.with(facing, context.getHorizontalDirection()) : state;
     }
 
     @Override

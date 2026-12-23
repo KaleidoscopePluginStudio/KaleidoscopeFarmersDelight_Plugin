@@ -114,7 +114,8 @@ public final class CabinetController extends BlockEntityController implements In
         Item model = Item.byId(Key.of(this.modelPrefix + (open ? "open" : "closed")));
         if (model == null || model.isEmpty()) return;
         Direction facing = state.get(state.<Direction>getProperty("facing"));
-        int turns = (facing.data2d() + 2) & 3;
+        // NONE item displays already turn the model by 180° relative to its block model.
+        int turns = facing.data2d();
         Quaternionf rotation = new Quaternionf().rotateY((float) (-turns * Math.PI / 2));
         this.display.publish(List.of(new ItemDisplaySlots.Draw(
                 new ItemDisplaySlots.Appearance(model, new Vector3f(1), rotation, (byte) 0, -1), new Vector3f())));

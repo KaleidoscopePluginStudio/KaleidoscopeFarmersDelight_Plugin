@@ -1,6 +1,7 @@
 package ict.minesunshineone.farmersdelight.block.behavior;
 
 import ict.minesunshineone.farmersdelight.plugin.FarmersDelightIds;
+import java.util.function.Function;
 import net.kaleidoscope.lib.block.FixedBlockShape;
 import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
@@ -233,6 +234,22 @@ public final class BuildingBehaviors {
     public static final class SimpleBehavior extends BukkitBlockBehavior {
         public SimpleBehavior(BlockDefinition definition) {
             super(definition);
+        }
+    }
+
+    public static final class OrientedBehavior extends BukkitBlockBehavior {
+        private final Function<BlockPlaceContext, Direction> facing;
+
+        public OrientedBehavior(BlockDefinition definition, Function<BlockPlaceContext, Direction> facing) {
+            super(definition);
+            this.facing = facing;
+        }
+
+        @Override public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context, ImmutableBlockState state) {
+            var property = state.<Direction>getProperty("facing");
+            if (property != null) return state.with(property, this.facing.apply(context));
+            var axis = state.<Direction.Axis>getProperty("axis");
+            return axis == null ? state : state.with(axis, context.getClickedFace().axis());
         }
     }
 

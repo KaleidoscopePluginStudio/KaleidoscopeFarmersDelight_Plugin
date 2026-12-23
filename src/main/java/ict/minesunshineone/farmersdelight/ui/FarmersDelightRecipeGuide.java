@@ -11,6 +11,7 @@ import net.kaleidoscope.lib.recipe.CraftEngineRecipeEntries;
 import net.kaleidoscope.lib.recipe.CraftingPolicy;
 import net.kaleidoscope.lib.recipe.RecipeEntry;
 import net.kaleidoscope.lib.recipe.RecipeHub;
+import net.kaleidoscope.lib.ui.GuiIcons;
 
 /** Registers Farmer's Delight Cooking Pot, Cutting Board, and Smelting stations into /kcrecipe & /kfdrecipe. */
 public final class FarmersDelightRecipeGuide {
@@ -70,7 +71,7 @@ public final class FarmersDelightRecipeGuide {
                 }
             }
             if (!recipe.container().isBlank()) {
-                builder.note("盛菜容器：" + recipe.container());
+                builder.note("盛菜容器：" + GuiIcons.itemReference(recipe.container()));
             }
             list.add(builder.build());
         });
@@ -106,7 +107,7 @@ public final class FarmersDelightRecipeGuide {
                 for (int i = 1; i < recipe.results().size(); i++) {
                     CuttingBoardRecipes.Output extra = recipe.results().get(i);
                     String pct = extra.chance() < 1.0 ? " (" + Math.round(extra.chance() * 100) + "%)" : "";
-                    builder.note("副产物：" + extra.itemId() + " ×" + extra.count() + pct);
+                    builder.note("副产物：" + GuiIcons.itemReference(extra.itemId()) + " ×" + extra.count() + pct);
                 }
             }
             list.add(builder.build());

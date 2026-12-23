@@ -8,14 +8,17 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import net.kaleidoscope.lib.compat.GameRuleCompat;
 import net.kaleidoscope.lib.item.Items;
+import net.kaleidoscope.lib.recipe.RecipeHub;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.BlockEntityController;
 import net.momirealms.craftengine.core.block.entity.tick.BlockEntityTicker;
 import net.momirealms.craftengine.core.world.CEWorld;
+import net.momirealms.craftengine.libraries.antigrieflib.Flag;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -32,20 +35,26 @@ import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-/**
- * Farmer's Delight Cooking Pot BlockEntity with 27-slot interactive GUI:
- * - Slots 1,2,3,10,11,12: 6 ingredient inputs (3x2 grid)
- * - Slot 14: Heat & cooking progress indicator
- * - Slot 15: Meal display slot (bulk cooked meal waiting for container or direct takeout)
- * - Slot 24: Container input slot (bowl / glass bottle)
- * - Slot 16: Served meal output slot
- */
+/** The menu uses a 9x3 chest; only the nine real stacks belong to the block entity. */
 public final class CookingPotController extends BlockEntityController implements InventoryHolder {
     public static final int[] INPUT_SLOTS = {1, 2, 3, 10, 11, 12};
-    public static final int SLOT_PROGRESS = 14;
-    public static final int SLOT_MEAL = 15;
-    public static final int SLOT_OUTPUT = 16;
-    public static final int SLOT_CONTAINER = 24;
+    public static final int SLOT_PROGRESS = 4;
+    public static final int SLOT_BOOK = 9;
+    public static final int SLOT_HEAT = 20;
+    public static final int SLOT_MEAL = 6;
+    public static final int SLOT_CONTAINER = 23;
+    public static final int SLOT_OUTPUT = 25;
+    private static final int[] STORAGE = {1, 2, 3, 10, 11, 12, SLOT_MEAL, SLOT_CONTAINER, SLOT_OUTPUT};
+
+    // These keys also form the contract with the offline converter. Never use new GUI indices on disk.
+    static String storageKey(int slot) {
+        return "slot_" + switch (slot) {
+            case SLOT_MEAL -> 15;
+            case SLOT_CONTAINER -> 24;
+            case SLOT_OUTPUT -> 16;
+            default -> slot;
+        };
+    }
 
     private final KaleidoscopeFarmersDelightPlugin plugin;
     private final Inventory inventory;
@@ -55,53 +64,50 @@ public final class CookingPotController extends BlockEntityController implements
     private String mealContainer = "";
     private double storedExperience;
     private int syncCounter;
+    private int lastPercent = -1;
+    private boolean lastHeated;
+    private String lastContainer;
     private boolean removed;
     private boolean unloaded;
 
     public CookingPotController(BlockEntity entity, KaleidoscopeFarmersDelightPlugin plugin) {
         super(entity);
         this.plugin = plugin;
-        this.inventory = Bukkit.createInventory(this, 27, Component.text("厨锅", NamedTextColor.DARK_GRAY));
-        fillDecorations();
-        updateIndicator();
+        // Overlay the chest slots only. The title and player inventory remain native text.
+        Component panel = Component.text("\ue000\ue001\ue002", NamedTextColor.WHITE)
+                .font(net.kyori.adventure.key.Key.key(FarmersDelightIds.NAMESPACE, "cooking_pot"));
+        this.inventory = Bukkit.createInventory(this, 27, Component.empty().append(panel)
+                .append(Component.text("厨锅", NamedTextColor.DARK_GRAY)));
     }
 
     public static boolean isInteractiveSlot(int rawSlot) {
-        if (rawSlot == SLOT_CONTAINER || rawSlot == SLOT_OUTPUT || rawSlot == SLOT_MEAL) {
-            return true;
-        }
-        for (int s : INPUT_SLOTS) {
-            if (s == rawSlot) return true;
-        }
+        for (int slot : STORAGE) if (slot == rawSlot) return true;
         return false;
     }
 
-    private static ItemStack icon(String name, String label) {
+    private static ItemStack icon(String name, String label, String hint) {
         ItemStack item = Items.create("show:" + FarmersDelightIds.NAMESPACE + "/pot_ui/" + name, 1);
-        return decorate(item == null ? new ItemStack(Material.LIGHT_GRAY_STAINED_GLASS_PANE) : item, label);
-    }
-
-    private static ItemStack tile(Material material) {
-        return decorate(new ItemStack(material), "");
-    }
-
-    private static ItemStack decorate(ItemStack item, String label) {
+        if (item == null || item.isEmpty()) item = new ItemStack(Material.PAPER);
         ItemMeta meta = item.getItemMeta();
-        if (label.isEmpty()) meta.setHideTooltip(true);
-        else meta.itemName(Component.text(label, NamedTextColor.WHITE));
+        meta.itemName(Component.text(label, NamedTextColor.WHITE));
+        meta.lore(List.of(Component.text(hint, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)));
         item.setItemMeta(meta);
         return item;
     }
 
-    private void fillDecorations() {
-        ItemStack border = tile(Material.BLACK_STAINED_GLASS_PANE);
-        ItemStack divider = tile(Material.GRAY_STAINED_GLASS_PANE);
-        for (int i = 0; i < 27; i++) {
-            if (!isInteractiveSlot(i) && i != SLOT_PROGRESS) this.inventory.setItem(i, i % 9 == 4 ? divider : border);
-        }
-        this.inventory.setItem(6, icon("pot", "↓ 锅内菜肴"));
-        this.inventory.setItem(7, icon("served", "↓ 取出成品"));
-        this.inventory.setItem(25, icon("bowl", "← 盛菜容器"));
+    public void browseRecipes(Player player) {
+        // Opening another menu directly in InventoryClickEvent can overwrite the carried stack.
+        player.getScheduler().run(this.plugin, task -> {
+            if (!owned() || player.getOpenInventory().getTopInventory().getHolder() != this) return;
+            RecipeHub.openStation(player, FarmersDelightIds.NAMESPACE, "cooking_pot", () -> {
+                if (!owned() || player.getWorld() != world()) return;
+                Location pos = location();
+                if (player.getLocation().distanceSquared(pos.clone().add(0.5, 0.5, 0.5)) <= 64
+                        && BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.INTERACT, pos)) {
+                    open(player);
+                }
+            });
+        }, null);
     }
 
     private World world() {
@@ -153,6 +159,7 @@ public final class CookingPotController extends BlockEntityController implements
         if (!owned() || !Bukkit.isOwnedByCurrentRegion(player)) {
             return false;
         }
+        this.inventory.setItem(SLOT_BOOK, icon("book", "厨锅食谱", "点击查看食材和盛菜容器"));
         updateIndicator();
         player.openInventory(this.inventory);
         return true;
@@ -368,23 +375,28 @@ public final class CookingPotController extends BlockEntityController implements
         return true;
     }
 
-    public void updateIndicator() {
-        boolean heated = this.blockEntity.world != null && isHeated();
+    private void updateIndicator() {
+        boolean heated = isHeated();
         int pct = Math.round(progress() * 100f);
-        ItemStack icon = icon(heated ? "heat" : "cold",
-                !heated ? "未加热" : pct == 0 ? "已加热" : "烹煮中  " + pct + "%");
-        ItemMeta meta = icon.getItemMeta();
-        String hint = !heated ? "在锅下放置点燃的炉灶或营火" : this.mealContainer.isEmpty()
-                ? "左侧放入食材，右侧取出成品" : "把碗或瓶放在菜肴下方";
-        meta.lore(List.of(Component.text(hint, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)));
-        icon.setItemMeta(meta);
-        int filled = heated ? Math.round(progress() * 5f) : 0;
-        for (int i = 0; i < 5; i++) {
-            Material shade = i < filled ? Material.WHITE_STAINED_GLASS_PANE : Material.GRAY_STAINED_GLASS_PANE;
-            ItemStack old = this.inventory.getItem(19 + i);
-            if (old == null || old.getType() != shade) this.inventory.setItem(19 + i, tile(shade));
+        if (pct == this.lastPercent && heated == this.lastHeated && this.mealContainer.equals(this.lastContainer)) return;
+        if (this.lastPercent < 0 || this.lastHeated != heated) {
+            this.inventory.setItem(SLOT_HEAT, heated
+                    ? icon("heat", "已加热", "将食材放入上方六格")
+                    : icon("cold", "未加热", "在锅下放置点燃的炉灶或营火"));
         }
-        this.inventory.setItem(SLOT_PROGRESS, icon);
+        String label = !heated ? "等待加热" : pct > 0 ? "烹煮中  " + pct + "%"
+                : this.mealContainer.isEmpty() ? "等待食材" : "等待盛菜";
+        String hint = switch (this.mealContainer) {
+            case "" -> "左侧放入食材，右下方取出成品";
+            case "minecraft:bowl" -> "在锅下方的容器槽放入碗";
+            case "minecraft:glass_bottle" -> "在锅下方的容器槽放入玻璃瓶";
+            case "minecraft:pumpkin" -> "在锅下方的容器槽放入南瓜";
+            default -> "在锅下方的容器槽放入食谱指定的容器";
+        };
+        this.inventory.setItem(SLOT_PROGRESS, icon("progress_" + Math.round(pct * 0.08f), label, hint));
+        this.lastPercent = pct;
+        this.lastHeated = heated;
+        this.lastContainer = this.mealContainer;
     }
 
     public void changed() {
@@ -401,8 +413,7 @@ public final class CookingPotController extends BlockEntityController implements
     @Override
     public void onLoad() {
         this.unloaded = false;
-        fillDecorations();
-        updateIndicator();
+        this.lastPercent = -1;
     }
 
     @Override
@@ -418,7 +429,7 @@ public final class CookingPotController extends BlockEntityController implements
         List.copyOf(this.inventory.getViewers()).forEach(org.bukkit.entity.HumanEntity::closeInventory);
         if (this.blockEntity.world != null && GameRuleCompat.blockDrops(world())) {
             Location dropAt = location().add(0.5, 0.5, 0.5);
-            for (int slot : new int[]{1, 2, 3, 10, 11, 12, SLOT_MEAL, SLOT_CONTAINER, SLOT_OUTPUT}) {
+            for (int slot : STORAGE) {
                 ItemStack st = this.inventory.getItem(slot);
                 if (st != null && !st.isEmpty()) {
                     world().dropItem(dropAt, st);
@@ -436,10 +447,10 @@ public final class CookingPotController extends BlockEntityController implements
         data.putInt("cookTimeTotal", this.cookTimeTotal);
         data.putString("container", this.mealContainer);
         data.putDouble("exp", this.storedExperience);
-        for (int slot : new int[]{1, 2, 3, 10, 11, 12, SLOT_MEAL, SLOT_CONTAINER, SLOT_OUTPUT}) {
+        for (int slot : STORAGE) {
             ItemStack st = this.inventory.getItem(slot);
             if (st != null && !st.isEmpty()) {
-                data.putString("slot_" + slot, Items.encodeBytes(st));
+                data.putString(storageKey(slot), Items.encodeBytes(st));
             }
         }
         tag.put("kfd:cooking_pot", data);
@@ -447,7 +458,7 @@ public final class CookingPotController extends BlockEntityController implements
 
     @Override
     public void loadCustomData(CompoundTag tag) {
-        for (int slot : new int[]{1, 2, 3, 10, 11, 12, SLOT_MEAL, SLOT_CONTAINER, SLOT_OUTPUT}) {
+        for (int slot : STORAGE) {
             this.inventory.setItem(slot, null);
         }
         this.cookTime = 0;
@@ -460,9 +471,9 @@ public final class CookingPotController extends BlockEntityController implements
         this.cookTimeTotal = Math.max(20, data.getInt("cookTimeTotal", 200));
         this.mealContainer = data.getString("container", "");
         this.storedExperience = Math.max(0.0, data.getDouble("exp", 0.0));
-        for (int slot : new int[]{1, 2, 3, 10, 11, 12, SLOT_MEAL, SLOT_CONTAINER, SLOT_OUTPUT}) {
-            if (data.containsKey("slot_" + slot)) {
-                this.inventory.setItem(slot, Items.decodeBytes(data.getString("slot_" + slot)));
+        for (int slot : STORAGE) {
+            if (data.containsKey(storageKey(slot))) {
+                this.inventory.setItem(slot, Items.decodeBytes(data.getString(storageKey(slot))));
             }
         }
     }

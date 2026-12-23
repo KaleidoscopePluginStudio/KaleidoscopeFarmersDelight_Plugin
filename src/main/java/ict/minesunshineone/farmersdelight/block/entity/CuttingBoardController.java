@@ -144,13 +144,9 @@ public final class CuttingBoardController extends BlockEntityController {
         }
         var facingProp = this.blockEntity.blockState.<Direction>getProperty("facing");
         Direction dir = facingProp != null ? this.blockEntity.blockState.get(facingProp) : Direction.NORTH;
-        float yaw = switch (dir) {
-            case SOUTH -> 180f;
-            case WEST -> 90f;
-            case EAST -> 270f;
-            default -> 0f;
-        };
-        Quaternionf rot = new Quaternionf().rotateY((float) Math.toRadians(-yaw));
+        // Rotate local positions with the block, not with the item display's model correction.
+        int turns = (dir.data2d() + 2) & 3;
+        Quaternionf rot = new Quaternionf().rotateY((float) (-turns * Math.PI / 2));
         Vector3f pos;
         Vector3f scale;
         if (this.itemCarved) {

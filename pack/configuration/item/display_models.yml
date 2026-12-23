@@ -869,3 +869,33 @@ items:
   show:kaleidoscope_farmersdelight/pot_ui/cold:
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:item/pot_ui/cold
+  show:kaleidoscope_farmersdelight/pot_ui/book:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/book
+  show:kaleidoscope_farmersdelight/pot_ui/progress_0:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/progress_0
+  show:kaleidoscope_farmersdelight/pot_ui/progress_1:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/progress_1
+  show:kaleidoscope_farmersdelight/pot_ui/progress_2:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/progress_2
+  show:kaleidoscope_farmersdelight/pot_ui/progress_3:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/progress_3
+  show:kaleidoscope_farmersdelight/pot_ui/progress_4:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/progress_4
+  show:kaleidoscope_farmersdelight/pot_ui/progress_5:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/progress_5
+  show:kaleidoscope_farmersdelight/pot_ui/progress_6:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/progress_6
+  show:kaleidoscope_farmersdelight/pot_ui/progress_7:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/progress_7
+  show:kaleidoscope_farmersdelight/pot_ui/progress_8:
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:item/pot_ui/progress_8
