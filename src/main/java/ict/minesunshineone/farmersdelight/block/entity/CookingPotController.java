@@ -68,6 +68,8 @@ public final class CookingPotController extends BlockEntityController implements
     private String mealContainer = "";
     private double storedExperience;
     private int syncCounter;
+    private int heatCheckCooldown;
+    private boolean cachedHeated;
     private int lastPercent = -1;
     private boolean lastHeated;
     private String lastContainer;
@@ -151,7 +153,18 @@ public final class CookingPotController extends BlockEntityController implements
     }
 
     public boolean isHeated() {
-        return owned() && FarmersDelightIds.isHeated(location().getBlock());
+        if (!owned()) return false;
+        this.cachedHeated = FarmersDelightIds.isHeated(location().getBlock());
+        this.heatCheckCooldown = this.cachedHeated ? 5 : 10;
+        return this.cachedHeated;
+    }
+
+    private boolean checkHeatedThrottled() {
+        if (--this.heatCheckCooldown <= 0) {
+            this.cachedHeated = FarmersDelightIds.isHeated(location().getBlock());
+            this.heatCheckCooldown = (this.cachedHeated || this.cookTime > 0) ? 5 : 10;
+        }
+        return this.cachedHeated;
     }
 
     public float progress() {
@@ -241,7 +254,8 @@ public final class CookingPotController extends BlockEntityController implements
         if (lookup == null) lookup = plugin.cookingPotRecipes().new Lookup();
         CookingPotRecipes.Recipe match = lookup.resolve(inventory, INPUT_SLOTS);
         int previousTime = cookTime;
-        if (match != null && canAcceptMeal(match) && FarmersDelightIds.isHeated(location().getBlock())) {
+        boolean canCook = match != null && canAcceptMeal(match);
+        if (canCook && checkHeatedThrottled()) {
             this.cookTimeTotal = match.time();
             if (!match.id().equals(this.activeRecipeId)) {
                 this.activeRecipeId = match.id();
@@ -280,9 +294,10 @@ public final class CookingPotController extends BlockEntityController implements
         if (dirty || previousTime != cookTime && (previousTime == 0 || cookTime == 0 || previousTime / 20 != cookTime / 20)) {
             changed();
         }
-        // Only a settled pot may sleep. Never suspend a batch waiting for its external heat source.
-        if (!dirty && cookTime == 0 && lookup.empty() && inventory.getViewers().isEmpty()) {
-            lookup = null;
+        // Sleep whenever no recipe can progress and no viewer is watching; only wake on inventory change or load.
+        // Never sleep when a valid recipe is merely waiting for its external heat source.
+        if (!dirty && cookTime == 0 && !canCook && inventory.getViewers().isEmpty()) {
+            if (lookup.empty()) lookup = null;
             ticker.sleep();
         }
     }
@@ -412,6 +427,7 @@ public final class CookingPotController extends BlockEntityController implements
     }
 
     public void changed() {
+        this.heatCheckCooldown = 0;
         if (this.blockEntity.world != null) {
             ticker.wakeUp();
             this.blockEntity.world.blockEntityChanged(this.blockEntity.pos);
@@ -426,6 +442,7 @@ public final class CookingPotController extends BlockEntityController implements
     @Override
     public void onLoad() {
         this.unloaded = false;
+        this.heatCheckCooldown = 0;
         ticker.wakeUp();
         this.lastPercent = -1;
     }

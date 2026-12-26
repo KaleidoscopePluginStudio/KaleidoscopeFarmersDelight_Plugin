@@ -36,6 +36,8 @@ public final class SkilletController extends BlockEntityController {
     private ItemStack pendingResult = ItemStack.empty();
     private int cookingTime;
     private int totalTime;
+    private int heatCheckCooldown;
+    private boolean cachedHeated;
     private final ItemDisplaySlots display;
     private final SleepingBlockEntityTicker<SkilletController> ticker = new SleepingBlockEntityTicker<>(
             (level, pos, state, controller) -> controller.tick());
@@ -67,7 +69,18 @@ public final class SkilletController extends BlockEntityController {
     }
 
     public boolean isHeated() {
-        return owned() && FarmersDelightIds.isHeated(location().getBlock());
+        if (!owned()) return false;
+        this.cachedHeated = FarmersDelightIds.isHeated(location().getBlock());
+        this.heatCheckCooldown = this.cachedHeated ? 5 : 10;
+        return this.cachedHeated;
+    }
+
+    private boolean checkHeatedThrottled() {
+        if (--this.heatCheckCooldown <= 0) {
+            this.cachedHeated = FarmersDelightIds.isHeated(location().getBlock());
+            this.heatCheckCooldown = (this.cachedHeated || this.cookingTime > 0) ? 5 : 10;
+        }
+        return this.cachedHeated;
     }
 
     public float progress() {
@@ -124,9 +137,10 @@ public final class SkilletController extends BlockEntityController {
 
     private void tick() {
         if (!owned() || this.stored.isEmpty()) {
+            this.ticker.sleep();
             return;
         }
-        if (!isHeated()) {
+        if (!checkHeatedThrottled()) {
             if (this.cookingTime > 0) {
                 this.cookingTime = Math.max(0, this.cookingTime - 2);
             }
@@ -186,6 +200,7 @@ public final class SkilletController extends BlockEntityController {
     }
 
     private void changed() {
+        this.heatCheckCooldown = 0;
         syncTicker();
         if (this.blockEntity.world != null) {
             this.blockEntity.world.blockEntityChanged(this.blockEntity.pos);
@@ -203,6 +218,7 @@ public final class SkilletController extends BlockEntityController {
     @Override
     public void onLoad() {
         this.unloaded = false;
+        this.heatCheckCooldown = 0;
         syncTicker();
         this.display.activate();
         render();

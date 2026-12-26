@@ -6,6 +6,7 @@ import java.util.Set;
 import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
+import net.momirealms.craftengine.core.util.Key;
 import org.bukkit.Material;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
@@ -15,6 +16,7 @@ import org.bukkit.inventory.ItemStack;
 /** Centralized IDs, tags, heat-source checks, and tool classification for Kaleidoscope Farmer's Delight. */
 public final class FarmersDelightIds {
     public static final String NAMESPACE = "kaleidoscope_farmersdelight";
+    private static final Key KITCHEN_KNIFE_TAG = Key.of("kaleidoscopecookery:kitchen_knife");
 
     // Workstations & storage
     public static final String STOVE = NAMESPACE + ":stove";
@@ -131,8 +133,7 @@ public final class FarmersDelightIds {
                 return true;
             }
             return net.kaleidoscope.cookery.api.KaleidoscopeCookeryAPI.itemTags()
-                    .matchesId(net.momirealms.craftengine.core.util.Key.of("kaleidoscopecookery:kitchen_knife"),
-                            net.momirealms.craftengine.core.util.Key.of(id));
+                    .matchesId(KITCHEN_KNIFE_TAG, Key.of(id));
         } catch (Throwable ignored) {
             return false;
         }
@@ -159,6 +160,17 @@ public final class FarmersDelightIds {
         if (block == null) {
             return false;
         }
+        Material type = block.getType();
+        if (type.isAir()) {
+            return false;
+        }
+        if (type == Material.FIRE || type == Material.SOUL_FIRE || type == Material.MAGMA_BLOCK || type == Material.LAVA) {
+            return true;
+        }
+        if (type == Material.CAMPFIRE || type == Material.SOUL_CAMPFIRE
+                || type == Material.FURNACE || type == Material.SMOKER || type == Material.BLAST_FURNACE) {
+            return block.getBlockData() instanceof Lightable lightable && lightable.isLit();
+        }
         ImmutableBlockState ce = CraftEngineBlocks.getCustomBlockState(block);
         if (ce != null && !ce.isEmpty()) {
             String id = ce.owner().value().id().asString();
@@ -166,14 +178,6 @@ public final class FarmersDelightIds {
                 var lit = ce.<Boolean>getProperty("lit");
                 return lit != null && Boolean.TRUE.equals(ce.get(lit));
             }
-        }
-        Material type = block.getType();
-        if (type == Material.FIRE || type == Material.SOUL_FIRE || type == Material.MAGMA_BLOCK || type == Material.LAVA) {
-            return true;
-        }
-        if (type == Material.CAMPFIRE || type == Material.SOUL_CAMPFIRE
-                || type == Material.FURNACE || type == Material.SMOKER || type == Material.BLAST_FURNACE) {
-            return block.getBlockData() instanceof Lightable lightable && lightable.isLit();
         }
         return false;
     }

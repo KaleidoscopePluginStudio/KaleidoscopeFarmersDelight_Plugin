@@ -73,8 +73,12 @@ public final class StoveController extends BlockEntityController {
     }
 
     public boolean isLit() {
-        var prop = this.blockEntity.blockState.<Boolean>getProperty("lit");
-        return prop != null && Boolean.TRUE.equals(this.blockEntity.blockState.get(prop));
+        return isLit(this.blockEntity.blockState);
+    }
+
+    private static boolean isLit(ImmutableBlockState state) {
+        var prop = state.<Boolean>getProperty("lit");
+        return prop != null && Boolean.TRUE.equals(state.get(prop));
     }
 
     public boolean addItem(Player player, ItemStack held) {
@@ -217,12 +221,23 @@ public final class StoveController extends BlockEntityController {
         this.display.publish(draws);
     }
 
-    // Only empty appliances sleep. A loaded ingredient must still react to external heat changes.
+    // Sleep when empty OR unlit; preBlockStateChange wakes the ticker immediately on ignition.
     private void syncTicker() {
-        for (ItemStack item : this.items) {
-            if (!item.isEmpty()) { this.ticker.wakeUp(); return; }
+        syncTicker(this.blockEntity.blockState);
+    }
+
+    private void syncTicker(ImmutableBlockState state) {
+        if (isLit(state)) {
+            for (ItemStack item : this.items) {
+                if (!item.isEmpty()) { this.ticker.wakeUp(); return; }
+            }
         }
         this.ticker.sleep();
+    }
+
+    @Override
+    public void preBlockStateChange(ImmutableBlockState state) {
+        syncTicker(state);
     }
 
     private void changed() {
