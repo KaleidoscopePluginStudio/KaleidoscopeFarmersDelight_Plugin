@@ -6,8 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import net.kaleidoscope.lib.compat.RegistryCompat;
+import net.kaleidoscope.lib.item.AnvilMaterialRepair;
 import net.kaleidoscope.lib.plugin.EnchantmentSettings;
 import net.kaleidoscope.lib.item.Items;
+import io.papermc.paper.registry.RegistryAccess;
+import io.papermc.paper.registry.RegistryKey;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -25,19 +28,19 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.entity.Snowball;
 import org.bukkit.entity.Wolf;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.inventory.PrepareAnvilEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.inventory.AnvilInventory;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -58,6 +61,7 @@ public final class FarmersDelightItemListener implements Listener {
     private final KaleidoscopeFarmersDelightPlugin plugin;
     private final NamespacedKey rottenTomatoTag;
     private final NamespacedKey backstabbingKey;
+    private volatile Enchantment backstabbingEnchantment;
 
     public FarmersDelightItemListener(KaleidoscopeFarmersDelightPlugin plugin) {
         this.plugin = plugin;
@@ -114,14 +118,18 @@ public final class FarmersDelightItemListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onThrowRottenTomato(PlayerInteractEvent event) {
-        if (event.getHand() != EquipmentSlot.HAND) return;
+        if (event.getHand() != EquipmentSlot.HAND || event.useItemInHand() == Event.Result.DENY) return;
         Action action = event.getAction();
         if (action != Action.RIGHT_CLICK_AIR && action != Action.RIGHT_CLICK_BLOCK) return;
         ItemStack held = event.getItem();
         if (held == null || !FarmersDelightIds.ROTTEN_TOMATO.equals(Items.id(held))) return;
 
         Player player = event.getPlayer();
-        if (!Bukkit.isOwnedByCurrentRegion(player)) return;
+        if (player.getGameMode() == GameMode.SPECTATOR || !Bukkit.isOwnedByCurrentRegion(player)) return;
+        if (action == Action.RIGHT_CLICK_BLOCK && !player.isSneaking()
+                && event.getClickedBlock() != null && event.getClickedBlock().getType().isInteractable()) {
+            return;
+        }
         event.setCancelled(true);
         Snowball proj = player.launchProjectile(Snowball.class);
         proj.setItem(held.asOne());
@@ -132,7 +140,7 @@ public final class FarmersDelightItemListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onRottenTomatoHit(ProjectileHitEvent event) {
         Projectile proj = event.getEntity();
         if (!proj.getPersistentDataContainer().has(this.rottenTomatoTag, PersistentDataType.BYTE)) return;
@@ -189,7 +197,9 @@ public final class FarmersDelightItemListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onCombatHit(EntityDamageByEntityEvent event) {
-        if (!(event.getDamager() instanceof Player attacker) || !(event.getEntity() instanceof LivingEntity target)) {
+        if (event.getCause() != EntityDamageEvent.DamageCause.ENTITY_ATTACK
+                || !(event.getDamager() instanceof Player attacker)
+                || !(event.getEntity() instanceof LivingEntity target)) {
             return;
         }
         ItemStack weapon = attacker.getInventory().getItemInMainHand();
@@ -199,9 +209,12 @@ public final class FarmersDelightItemListener implements Listener {
         // Handheld Skillet metallic bonk + knockback
         if (FarmersDelightIds.SKILLET.equals(id)) {
             target.getWorld().playSound(target.getLocation(), "kaleidoscope_farmersdelight:item.skillet.attack.strong", SoundCategory.PLAYERS, 0.9f, 1.0f);
-            Vector push = target.getLocation().toVector().subtract(attacker.getLocation().toVector()).setY(0).normalize().multiply(0.65).setY(0.25);
-            if (Double.isFinite(push.getX()) && Double.isFinite(push.getZ())) {
-                target.setVelocity(target.getVelocity().add(push));
+            Vector push = target.getLocation().toVector().subtract(attacker.getLocation().toVector()).setY(0);
+            if (push.lengthSquared() > 1.0E-6) {
+                push.normalize().multiply(0.65).setY(0.25);
+                if (Double.isFinite(push.getX()) && Double.isFinite(push.getZ())) {
+                    target.setVelocity(target.getVelocity().add(push));
+                }
             }
             return;
         }
@@ -210,9 +223,10 @@ public final class FarmersDelightItemListener implements Listener {
         if (!FarmersDelightIds.KNIFE_SET.contains(id) || !EnchantmentSettings.enabled("kaleidoscope_farmersdelight:backstabbing")) return;
         int level = backstabbingLevel(weapon);
         if (level > 0) {
-            Vector targetLook = target.getLocation().getDirection();
-            Vector attackDir = target.getLocation().toVector().subtract(attacker.getLocation().toVector()).normalize().setY(0);
-            if (targetLook.dot(attackDir) > 0.5) {
+            Vector targetLook = target.getLocation().getDirection().setY(0);
+            Vector attackDir = target.getLocation().toVector().subtract(attacker.getLocation().toVector()).setY(0);
+            if (targetLook.lengthSquared() > 1.0E-6 && attackDir.lengthSquared() > 1.0E-6
+                    && targetLook.normalize().dot(attackDir.normalize()) > 0.5) {
                 double bonusPerLevel = this.plugin.getConfig().getDouble("passives.backstabbing-bonus-per-level", 0.40);
                 event.setDamage(event.getDamage() * (1.0 + bonusPerLevel * (1.0 + (level - 1) * 0.5)));
                 target.getWorld().playSound(target.getLocation(), Sound.ENTITY_PLAYER_ATTACK_CRIT, SoundCategory.PLAYERS, 1.0f, 1.2f);
@@ -221,31 +235,23 @@ public final class FarmersDelightItemListener implements Listener {
     }
 
     private int backstabbingLevel(ItemStack weapon) {
-        for (var entry : weapon.getEnchantments().entrySet()) {
-            Enchantment ench = entry.getKey();
-            if (ench != null && this.backstabbingKey.equals(ench.getKey())) {
-                return entry.getValue();
+        Enchantment cached = this.backstabbingEnchantment;
+        if (cached == null) {
+            cached = RegistryAccess.registryAccess().getRegistry(RegistryKey.ENCHANTMENT).get(this.backstabbingKey);
+            if (cached != null) {
+                this.backstabbingEnchantment = cached;
             }
         }
-        return 0;
+        return cached == null ? 0 : weapon.getEnchantmentLevel(cached);
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onKnifeAnvilRepair(PrepareAnvilEvent event) {
-        AnvilInventory inv = event.getInventory();
-        ItemStack left = inv.getItem(0);
-        ItemStack right = inv.getItem(1);
-        if (left == null || right == null || left.isEmpty() || right.isEmpty()) return;
-        String repairMat = FarmersDelightIds.KNIFE_REPAIR_MATERIALS.get(Items.id(left));
-        if (repairMat == null || !repairMat.equals(Items.id(right))) return;
-        if (!(left.getItemMeta() instanceof Damageable dmg) || dmg.getDamage() <= 0) return;
-
-        ItemStack repaired = left.clone();
-        Damageable outMeta = (Damageable) repaired.getItemMeta();
-        int max = outMeta.hasMaxDamage() ? outMeta.getMaxDamage() : left.getType().getMaxDurability();
-        int restore = Math.max(1, max / 4) * right.getAmount();
-        outMeta.setDamage(Math.max(0, outMeta.getDamage() - restore));
-        repaired.setItemMeta(outMeta);
-        event.setResult(repaired);
+        ItemStack left = event.getInventory().getItem(0);
+        if (left == null || left.isEmpty()) return;
+        String leftId = Items.id(left);
+        String repairMat = FarmersDelightIds.KNIFE_REPAIR_MATERIALS.get(leftId);
+        if (repairMat == null) return;
+        AnvilMaterialRepair.prepare(event, leftId, repairMat);
     }
 }

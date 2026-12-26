@@ -22,6 +22,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryPickupItemEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
@@ -54,6 +55,23 @@ public final class BasketController extends BlockEntityController implements Inv
                 && Bukkit.isOwnedByCurrentRegion(world(), this.blockEntity.pos.x() >> 4, this.blockEntity.pos.z() >> 4);
     }
 
+    public boolean isAccessibleTo(HumanEntity viewer) {
+        if (!owned() || viewer == null || !Bukkit.isOwnedByCurrentRegion(viewer) || viewer.getWorld() != world()) {
+            return false;
+        }
+        return viewer.getLocation().distanceSquared(location().add(0.5, 0.5, 0.5)) <= 64.0;
+    }
+
+    private void closeViewersSafely() {
+        for (HumanEntity viewer : List.copyOf(this.inventory.getViewers())) {
+            if (Bukkit.isOwnedByCurrentRegion(viewer)) {
+                viewer.closeInventory();
+            } else if (this.plugin.isEnabled()) {
+                viewer.getScheduler().run(this.plugin, task -> viewer.closeInventory(), null);
+            }
+        }
+    }
+
     @Override
     public Inventory getInventory() {
         return this.inventory;
@@ -83,8 +101,15 @@ public final class BasketController extends BlockEntityController implements Inv
         boolean modified = false;
         for (Entity e : nearby) {
             if (!(e instanceof Item itemEntity) || !Bukkit.isOwnedByCurrentRegion(itemEntity)
-                    || itemEntity.isDead() || !itemEntity.isValid()) continue;
+                    || itemEntity.isDead() || !itemEntity.isValid()
+                    || itemEntity.getPickupDelay() >= Short.MAX_VALUE
+                    || !itemEntity.canMobPickup() || !itemEntity.canPlayerPickup()) continue;
             ItemStack stack = itemEntity.getItemStack();
+            if (stack.isEmpty()) continue;
+            InventoryPickupItemEvent pickupEvent = new InventoryPickupItemEvent(this.inventory, itemEntity);
+            Bukkit.getPluginManager().callEvent(pickupEvent);
+            if (pickupEvent.isCancelled() || itemEntity.isDead() || !itemEntity.isValid()) continue;
+            stack = itemEntity.getItemStack();
             if (stack.isEmpty()) continue;
             Map<Integer, ItemStack> leftover = this.inventory.addItem(stack.clone());
             if (leftover.isEmpty()) {
@@ -119,22 +144,26 @@ public final class BasketController extends BlockEntityController implements Inv
     @Override
     public void onUnload() {
         this.unloaded = true;
-        List.copyOf(this.inventory.getViewers()).forEach(HumanEntity::closeInventory);
+        closeViewersSafely();
     }
 
     @Override
     public void onRemove() {
         if (this.removed) return;
         this.removed = true;
-        List.copyOf(this.inventory.getViewers()).forEach(HumanEntity::closeInventory);
-        if (this.blockEntity.world != null && GameRuleCompat.blockDrops(world())) {
+        closeViewersSafely();
+        List<ItemStack> drops = new java.util.ArrayList<>();
+        for (int i = 0; i < 27; i++) {
+            ItemStack st = this.inventory.getItem(i);
+            if (st != null && !st.isEmpty()) {
+                drops.add(st);
+            }
+            this.inventory.setItem(i, null);
+        }
+        if (this.blockEntity.world != null && !drops.isEmpty() && GameRuleCompat.blockDrops(world())) {
             Location dropAt = location().add(0.5, 0.5, 0.5);
-            for (int i = 0; i < 27; i++) {
-                ItemStack st = this.inventory.getItem(i);
-                if (st != null && !st.isEmpty()) {
-                    world().dropItem(dropAt, st);
-                    this.inventory.setItem(i, null);
-                }
+            for (ItemStack st : drops) {
+                world().dropItem(dropAt, st);
             }
         }
     }

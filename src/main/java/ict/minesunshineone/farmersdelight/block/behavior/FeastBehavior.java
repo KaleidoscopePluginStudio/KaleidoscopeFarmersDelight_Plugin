@@ -1,6 +1,7 @@
 package ict.minesunshineone.farmersdelight.block.behavior;
 
 import ict.minesunshineone.farmersdelight.plugin.FarmersDelightIds;
+import net.kaleidoscope.lib.compat.GameRuleCompat;
 import net.kaleidoscope.lib.item.Items;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -75,9 +76,14 @@ public final class FeastBehavior extends BukkitBlockBehavior {
         if (servingsProp == null) return InteractionResult.PASS;
         int servings = state.get(servingsProp);
         if (servings <= 0) {
+            if (!BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.BREAK, loc)) {
+                return InteractionResult.FAIL;
+            }
             // Clear leftover empty tray and return bowl
             loc.getBlock().setType(Material.AIR, true);
-            world.dropItem(loc.clone().add(0.5, 0.3, 0.5), new ItemStack(Material.BOWL));
+            if (GameRuleCompat.blockDrops(world)) {
+                world.dropItem(loc.clone().add(0.5, 0.3, 0.5), new ItemStack(Material.BOWL));
+            }
             world.playSound(loc.clone().add(0.5, 0.3, 0.5), Sound.BLOCK_WOOD_BREAK, SoundCategory.BLOCKS, 0.8f, 1.0f);
             return InteractionResult.SUCCESS_AND_CANCEL;
         }
@@ -88,22 +94,30 @@ public final class FeastBehavior extends BukkitBlockBehavior {
                 player.sendActionBar(Component.text("需要用碗来盛取这份盛宴", NamedTextColor.YELLOW));
                 return InteractionResult.SUCCESS_AND_CANCEL;
             }
-            if (player.getGameMode() != GameMode.CREATIVE) {
-                held.setAmount(held.getAmount() - 1);
+        }
+
+        int nextServings = servings - 1;
+        if (nextServings <= 0 && !this.hasLeftovers
+                && !BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.BREAK, loc)) {
+            return InteractionResult.FAIL;
+        }
+
+        if (nextServings > 0 || this.hasLeftovers) {
+            if (!CraftEngineBlocks.place(loc, state.with(servingsProp, nextServings), false)) {
+                return InteractionResult.FAIL;
             }
+        } else {
+            loc.getBlock().setType(Material.AIR, true);
+        }
+
+        if (this.requiresBowl && player.getGameMode() != GameMode.CREATIVE) {
+            held.setAmount(held.getAmount() - 1);
         }
 
         String servingId = servingItemId(servings);
         ItemStack dish = Items.create(servingId, 1);
         if (dish != null && !dish.isEmpty()) {
             player.getInventory().addItem(dish).values().forEach(left -> world.dropItemNaturally(player.getLocation(), left));
-        }
-
-        int nextServings = servings - 1;
-        if (nextServings > 0 || this.hasLeftovers) {
-            CraftEngineBlocks.place(loc, state.with(servingsProp, nextServings), false);
-        } else {
-            loc.getBlock().setType(Material.AIR, true);
         }
         world.playSound(loc.clone().add(0.5, 0.3, 0.5), Sound.ITEM_ARMOR_EQUIP_GENERIC, SoundCategory.BLOCKS, 0.8f, 1.0f);
         return InteractionResult.SUCCESS_AND_CANCEL;

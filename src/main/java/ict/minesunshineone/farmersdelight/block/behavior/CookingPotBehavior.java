@@ -112,7 +112,7 @@ public final class CookingPotBehavior extends BukkitBlockBehavior implements Ent
             if (!(top.getHolder(false) instanceof CookingPotController pot)) {
                 return;
             }
-            if (!pot.owned()) {
+            if (!pot.isAccessibleTo(event.getWhoClicked())) {
                 event.setCancelled(true);
                 event.getWhoClicked().closeInventory();
                 return;
@@ -156,6 +156,9 @@ public final class CookingPotBehavior extends BukkitBlockBehavior implements Ent
                         event.setCancelled(true);
                         return;
                     }
+                    if (event.getCurrentItem() != null && !event.getCurrentItem().isEmpty()) {
+                        pot.awardExperience(event.getWhoClicked().getLocation());
+                    }
                 }
                 if (raw == CookingPotController.SLOT_OUTPUT) {
                     if (event.getCursor() != null && !event.getCursor().isEmpty()) {
@@ -175,8 +178,9 @@ public final class CookingPotBehavior extends BukkitBlockBehavior implements Ent
             if (!(event.getView().getTopInventory().getHolder(false) instanceof CookingPotController pot)) {
                 return;
             }
-            if (!pot.owned()) {
+            if (!pot.isAccessibleTo(event.getWhoClicked())) {
                 event.setCancelled(true);
+                event.getWhoClicked().closeInventory();
                 return;
             }
             for (int raw : event.getRawSlots()) {

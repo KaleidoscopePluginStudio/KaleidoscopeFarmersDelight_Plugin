@@ -65,6 +65,23 @@ public final class CabinetController extends BlockEntityController implements In
                 && Bukkit.isOwnedByCurrentRegion(world(), this.blockEntity.pos.x() >> 4, this.blockEntity.pos.z() >> 4);
     }
 
+    public boolean isAccessibleTo(HumanEntity viewer) {
+        if (!owned() || viewer == null || !Bukkit.isOwnedByCurrentRegion(viewer) || viewer.getWorld() != world()) {
+            return false;
+        }
+        return viewer.getLocation().distanceSquared(location().add(0.5, 0.5, 0.5)) <= 64.0;
+    }
+
+    private void closeViewersSafely() {
+        for (HumanEntity viewer : List.copyOf(this.inventory.getViewers())) {
+            if (Bukkit.isOwnedByCurrentRegion(viewer)) {
+                viewer.closeInventory();
+            } else if (this.plugin.isEnabled()) {
+                viewer.getScheduler().run(this.plugin, task -> viewer.closeInventory(), null);
+            }
+        }
+    }
+
     @Override
     public Inventory getInventory() {
         return this.inventory;
@@ -145,7 +162,7 @@ public final class CabinetController extends BlockEntityController implements In
     public void onUnload() {
         this.unloaded = true;
         if (this.display != null) this.display.deactivate();
-        List.copyOf(this.inventory.getViewers()).forEach(HumanEntity::closeInventory);
+        closeViewersSafely();
     }
 
     @Override
@@ -153,15 +170,19 @@ public final class CabinetController extends BlockEntityController implements In
         if (this.removed) return;
         this.removed = true;
         if (this.display != null) this.display.deactivate();
-        List.copyOf(this.inventory.getViewers()).forEach(HumanEntity::closeInventory);
-        if (this.blockEntity.world != null && GameRuleCompat.blockDrops(world())) {
+        closeViewersSafely();
+        List<ItemStack> drops = new java.util.ArrayList<>();
+        for (int i = 0; i < 27; i++) {
+            ItemStack st = this.inventory.getItem(i);
+            if (st != null && !st.isEmpty()) {
+                drops.add(st);
+            }
+            this.inventory.setItem(i, null);
+        }
+        if (this.blockEntity.world != null && !drops.isEmpty() && GameRuleCompat.blockDrops(world())) {
             Location dropAt = location().add(0.5, 0.5, 0.5);
-            for (int i = 0; i < 27; i++) {
-                ItemStack st = this.inventory.getItem(i);
-                if (st != null && !st.isEmpty()) {
-                    world().dropItem(dropAt, st);
-                    this.inventory.setItem(i, null);
-                }
+            for (ItemStack st : drops) {
+                world().dropItem(dropAt, st);
             }
         }
     }

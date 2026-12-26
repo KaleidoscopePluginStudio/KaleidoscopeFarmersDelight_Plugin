@@ -231,6 +231,8 @@ blocks:
         place: minecraft:block.grass.place
         hit: minecraft:block.grass.hit
         fall: minecraft:block.grass.fall
+    behavior:
+      type: double_high_block
     states:
       properties:
         half:

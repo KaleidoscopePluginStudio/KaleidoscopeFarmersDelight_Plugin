@@ -35,7 +35,7 @@ public final class VillageCompost implements Listener, AutoCloseable {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public synchronized void loaded(CraftEngineReloadEvent event) {
-        if (!event.isFirstReload() || !removals.isEmpty()) return;
+        close();
         // Markers only occur in these five templates. Resolve the server's current CE palette, never persist numeric IDs.
         var rules = List.of(
                 rule(Blocks.ROOTED_DIRT, FarmersDelightIds.RICH_SOIL, null, 0),
@@ -51,7 +51,7 @@ public final class VillageCompost implements Listener, AutoCloseable {
         var processors = Holder.direct(new StructureProcessorList(List.of(new RuleProcessor(rules))));
         Object registry = RegistryCompat.lookupOrThrow(Registries.TEMPLATE_POOL);
         try {
-            // Vanilla samples the expanded list. Leave the registry codec and its raw entries untouched.
+            // Replace the expanded list atomically (copy-on-write) so concurrent worldgen workers never see in-place mutation.
             Field field = StructureTemplatePool.class.getDeclaredField("templates");
             field.setAccessible(true);
             for (var entry : WEIGHTS.entrySet()) {
@@ -65,8 +65,22 @@ public final class VillageCompost implements Listener, AutoCloseable {
                         .apply(StructureTemplatePool.Projection.RIGID);
                 @SuppressWarnings("unchecked")
                 List<StructurePoolElement> choices = (List<StructurePoolElement>) field.get(pool);
-                choices.addAll(Collections.nCopies(entry.getValue(), piece));
-                removals.add(() -> choices.removeIf(candidate -> candidate == piece));
+                List<StructurePoolElement> updated = new ArrayList<>(choices.size() + entry.getValue());
+                updated.addAll(choices);
+                updated.addAll(Collections.nCopies(entry.getValue(), piece));
+                field.set(pool, choices.getClass().getConstructor(java.util.Collection.class).newInstance(updated));
+                removals.add(() -> {
+                    try {
+                        @SuppressWarnings("unchecked")
+                        List<StructurePoolElement> current = (List<StructurePoolElement>) field.get(pool);
+                        List<StructurePoolElement> restored = new ArrayList<>(current.size());
+                        for (StructurePoolElement candidate : current) {
+                            if (candidate != piece) restored.add(candidate);
+                        }
+                        field.set(pool, current.getClass().getConstructor(java.util.Collection.class).newInstance(restored));
+                    } catch (ReflectiveOperationException ignored) {
+                    }
+                });
             }
             if (removals.size() != WEIGHTS.size()) {
                 event.plugin().logger().warn("Village compost: installed " + removals.size() + "/" + WEIGHTS.size()

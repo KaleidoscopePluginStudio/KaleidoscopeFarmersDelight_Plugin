@@ -138,6 +138,7 @@ public final class SkilletController extends BlockEntityController {
             this.pendingResult = match.result().clone();
             if (this.totalTime <= 0) this.totalTime = match.cookTicks();
         }
+        int prev = this.cookingTime;
         this.cookingTime++;
         Location center = location().add(0.5, 0.18, 0.5);
         ThreadLocalRandom rng = ThreadLocalRandom.current();
@@ -149,7 +150,6 @@ public final class SkilletController extends BlockEntityController {
         }
         if (this.cookingTime >= this.totalTime) {
             ItemStack cooked = this.pendingResult.clone();
-            world().dropItem(center.clone().add(0, 0.15, 0), cooked);
             if (this.stored.getAmount() <= 1) {
                 this.stored = ItemStack.empty();
                 this.pendingResult = ItemStack.empty();
@@ -159,9 +159,12 @@ public final class SkilletController extends BlockEntityController {
                 this.stored.setAmount(this.stored.getAmount() - 1);
                 this.cookingTime = 0;
             }
+            world().dropItem(center.clone().add(0, 0.15, 0), cooked);
             world().playSound(center, Sound.BLOCK_FIRE_EXTINGUISH, SoundCategory.BLOCKS, 0.3f, 1.4f);
             changed();
             render();
+        } else if (prev / 20 != this.cookingTime / 20) {
+            changed();
         }
     }
 
@@ -216,9 +219,13 @@ public final class SkilletController extends BlockEntityController {
         if (this.removed) return;
         this.removed = true;
         this.display.deactivate();
-        if (this.blockEntity.world != null && !this.stored.isEmpty() && GameRuleCompat.blockDrops(world())) {
-            world().dropItem(location().add(0.5, 0.3, 0.5), this.stored);
-            this.stored = ItemStack.empty();
+        ItemStack drop = this.stored;
+        this.stored = ItemStack.empty();
+        this.pendingResult = ItemStack.empty();
+        this.cookingTime = 0;
+        this.totalTime = 0;
+        if (this.blockEntity.world != null && !drop.isEmpty() && GameRuleCompat.blockDrops(world())) {
+            world().dropItem(location().add(0.5, 0.3, 0.5), drop);
         }
     }
 

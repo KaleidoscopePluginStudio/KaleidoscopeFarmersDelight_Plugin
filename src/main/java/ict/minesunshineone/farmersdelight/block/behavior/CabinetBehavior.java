@@ -25,7 +25,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 
 /** CraftEngine behavior for all 11 Farmer's Delight Wood Cabinets. */
 public final class CabinetBehavior extends BukkitBlockBehavior implements EntityBlock {
@@ -75,6 +77,46 @@ public final class CabinetBehavior extends BukkitBlockBehavior implements Entity
     }
 
     public static final class CloseListener implements Listener {
+        @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+        public void onClick(InventoryClickEvent event) {
+            var holder = event.getView().getTopInventory().getHolder(false);
+            if (holder instanceof CabinetController cabinet) {
+                if (!cabinet.isAccessibleTo(event.getWhoClicked())) {
+                    event.setCancelled(true);
+                    event.getWhoClicked().closeInventory();
+                    return;
+                }
+                cabinet.changed();
+            } else if (holder instanceof BasketController basket) {
+                if (!basket.isAccessibleTo(event.getWhoClicked())) {
+                    event.setCancelled(true);
+                    event.getWhoClicked().closeInventory();
+                    return;
+                }
+                basket.changed();
+            }
+        }
+
+        @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+        public void onDrag(InventoryDragEvent event) {
+            var holder = event.getView().getTopInventory().getHolder(false);
+            if (holder instanceof CabinetController cabinet) {
+                if (!cabinet.isAccessibleTo(event.getWhoClicked())) {
+                    event.setCancelled(true);
+                    event.getWhoClicked().closeInventory();
+                    return;
+                }
+                cabinet.changed();
+            } else if (holder instanceof BasketController basket) {
+                if (!basket.isAccessibleTo(event.getWhoClicked())) {
+                    event.setCancelled(true);
+                    event.getWhoClicked().closeInventory();
+                    return;
+                }
+                basket.changed();
+            }
+        }
+
         @EventHandler(priority = EventPriority.MONITOR)
         public void onClose(InventoryCloseEvent event) {
             var holder = event.getInventory().getHolder(false);

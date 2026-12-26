@@ -128,6 +128,23 @@ public final class CookingPotController extends BlockEntityController implements
                 && Bukkit.isOwnedByCurrentRegion(world(), this.blockEntity.pos.x() >> 4, this.blockEntity.pos.z() >> 4);
     }
 
+    public boolean isAccessibleTo(org.bukkit.entity.HumanEntity viewer) {
+        if (!owned() || viewer == null || !Bukkit.isOwnedByCurrentRegion(viewer) || viewer.getWorld() != world()) {
+            return false;
+        }
+        return viewer.getLocation().distanceSquared(location().add(0.5, 0.5, 0.5)) <= 64.0;
+    }
+
+    private void closeViewersSafely() {
+        for (org.bukkit.entity.HumanEntity viewer : List.copyOf(this.inventory.getViewers())) {
+            if (Bukkit.isOwnedByCurrentRegion(viewer)) {
+                viewer.closeInventory();
+            } else if (this.plugin.isEnabled()) {
+                viewer.getScheduler().run(this.plugin, task -> viewer.closeInventory(), null);
+            }
+        }
+    }
+
     @Override
     public Inventory getInventory() {
         return this.inventory;
@@ -417,24 +434,30 @@ public final class CookingPotController extends BlockEntityController implements
     public void onUnload() {
         this.unloaded = true;
         this.lookup = null;
-        List.copyOf(this.inventory.getViewers()).forEach(org.bukkit.entity.HumanEntity::closeInventory);
+        closeViewersSafely();
     }
 
     @Override
     public void onRemove() {
         if (this.removed) return;
         this.removed = true;
-        List.copyOf(this.inventory.getViewers()).forEach(org.bukkit.entity.HumanEntity::closeInventory);
+        closeViewersSafely();
+        List<ItemStack> drops = new ArrayList<>(STORAGE.length);
+        for (int slot : STORAGE) {
+            ItemStack st = this.inventory.getItem(slot);
+            if (st != null && !st.isEmpty()) {
+                drops.add(st);
+            }
+            this.inventory.setItem(slot, null);
+        }
         if (this.blockEntity.world != null && GameRuleCompat.blockDrops(world())) {
             Location dropAt = location().add(0.5, 0.5, 0.5);
-            for (int slot : STORAGE) {
-                ItemStack st = this.inventory.getItem(slot);
-                if (st != null && !st.isEmpty()) {
-                    world().dropItem(dropAt, st);
-                    this.inventory.setItem(slot, null);
-                }
+            for (ItemStack st : drops) {
+                world().dropItem(dropAt, st);
             }
             awardExperience(dropAt);
+        } else {
+            this.storedExperience = 0.0;
         }
     }
 

@@ -17,6 +17,7 @@ import ict.minesunshineone.farmersdelight.block.behavior.PieBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.SkilletBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.SoilBehaviors;
 import ict.minesunshineone.farmersdelight.block.behavior.StoveBehavior;
+import ict.minesunshineone.farmersdelight.block.entity.CampfireCookingHelper;
 import ict.minesunshineone.farmersdelight.effect.FarmersDelightEffects;
 import ict.minesunshineone.farmersdelight.interop.CookeryInterop;
 import ict.minesunshineone.farmersdelight.item.FarmersDelightItemListener;
@@ -273,6 +274,8 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
         pm.registerEvents(new CabinetBehavior.CloseListener(), this);
         pm.registerEvents(new BuildingBehaviors.WorldMechanicsListener(), this);
         pm.registerEvents(new FarmerTradeListener(this), this);
+        pm.registerEvents(CampfireCookingHelper.cacheInvalidator(), this);
+        manage(CampfireCookingHelper::clearCache);
 
         SourceFeatureDecoration wildCrops = manage(new SourceFeatureDecoration(getClassLoader(), List.of(
                 new SourceFeatureDecoration.Profile(FarmersDelightIds.NAMESPACE + ":wild_cabbages", "VEGETAL_DECORATION", 0),

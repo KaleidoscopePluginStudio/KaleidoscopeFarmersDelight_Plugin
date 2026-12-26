@@ -1,7 +1,10 @@
 package ict.minesunshineone.farmersdelight.block.entity;
 
 import java.util.Iterator;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import net.kaleidoscope.lib.item.Items;
+import net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.item.Item;
 import net.momirealms.craftengine.core.item.recipe.CustomCampfireRecipe;
@@ -13,6 +16,9 @@ import net.momirealms.craftengine.core.item.recipe.UniqueIdItem;
 import net.momirealms.craftengine.core.item.recipe.input.SingleItemInput;
 import net.momirealms.craftengine.core.plugin.CraftEngine;
 import org.bukkit.Bukkit;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
 import org.bukkit.inventory.CampfireRecipe;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.SmokingRecipe;
@@ -21,13 +27,48 @@ import org.bukkit.inventory.SmokingRecipe;
 public final class CampfireCookingHelper {
     public record Match(ItemStack result, int cookTicks, float experience) { }
 
+    private static final int MAX_CACHE_ENTRIES = 1024;
+    private static final ConcurrentHashMap<String, Optional<Match>> CACHE = new ConcurrentHashMap<>();
+
     private CampfireCookingHelper() { }
 
-    @SuppressWarnings("unchecked")
+    public static void clearCache() {
+        CACHE.clear();
+    }
+
+    public static Listener cacheInvalidator() {
+        return new Listener() {
+            @EventHandler(priority = EventPriority.MONITOR)
+            public void onReload(CraftEngineReloadEvent event) {
+                clearCache();
+            }
+        };
+    }
+
     public static Match find(ItemStack input) {
         if (input == null || input.isEmpty()) {
             return null;
         }
+        String inputId = Items.id(input);
+        if (inputId == null || inputId.isEmpty()) {
+            return null;
+        }
+        Optional<Match> cached = CACHE.get(inputId);
+        if (cached != null) {
+            return cached.map(m -> new Match(m.result().clone(), m.cookTicks(), m.experience())).orElse(null);
+        }
+        Match resolved = resolve(input, inputId);
+        if (CACHE.size() >= MAX_CACHE_ENTRIES) {
+            CACHE.clear();
+        }
+        CACHE.put(inputId, resolved == null
+                ? Optional.empty()
+                : Optional.of(new Match(resolved.result().clone(), resolved.cookTicks(), resolved.experience())));
+        return resolved;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Match resolve(ItemStack input, String inputId) {
         try {
             RecipeManager manager = CraftEngine.instance().recipeManager();
             Item ceItem = ItemStackUtils.wrap(input.asOne());
@@ -51,24 +92,20 @@ public final class CampfireCookingHelper {
         } catch (Throwable ignored) {
             // Fall back to Bukkit recipe iterator
         }
-        String inputId = Items.id(input);
         if (!inputId.startsWith("minecraft:")) {
             return null;
         }
+        Match smokingFallback = null;
         Iterator<org.bukkit.inventory.Recipe> it = Bukkit.recipeIterator();
         while (it.hasNext()) {
             org.bukkit.inventory.Recipe r = it.next();
             if (r instanceof CampfireRecipe cr && cr.getInputChoice().test(input)) {
                 return new Match(cr.getResult().clone(), Math.max(20, cr.getCookingTime()), cr.getExperience());
             }
-        }
-        it = Bukkit.recipeIterator();
-        while (it.hasNext()) {
-            org.bukkit.inventory.Recipe r = it.next();
-            if (r instanceof SmokingRecipe sr && sr.getInputChoice().test(input)) {
-                return new Match(sr.getResult().clone(), Math.max(20, sr.getCookingTime() * 2), sr.getExperience());
+            if (smokingFallback == null && r instanceof SmokingRecipe sr && sr.getInputChoice().test(input)) {
+                smokingFallback = new Match(sr.getResult().clone(), Math.max(20, sr.getCookingTime() * 2), sr.getExperience());
             }
         }
-        return null;
+        return smokingFallback;
     }
 }

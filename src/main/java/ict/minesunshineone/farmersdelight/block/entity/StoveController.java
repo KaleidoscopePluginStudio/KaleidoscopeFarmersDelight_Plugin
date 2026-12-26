@@ -153,6 +153,7 @@ public final class StoveController extends BlockEntityController {
             return;
         }
         boolean dirty = false;
+        boolean progressDirty = false;
         Location top = location().add(0.5, 1.05, 0.5);
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         for (int i = 0; i < SLOTS; i++) {
@@ -168,7 +169,11 @@ public final class StoveController extends BlockEntityController {
                     continue;
                 }
             }
+            int prev = this.cookingTimes[i];
             this.cookingTimes[i]++;
+            if (prev / 20 != this.cookingTimes[i] / 20) {
+                progressDirty = true;
+            }
             if (rng.nextInt(18) == 0) {
                 world().spawnParticle(Particle.SMOKE, top.clone().add(OFFSETS[i][0], 0.05, OFFSETS[i][1]), 1, 0.02, 0.04, 0.02, 0.01);
             }
@@ -186,6 +191,8 @@ public final class StoveController extends BlockEntityController {
         if (dirty) {
             changed();
             render();
+        } else if (progressDirty) {
+            changed();
         }
     }
 
@@ -252,13 +259,20 @@ public final class StoveController extends BlockEntityController {
         if (this.removed) return;
         this.removed = true;
         this.display.deactivate();
-        if (this.blockEntity.world != null && GameRuleCompat.blockDrops(world())) {
+        List<ItemStack> drops = new ArrayList<>(SLOTS);
+        for (int i = 0; i < SLOTS; i++) {
+            if (!this.items[i].isEmpty()) {
+                drops.add(this.items[i]);
+                this.items[i] = ItemStack.empty();
+            }
+            this.results[i] = ItemStack.empty();
+            this.cookingTimes[i] = 0;
+            this.totalTimes[i] = 0;
+        }
+        if (this.blockEntity.world != null && !drops.isEmpty() && GameRuleCompat.blockDrops(world())) {
             Location dropLoc = location().add(0.5, 0.8, 0.5);
-            for (int i = 0; i < SLOTS; i++) {
-                if (!this.items[i].isEmpty()) {
-                    world().dropItem(dropLoc, this.items[i]);
-                    this.items[i] = ItemStack.empty();
-                }
+            for (ItemStack drop : drops) {
+                world().dropItem(dropLoc, drop);
             }
         }
     }

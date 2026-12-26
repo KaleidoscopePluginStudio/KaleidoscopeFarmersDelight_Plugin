@@ -118,7 +118,7 @@ public final class FdCropBehaviors {
 
         @Override
         public InteractionResult useOnBlock(UseOnContext context, ImmutableBlockState state) {
-            if (context.getPlayer() == null) return InteractionResult.PASS;
+            if (context.getPlayer() == null || context.getHand() != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
             if (CropLoot.isRangeTool(context.getItem())) return InteractionResult.PASS;
             if (this.age == null) return InteractionResult.PASS;
             if (state.get(this.age) < this.maxAge) {
@@ -134,12 +134,14 @@ public final class FdCropBehaviors {
                     || !BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.BREAK, loc)) {
                 return InteractionResult.FAIL;
             }
+            if (!CraftEngineBlocks.place(loc, state.with(this.age, this.resetAge), false)) {
+                return InteractionResult.FAIL;
+            }
             int count = 1 + ThreadLocalRandom.current().nextInt(2);
             ItemStack drop = Items.create(this.produceId, count);
             if (drop != null && !drop.isEmpty()) {
                 world.dropItemNaturally(loc.clone().add(0.5, 0.3, 0.5), drop);
             }
-            CraftEngineBlocks.place(loc, state.with(this.age, this.resetAge), false);
             world.playSound(loc.clone().add(0.5, 0.3, 0.5), Sound.BLOCK_CROP_BREAK, SoundCategory.BLOCKS, 1.0f, 1.0f);
             return InteractionResult.SUCCESS_AND_CANCEL;
         }
@@ -274,6 +276,9 @@ public final class FdCropBehaviors {
                     || !BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.BREAK, loc)) {
                 return InteractionResult.FAIL;
             }
+            if (!CraftEngineBlocks.place(loc, state.with(this.age, 0), false)) {
+                return InteractionResult.FAIL;
+            }
             int qty = 1 + ThreadLocalRandom.current().nextInt(2);
             ItemStack tomato = Items.create(FarmersDelightIds.NAMESPACE + ":tomato", qty);
             if (tomato != null) world.dropItemNaturally(loc.clone().add(0.5, 0.4, 0.5), tomato);
@@ -281,7 +286,6 @@ public final class FdCropBehaviors {
                 ItemStack rotten = Items.create(FarmersDelightIds.ROTTEN_TOMATO, 1);
                 if (rotten != null) world.dropItemNaturally(loc.clone().add(0.5, 0.4, 0.5), rotten);
             }
-            CraftEngineBlocks.place(loc, state.with(this.age, 0), false);
             world.playSound(loc.clone().add(0.5, 0.4, 0.5), "kaleidoscope_farmersdelight:block.tomato_bush.pick_tomatoes", SoundCategory.BLOCKS, 1.0f, 1.0f);
             return InteractionResult.SUCCESS_AND_CANCEL;
         }
@@ -310,7 +314,55 @@ public final class FdCropBehaviors {
             advance(new Location(world, pos.x(), pos.y(), pos.z()), state);
         }
 
-        @Override public boolean isValidBonemealTarget(Object block, Object[] args) { return true; }
+        private boolean supported(Object level, Object pos) {
+            Object below = BlockGetterProxy.INSTANCE.getBlockState(level, LocationUtils.below(pos));
+            var custom = BlockStateUtils.getNullableCustomBlockState(below);
+            String id = custom == null || custom.isEmpty() ? BlockStateUtils.getBlockOwnerIdFromState(below).asString()
+                    : custom.owner().value().id().asString();
+            return FarmersDelightIds.RICH_SOIL.equals(id) || FarmersDelightIds.RICH_SOIL_FARMLAND.equals(id)
+                    || "minecraft:dirt".equals(id) || "minecraft:coarse_dirt".equals(id)
+                    || "minecraft:grass_block".equals(id) || "minecraft:podzol".equals(id)
+                    || "minecraft:mud".equals(id) || "minecraft:clay".equals(id)
+                    || "minecraft:sand".equals(id) || "minecraft:red_sand".equals(id)
+                    || "minecraft:gravel".equals(id) || "minecraft:farmland".equals(id);
+        }
+
+        @Override public boolean canSurvive(Object block, Object[] args) { return supported(args[1], args[2]); }
+
+        @Override
+        public Object updateShape(Object block, Object[] args) {
+            Direction dir = DirectionUtils.fromNMSDirection(args[updateShape$direction]);
+            if (dir == Direction.DOWN && !supported(args[updateShape$level], args[updateShape$blockPos])) {
+                return BlocksProxy.AIR$defaultState;
+            }
+            if (dir == Direction.UP) {
+                ImmutableBlockState state = BlockStateUtils.getNullableCustomBlockState(args[0]);
+                if (state != null && !state.isEmpty()) {
+                    var sup = state.<Boolean>getProperty("supporting");
+                    if (sup != null && Boolean.TRUE.equals(state.get(sup))) {
+                        var above = BlockStateUtils.getNullableCustomBlockState(args[updateShape$neighborState]);
+                        boolean stillPanicles = above != null && !above.isEmpty()
+                                && FarmersDelightIds.RICE_PANICLES.equals(above.owner().value().id().asString());
+                        if (!stillPanicles) {
+                            return state.with(sup, Boolean.FALSE).customBlockState().minecraftState();
+                        }
+                    }
+                }
+            }
+            return args[0];
+        }
+
+        @Override
+        public boolean isValidBonemealTarget(Object block, Object[] args) {
+            ImmutableBlockState state = BlockStateUtils.getNullableCustomBlockState(args[2]);
+            if (state == null || this.age == null || !supported(args[0], args[1])) return false;
+            if (state.get(this.age) < 3) return true;
+            var pos = LocationUtils.fromBlockPos(args[1]);
+            World world = LevelProxy.INSTANCE.getWorld(args[0]);
+            if (!world.isChunkLoaded(pos.x() >> 4, pos.z() >> 4)
+                    || !Bukkit.isOwnedByCurrentRegion(world, pos.x() >> 4, pos.z() >> 4)) return false;
+            return world.getBlockAt(pos.x(), pos.y() + 1, pos.z()).getType().isAir();
+        }
         @Override public boolean isBonemealSuccess(Object block, Object[] args) { return true; }
 
         @Override

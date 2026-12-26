@@ -5,6 +5,7 @@ import ict.minesunshineone.farmersdelight.plugin.KaleidoscopeFarmersDelightPlugi
 import java.util.ArrayList;
 import java.util.List;
 import net.kaleidoscope.lib.item.Items;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Villager;
@@ -13,6 +14,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.VillagerAcquireTradeEvent;
+import org.bukkit.event.entity.VillagerCareerChangeEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MerchantRecipe;
@@ -31,12 +33,20 @@ public final class FarmerTradeListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onInteractMerchant(PlayerInteractEntityEvent event) {
         if (!this.plugin.features().enabled("villager-trades")) return;
+        if (!Bukkit.isOwnedByCurrentRegion(event.getRightClicked())) return;
         if (event.getRightClicked() instanceof Villager villager && villager.getProfession() == Villager.Profession.FARMER) {
             if (villager.getPersistentDataContainer().has(this.seededKey, PersistentDataType.BYTE)) return;
             injectFarmerTrades(villager);
         } else if (event.getRightClicked() instanceof WanderingTrader trader) {
             if (trader.getPersistentDataContainer().has(this.seededKey, PersistentDataType.BYTE)) return;
             injectTraderTrades(trader);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onCareerChange(VillagerCareerChangeEvent event) {
+        if (event.getProfession() != Villager.Profession.FARMER) {
+            event.getEntity().getPersistentDataContainer().remove(this.seededKey);
         }
     }
 

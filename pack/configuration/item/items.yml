@@ -1717,6 +1717,8 @@ items:
           - minecraft:compostable
     model: kaleidoscope_farmersdelight:item/kelp_roll_slice
   kaleidoscope_farmersdelight:cooked_rice:
+    settings:
+      craft_remainder: minecraft:bowl
     material: minecraft:apple
     data:
       item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cooked_rice>'
@@ -2228,6 +2230,8 @@ items:
         id: minecraft:bowl
     model: kaleidoscope_farmersdelight:item/dog_food
   kaleidoscope_farmersdelight:milk_bottle:
+    settings:
+      craft_remainder: minecraft:glass_bottle
     material: minecraft:paper
     data:
       item_name: '<!i><lang:item.kaleidoscope_farmersdelight.milk_bottle>'

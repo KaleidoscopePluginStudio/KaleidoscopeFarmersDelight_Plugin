@@ -23,6 +23,7 @@ import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -64,31 +65,44 @@ public final class PieBehavior extends BukkitBlockBehavior {
         ItemStack held = player.getInventory().getItemInMainHand();
 
         if (FarmersDelightIds.isAnyKnife(held)) {
+            if (!BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.BREAK, loc)) {
+                return InteractionResult.FAIL;
+            }
+            if (!advanceBite(loc, state, bitesProp, bites)) {
+                return InteractionResult.FAIL;
+            }
             ItemStack slice = Items.create(this.sliceItemId, 1);
             if (slice != null && !slice.isEmpty()) {
                 world.dropItem(loc.clone().add(0.5, 0.3, 0.5), slice);
             }
+            if (player.getGameMode() != GameMode.CREATIVE) {
+                player.damageItemStack(EquipmentSlot.HAND, 1);
+            }
             world.playSound(loc.clone().add(0.5, 0.3, 0.5), Sound.BLOCK_WOOL_BREAK, SoundCategory.BLOCKS, 0.8f, 0.8f);
-            advanceBite(loc, state, bitesProp, bites);
             return InteractionResult.SUCCESS_AND_CANCEL;
         }
 
         if (player.getFoodLevel() >= 20 && player.getGameMode() != GameMode.CREATIVE) {
             return InteractionResult.PASS;
         }
+        if (bites >= 3 && !BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.BREAK, loc)) {
+            return InteractionResult.FAIL;
+        }
+        if (!advanceBite(loc, state, bitesProp, bites)) {
+            return InteractionResult.FAIL;
+        }
         player.setFoodLevel(Math.min(20, player.getFoodLevel() + 3));
         player.setSaturation(Math.min(player.getFoodLevel(), player.getSaturation() + 1.8f));
         player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 600, 0, false, false));
         world.playSound(loc.clone().add(0.5, 0.3, 0.5), Sound.ENTITY_GENERIC_EAT, SoundCategory.PLAYERS, 0.8f, 1.0f);
-        advanceBite(loc, state, bitesProp, bites);
         return InteractionResult.SUCCESS_AND_CANCEL;
     }
 
-    private static void advanceBite(Location loc, ImmutableBlockState state, IntegerProperty bitesProp, int bites) {
+    private static boolean advanceBite(Location loc, ImmutableBlockState state, IntegerProperty bitesProp, int bites) {
         if (bites < 3) {
-            CraftEngineBlocks.place(loc, state.with(bitesProp, bites + 1), false);
-        } else {
-            loc.getBlock().setType(Material.AIR, true);
+            return CraftEngineBlocks.place(loc, state.with(bitesProp, bites + 1), false);
         }
+        loc.getBlock().setType(Material.AIR, true);
+        return true;
     }
 }

@@ -264,12 +264,49 @@ blocks:
     loot:
       pools:
         - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '0'
+          entries:
+            - type: item
+              item: minecraft:brown_mushroom
+              functions:
+                - type: set_count
+                  count: 1
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '1'
           entries:
             - type: item
               item: minecraft:brown_mushroom
               functions:
                 - type: set_count
                   count: 2
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '2'
+          entries:
+            - type: item
+              item: minecraft:brown_mushroom
+              functions:
+                - type: set_count
+                  count: 3
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '3'
+          entries:
+            - type: item
+              item: minecraft:brown_mushroom
+              functions:
+                - type: set_count
+                  count: 4
   kaleidoscope_farmersdelight:red_mushroom_colony:
     settings:
       hardness: 0.0
@@ -336,9 +373,46 @@ blocks:
     loot:
       pools:
         - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '0'
+          entries:
+            - type: item
+              item: minecraft:red_mushroom
+              functions:
+                - type: set_count
+                  count: 1
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '1'
           entries:
             - type: item
               item: minecraft:red_mushroom
               functions:
                 - type: set_count
                   count: 2
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '2'
+          entries:
+            - type: item
+              item: minecraft:red_mushroom
+              functions:
+                - type: set_count
+                  count: 3
+        - rolls: 1
+          conditions:
+            - type: match_block_property
+              properties:
+                age: '3'
+          entries:
+            - type: item
+              item: minecraft:red_mushroom
+              functions:
+                - type: set_count
+                  count: 4

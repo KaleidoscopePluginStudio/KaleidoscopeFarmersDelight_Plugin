@@ -331,8 +331,11 @@ blocks:
               item: kaleidoscope_farmersdelight:straw_bale
   kaleidoscope_farmersdelight:rope:
     settings:
+      tags:
+        - minecraft:climbable
       hardness: 0.2
       resistance: 0.2
+      push_reaction: popped
       item: kaleidoscope_farmersdelight:rope
       can_occlude: false
       is_suffocating: false
@@ -358,225 +361,225 @@ blocks:
       appearances:
         'links=0,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_0
         'links=1,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_1
         'links=2,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_2
         'links=3,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_3
         'links=4,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_4
         'links=5,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_5
         'links=6,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_6
         'links=7,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_7
         'links=8,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_8
         'links=9,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_9
         'links=10,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_10
         'links=11,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_11
         'links=12,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_12
         'links=13,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_13
         'links=14,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_14
         'links=15,tied_to_bell=false':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_15
         'links=0,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_16
         'links=1,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_17
         'links=2,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_18
         'links=3,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_19
         'links=4,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_20
         'links=5,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_21
         'links=6,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_22
         'links=7,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_23
         'links=8,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_24
         'links=9,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_25
         'links=10,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_26
         'links=11,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_27
         'links=12,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_28
         'links=13,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_29
         'links=14,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_30
         'links=15,tied_to_bell=true':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/rope/links_31
@@ -1107,6 +1110,7 @@ blocks:
     settings:
       hardness: 0.3
       resistance: 0.3
+      push_reaction: immoveable
       item: kaleidoscope_farmersdelight:full_tatami_mat
       can_occlude: false
       is_suffocating: false
@@ -1217,6 +1221,9 @@ blocks:
         - rolls: 1
           conditions:
             - type: survives_explosion
+            - type: match_block_property
+              properties:
+                part: foot
           entries:
             - type: item
               item: kaleidoscope_farmersdelight:full_tatami_mat

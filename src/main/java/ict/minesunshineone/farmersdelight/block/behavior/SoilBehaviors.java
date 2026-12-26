@@ -75,11 +75,19 @@ public final class SoilBehaviors {
             }
             boolean hasWater = false;
             int accelerators = 0;
+            int cx = pos.x(), cy = pos.y(), cz = pos.z();
             for (int dx = -1; dx <= 1; dx++) {
-                for (int dy = -1; dy <= 1; dy++) {
-                    for (int dz = -1; dz <= 1; dz++) {
+                int bx = cx + dx;
+                for (int dz = -1; dz <= 1; dz++) {
+                    int bz = cz + dz;
+                    if (!world.isChunkLoaded(bx >> 4, bz >> 4) || !Bukkit.isOwnedByCurrentRegion(world, bx >> 4, bz >> 4)) {
+                        continue;
+                    }
+                    for (int dy = -1; dy <= 1; dy++) {
                         if (dx == 0 && dy == 0 && dz == 0) continue;
-                        Block near = self.getRelative(dx, dy, dz);
+                        int by = cy + dy;
+                        if (by < world.getMinHeight() || by >= world.getMaxHeight()) continue;
+                        Block near = world.getBlockAt(bx, by, bz);
                         Material mat = near.getType();
                         if (mat == Material.WATER || (near.getBlockData() instanceof Waterlogged wl && wl.isWaterlogged())) {
                             hasWater = true;
@@ -229,19 +237,30 @@ public final class SoilBehaviors {
             if (ThreadLocalRandom.current().nextDouble() >= bonusChance) return;
 
             Block above = self.getRelative(0, 1, 0);
-            if (above.getBlockData() instanceof Ageable ageable && ageable.getAge() < ageable.getMaximumAge()) {
+            Material aboveMat = above.getType();
+            if ((Tag.CROPS.isTagged(aboveMat) || aboveMat == Material.SWEET_BERRY_BUSH
+                    || aboveMat == Material.NETHER_WART || aboveMat == Material.MELON_STEM
+                    || aboveMat == Material.PUMPKIN_STEM)
+                    && above.getBlockData() instanceof Ageable ageable && ageable.getAge() < ageable.getMaximumAge()) {
+                org.bukkit.block.BlockState nextState = above.getState();
                 ageable.setAge(ageable.getAge() + 1);
-                above.setBlockData(ageable, true);
-                world.spawnParticle(Particle.HAPPY_VILLAGER, above.getLocation().add(0.5, 0.4, 0.5), 2, 0.2, 0.15, 0.2, 0);
+                nextState.setBlockData(ageable);
+                org.bukkit.event.block.BlockGrowEvent growEvent = new org.bukkit.event.block.BlockGrowEvent(above, nextState);
+                Bukkit.getPluginManager().callEvent(growEvent);
+                if (!growEvent.isCancelled()) {
+                    nextState.update(true, true);
+                    world.spawnParticle(Particle.HAPPY_VILLAGER, above.getLocation().add(0.5, 0.4, 0.5), 2, 0.2, 0.15, 0.2, 0);
+                }
                 return;
             }
             ImmutableBlockState aboveCe = CraftEngineBlocks.getCustomBlockState(above);
-            if (aboveCe != null && !aboveCe.isEmpty()) {
+            if (aboveCe != null && !aboveCe.isEmpty() && aboveCe.behavior() instanceof BonemealableBlock) {
                 var ageProp = aboveCe.<Integer>getProperty("age");
                 if (ageProp instanceof IntegerProperty intProp) {
                     int age = aboveCe.get(intProp);
                     if (age < intProp.max) {
-                        CraftEngineBlocks.place(above.getLocation(), aboveCe.with(intProp, age + 1), false);
+                        BlockGrowCompat.handleBlockGrowEvent(args[1], LocationUtils.toBlockPos(above.getX(), above.getY(), above.getZ()),
+                                aboveCe.with(intProp, age + 1).customBlockState().minecraftState(), UpdateFlags.UPDATE_CLIENTS);
                         world.spawnParticle(Particle.HAPPY_VILLAGER, above.getLocation().add(0.5, 0.4, 0.5), 2, 0.2, 0.15, 0.2, 0);
                     }
                 }
@@ -330,6 +349,9 @@ public final class SoilBehaviors {
                 return InteractionResult.PASS;
             }
             Player player = (Player) context.getPlayer().platformPlayer();
+            if (player.getGameMode() == GameMode.SPECTATOR) {
+                return InteractionResult.FAIL;
+            }
             ItemStack held = player.getInventory().getItemInMainHand();
             if (held.getType() != Material.SHEARS || this.age == null) {
                 return InteractionResult.PASS;
@@ -342,13 +364,15 @@ public final class SoilBehaviors {
                 return InteractionResult.FAIL;
             }
             int cur = state.get(this.age);
-            world.dropItem(loc.clone().add(0.5, 0.4, 0.5), new ItemStack(this.mushroomType, 1));
-            world.playSound(loc.clone().add(0.5, 0.4, 0.5), Sound.ENTITY_MOOSHROOM_SHEAR, SoundCategory.BLOCKS, 1.0f, 1.0f);
             if (cur > 0) {
-                CraftEngineBlocks.place(loc, state.with(this.age, cur - 1), false);
+                if (!CraftEngineBlocks.place(loc, state.with(this.age, cur - 1), false)) {
+                    return InteractionResult.FAIL;
+                }
             } else {
                 loc.getBlock().setType(Material.AIR, true);
             }
+            world.dropItem(loc.clone().add(0.5, 0.4, 0.5), new ItemStack(this.mushroomType, 1));
+            world.playSound(loc.clone().add(0.5, 0.4, 0.5), Sound.ENTITY_MOOSHROOM_SHEAR, SoundCategory.BLOCKS, 1.0f, 1.0f);
             if (player.getGameMode() != GameMode.CREATIVE) {
                 player.damageItemStack(EquipmentSlot.HAND, 1);
             }

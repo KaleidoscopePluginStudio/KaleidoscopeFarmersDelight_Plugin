@@ -365,18 +365,38 @@ public final class BuildingBehaviors {
             }
         }
 
+        @Override
+        public Object updateShape(Object block, Object[] args) {
+            var state = BlockStateUtils.getNullableCustomBlockState(args[0]);
+            if (state == null || state.isEmpty()) return args[0];
+            var facing = state.<Direction>getProperty("facing");
+            var part = state.<String>getProperty("part");
+            Direction dir = state.get(facing);
+            Direction towardPartner = "foot".equals(state.get(part)) ? dir : dir.opposite();
+            if (DirectionUtils.fromNMSDirection(args[updateShape$direction]) != towardPartner) {
+                return args[0];
+            }
+            var other = BlockStateUtils.getNullableCustomBlockState(args[updateShape$neighborState]);
+            if (other != null && !other.isEmpty() && other.owner().value().id().equals(blockDefinition.id())
+                    && other.get(facing) == dir && !state.get(part).equals(other.get(part))) {
+                return args[0];
+            }
+            return BlocksProxy.AIR$defaultState;
+        }
+
         // Run only once the original removal has actually committed, not during cancellable break events.
         @Override public void affectNeighborsAfterRemoval(Object block, Object[] args) {
             var state = BlockStateUtils.getNullableCustomBlockState(args[0]);
             if (state == null || state.isEmpty()) return;
             var facing = state.<Direction>getProperty("facing");
             var part = state.<String>getProperty("part");
+            if (!"foot".equals(state.get(part))) return;
             Direction dir = state.get(facing);
-            BlockPos pos = LocationUtils.fromBlockPos(args[2]).relative("foot".equals(state.get(part)) ? dir : dir.opposite());
+            BlockPos pos = LocationUtils.fromBlockPos(args[2]).relative(dir);
             Object at = LocationUtils.toBlockPos(pos);
             var other = BlockStateUtils.getNullableCustomBlockState(BlockGetterProxy.INSTANCE.getBlockState(args[1], at));
             if (other != null && !other.isEmpty() && other.owner().value().id().equals(blockDefinition.id())
-                    && other.get(facing) == dir && !state.get(part).equals(other.get(part))) {
+                    && other.get(facing) == dir && "head".equals(other.get(part))) {
                 LevelWriterProxy.INSTANCE.setBlock(args[1], at, BlocksProxy.AIR$defaultState,
                         UpdateFlags.UPDATE_ALL | UpdateFlags.UPDATE_SUPPRESS_DROPS);
             }
@@ -392,7 +412,7 @@ public final class BuildingBehaviors {
         }
     }
 
-    /** Handles Safety Net fall bounce, Straw/Rice Bale fall reduction, Rope climbing, Tatami partner break, and Lit Stove heat damage. */
+    /** Handles Safety Net fall bounce, Straw/Rice Bale fall reduction, Tatami partner break, and Lit Stove heat damage. */
     public static final class WorldMechanicsListener implements Listener {
         @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
         public void onFallDamage(EntityDamageEvent event) {
@@ -424,24 +444,12 @@ public final class BuildingBehaviors {
             Player player = event.getPlayer();
             if (!Bukkit.isOwnedByCurrentRegion(player) || player.getGameMode() == GameMode.SPECTATOR) return;
 
-            // Rope gentle climbing assistance when holding jump / looking up inside rope block
+            // Lit Stove step damage (like vanilla Campfire). Rope uses native climbable physics.
+            if (player.getGameMode() == GameMode.CREATIVE || player.isSneaking()) return;
             Location to = event.getTo();
             if (!Bukkit.isOwnedByCurrentRegion(to) || !to.isChunkLoaded()) return;
-            Block at = to.getBlock();
-            ImmutableBlockState atCe = CraftEngineBlocks.getCustomBlockState(at);
-            if (atCe != null && !atCe.isEmpty() && FarmersDelightIds.ROPE.equals(atCe.owner().value().id().asString())) {
-                player.setFallDistance(0f);
-                if (!player.isSneaking() && to.getPitch() < -25f) {
-                    Vector vel = player.getVelocity();
-                    if (vel.getY() < 0.18) player.setVelocity(new Vector(vel.getX() * 0.8, 0.18, vel.getZ() * 0.8));
-                }
-            }
-
-            // Lit Stove step damage (like vanilla Campfire)
-            if (player.getGameMode() == GameMode.CREATIVE || player.isSneaking()) return;
-            // At most one extra CE lookup; for most vertical offsets both probes are in the same cell.
-            ImmutableBlockState belowCe = Location.locToBlock(to.getY() - 0.2) == at.getY()
-                    ? atCe : CraftEngineBlocks.getCustomBlockState(at.getRelative(BlockFace.DOWN));
+            ImmutableBlockState belowCe = CraftEngineBlocks.getCustomBlockState(
+                    to.getWorld().getBlockAt(to.getBlockX(), Location.locToBlock(to.getY() - 0.2), to.getBlockZ()));
             if (belowCe != null && !belowCe.isEmpty() && FarmersDelightIds.STOVE.equals(belowCe.owner().value().id().asString())) {
                 var lit = belowCe.<Boolean>getProperty("lit");
                 if (lit != null && Boolean.TRUE.equals(belowCe.get(lit)) && !player.hasPotionEffect(PotionEffectType.FIRE_RESISTANCE)) {
@@ -472,6 +480,29 @@ public final class BuildingBehaviors {
                 if (!BukkitCraftEngine.instance().antiGriefProvider().test(event.getPlayer(), Flag.BREAK, partner.getLocation())) {
                     event.setCancelled(true);
                 }
+            }
+        }
+
+        @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+        public void onBreakCommitted(BlockBreakEvent event) {
+            if (event.isDropItems() && event.getPlayer().getGameMode() != GameMode.CREATIVE) return;
+            Block block = event.getBlock();
+            ImmutableBlockState ce = CraftEngineBlocks.getCustomBlockState(block);
+            if (ce == null || ce.isEmpty()) return;
+            if (!FarmersDelightIds.FULL_TATAMI_MAT.equals(ce.owner().value().id().asString())) return;
+            var facingProp = ce.<Direction>getProperty("facing");
+            var partProp = ce.<String>getProperty("part");
+            if (facingProp == null || partProp == null || !"head".equals(ce.get(partProp))) return;
+            BlockFace face = FullTatamiMatBehavior.toBlockFace(ce.get(facingProp));
+            Block foot = block.getRelative(face.getOppositeFace());
+            if (!Bukkit.isOwnedByCurrentRegion(foot.getLocation()) || !foot.getWorld().isChunkLoaded(foot.getX() >> 4, foot.getZ() >> 4)) {
+                return;
+            }
+            ImmutableBlockState footCe = CraftEngineBlocks.getCustomBlockState(foot);
+            if (footCe != null && !footCe.isEmpty()
+                    && FarmersDelightIds.FULL_TATAMI_MAT.equals(id(footCe))
+                    && ce.get(facingProp) == footCe.get(facingProp) && "foot".equals(footCe.get(partProp))) {
+                CraftEngineBlocks.remove(foot, event.getPlayer(), false, false, false);
             }
         }
     }

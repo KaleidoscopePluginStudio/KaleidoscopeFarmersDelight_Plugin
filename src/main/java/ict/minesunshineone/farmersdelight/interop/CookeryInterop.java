@@ -83,6 +83,10 @@ public final class CookeryInterop implements AutoCloseable {
                 Key.of("kaleidoscopecookery:kitchen_knife"),
                 FarmersDelightIds.KNIVES.stream().map(id -> "craftengine:" + id).toList()
         );
+        KaleidoscopeCookeryAPI.itemTags().add(
+                Key.of("c:foods/cooked_rice"),
+                List.of("craftengine:" + FarmersDelightIds.NAMESPACE + ":cooked_rice")
+        );
 
         // 2. Register FD -> Cookery ingredient aliases via CookeryExtensionRegistry
         CookeryExtensionRegistry ext = CookeryExtensionRegistry.instance();

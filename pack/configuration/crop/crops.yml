@@ -416,6 +416,8 @@ blocks:
             - type: kaleidoscopecookery:crop_drops
   kaleidoscope_farmersdelight:tomatoes_on_rope:
     settings:
+      tags:
+        - minecraft:climbable
       item: kaleidoscope_farmersdelight:tomato_seeds
       hardness: 0
       resistance: 0
@@ -447,29 +449,29 @@ blocks:
       appearances:
         '0':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/0
         '1':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/1
         '2':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/2
         '3':
           auto_state:
-            type: sugar_cane
-            id: kaleidoscope/hidden_plant_dry
+            type: weeping_vines
+            id: kaleidoscope/hidden_weeping_vine
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/3
@@ -487,9 +489,7 @@ blocks:
         - rolls: 1
           entries:
             - type: item
-              item: kaleidoscope_farmersdelight:tomato_seeds
-          functions:
-            - type: kaleidoscopecookery:crop_drops
+              item: kaleidoscope_farmersdelight:rope
         - rolls: 1
           conditions:
             - type: match_block_property
@@ -711,12 +711,6 @@ blocks:
           appearance: '3'
     loot:
       pools:
-        - rolls: 1
-          entries:
-            - type: item
-              item: kaleidoscope_farmersdelight:rice
-          functions:
-            - type: kaleidoscopecookery:crop_drops
         - rolls: 1
           conditions:
             - type: match_block_property

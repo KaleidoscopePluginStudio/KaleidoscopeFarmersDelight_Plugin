@@ -191,9 +191,11 @@ public final class CuttingBoardController extends BlockEntityController {
         if (this.removed) return;
         this.removed = true;
         this.display.deactivate();
-        if (this.blockEntity.world != null && !this.stored.isEmpty() && GameRuleCompat.blockDrops(world())) {
-            world().dropItem(location().add(0.5, 0.25, 0.5), this.stored);
-            this.stored = ItemStack.empty();
+        ItemStack drop = this.stored;
+        this.stored = ItemStack.empty();
+        this.itemCarved = false;
+        if (this.blockEntity.world != null && !drop.isEmpty() && GameRuleCompat.blockDrops(world())) {
+            world().dropItem(location().add(0.5, 0.25, 0.5), drop);
         }
     }
 

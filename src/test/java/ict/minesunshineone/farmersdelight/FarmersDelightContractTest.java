@@ -99,6 +99,30 @@ final class FarmersDelightContractTest {
     }
 
     @Test
+    void ropeAndVineCoveredRopeAreClimbableOnBothSides() throws Exception {
+        var building = new YamlConfiguration();
+        building.load(Path.of("pack/configuration/block/storage_and_building.yml").toFile());
+        var crops = new YamlConfiguration();
+        crops.load(Path.of("pack/configuration/crop/crops.yml").toFile());
+        for (String id : List.of(FarmersDelightIds.ROPE, FarmersDelightIds.TOMATOES_ON_ROPE)) {
+            boolean bare = id.equals(FarmersDelightIds.ROPE);
+            var block = (bare ? building : crops).getConfigurationSection("blocks." + id);
+            assertNotNull(block, id);
+            assertTrue(block.getStringList("settings.tags").contains("minecraft:climbable"), id);
+            var appearances = block.getConfigurationSection("states.appearances");
+            assertNotNull(appearances, id);
+            assertEquals(bare ? 32 : 4, appearances.getKeys(false).size());
+            for (String key : appearances.getKeys(false)) {
+                assertEquals("weeping_vines", appearances.getString(key + ".auto_state.type"), key);
+                assertEquals("kaleidoscope/hidden_weeping_vine", appearances.getString(key + ".auto_state.id"), key);
+                assertTrue(appearances.getBoolean(key + ".transparent"), key);
+            }
+        }
+        assertFalse(building.getStringList("blocks." + FarmersDelightIds.ROPE_FENCE + ".settings.tags").contains("minecraft:climbable"));
+        assertFalse(crops.getStringList("blocks." + FarmersDelightIds.TOMATOES + ".settings.tags").contains("minecraft:climbable"));
+    }
+
+    @Test
     void connectedPartsAndGateModelsCoverEveryState() throws Exception {
         var data = new YamlConfiguration();
         data.load(Path.of("pack/configuration/block/storage_and_building.yml").toFile());
@@ -151,7 +175,7 @@ final class FarmersDelightContractTest {
             }
         }
         String pool = blocks + "full_tatami_mat.loot.pools";
-        assertFalse(data.getMapList(pool).getFirst().toString().contains("part=foot"));
+        assertTrue(data.getMapList(pool).getFirst().toString().contains("part=foot"));
     }
 
     @Test

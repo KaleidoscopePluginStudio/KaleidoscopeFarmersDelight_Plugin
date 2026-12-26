@@ -26,6 +26,7 @@ import org.bukkit.SoundCategory;
 import org.bukkit.Tag;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
 /** CraftEngine behavior for Farmer's Delight Stove: lit/extinguish toggle and 6-slot stovetop cooking. */
@@ -76,10 +77,16 @@ public final class StoveBehavior extends BukkitBlockBehavior implements EntityBl
         // Ignite unlit stove
         if (!lit && (held.getType() == Material.FLINT_AND_STEEL || held.getType() == Material.FIRE_CHARGE)) {
             if (litProp != null) {
-                CraftEngineBlocks.place(loc, state.with(litProp, Boolean.TRUE), false);
+                if (!CraftEngineBlocks.place(loc, state.with(litProp, Boolean.TRUE), false)) {
+                    return InteractionResult.FAIL;
+                }
                 world.playSound(loc.clone().add(0.5, 0.5, 0.5), Sound.ITEM_FLINTANDSTEEL_USE, SoundCategory.BLOCKS, 1.0f, 1.0f);
-                if (player.getGameMode() != GameMode.CREATIVE && held.getType() == Material.FIRE_CHARGE) {
-                    held.setAmount(held.getAmount() - 1);
+                if (player.getGameMode() != GameMode.CREATIVE) {
+                    if (held.getType() == Material.FIRE_CHARGE) {
+                        held.setAmount(held.getAmount() - 1);
+                    } else {
+                        player.damageItemStack(EquipmentSlot.HAND, 1);
+                    }
                 }
                 return InteractionResult.SUCCESS_AND_CANCEL;
             }
@@ -87,8 +94,23 @@ public final class StoveBehavior extends BukkitBlockBehavior implements EntityBl
         // Extinguish lit stove with shovel or water bucket
         if (lit && (Tag.ITEMS_SHOVELS.isTagged(held.getType()) || held.getType() == Material.WATER_BUCKET)) {
             if (litProp != null) {
-                CraftEngineBlocks.place(loc, state.with(litProp, Boolean.FALSE), false);
+                if (!CraftEngineBlocks.place(loc, state.with(litProp, Boolean.FALSE), false)) {
+                    return InteractionResult.FAIL;
+                }
                 world.playSound(loc.clone().add(0.5, 0.5, 0.5), Sound.BLOCK_FIRE_EXTINGUISH, SoundCategory.BLOCKS, 0.8f, 1.0f);
+                if (player.getGameMode() != GameMode.CREATIVE) {
+                    if (held.getType() == Material.WATER_BUCKET) {
+                        if (held.getAmount() <= 1) {
+                            player.getInventory().setItemInMainHand(new ItemStack(Material.BUCKET));
+                        } else {
+                            held.setAmount(held.getAmount() - 1);
+                            player.getInventory().addItem(new ItemStack(Material.BUCKET)).values()
+                                    .forEach(left -> world.dropItemNaturally(player.getLocation(), left));
+                        }
+                    } else {
+                        player.damageItemStack(EquipmentSlot.HAND, 1);
+                    }
+                }
                 return InteractionResult.SUCCESS_AND_CANCEL;
             }
         }
