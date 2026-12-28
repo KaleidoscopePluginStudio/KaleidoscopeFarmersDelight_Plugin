@@ -1,857 +1,1427 @@
 items:
   show:kaleidoscope_farmersdelight/stove/off:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.stove>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/stove
   show:kaleidoscope_farmersdelight/stove/on:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.stove>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/stove_on
   show:kaleidoscope_farmersdelight/cooking_pot/none:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cooking_pot>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cooking_pot
   show:kaleidoscope_farmersdelight/cooking_pot/tray:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cooking_pot>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cooking_pot_tray
   show:kaleidoscope_farmersdelight/cooking_pot/handle:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cooking_pot>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cooking_pot_handle
   show:kaleidoscope_farmersdelight/skillet/base:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.skillet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/skillet
   show:kaleidoscope_farmersdelight/skillet/tray:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.skillet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/skillet_tray
   show:kaleidoscope_farmersdelight/cutting_board:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cutting_board>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cutting_board
   show:kaleidoscope_farmersdelight/wooden_basket:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.wooden_basket>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/wooden_basket
   show:kaleidoscope_farmersdelight/bamboo_basket:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.bamboo_basket>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/bamboo_basket
   show:kaleidoscope_farmersdelight/cabinet/oak_closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.oak_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/oak_cabinet
   show:kaleidoscope_farmersdelight/cabinet/oak_open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.oak_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/oak_cabinet_open
   show:kaleidoscope_farmersdelight/cabinet/spruce_closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.spruce_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/spruce_cabinet
   show:kaleidoscope_farmersdelight/cabinet/spruce_open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.spruce_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/spruce_cabinet_open
   show:kaleidoscope_farmersdelight/cabinet/birch_closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.birch_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/birch_cabinet
   show:kaleidoscope_farmersdelight/cabinet/birch_open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.birch_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/birch_cabinet_open
   show:kaleidoscope_farmersdelight/cabinet/jungle_closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.jungle_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/jungle_cabinet
   show:kaleidoscope_farmersdelight/cabinet/jungle_open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.jungle_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/jungle_cabinet_open
   show:kaleidoscope_farmersdelight/cabinet/acacia_closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.acacia_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/acacia_cabinet
   show:kaleidoscope_farmersdelight/cabinet/acacia_open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.acacia_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/acacia_cabinet_open
   show:kaleidoscope_farmersdelight/cabinet/dark_oak_closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.dark_oak_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/dark_oak_cabinet
   show:kaleidoscope_farmersdelight/cabinet/dark_oak_open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.dark_oak_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/dark_oak_cabinet_open
   show:kaleidoscope_farmersdelight/cabinet/mangrove_closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.mangrove_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/mangrove_cabinet
   show:kaleidoscope_farmersdelight/cabinet/mangrove_open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.mangrove_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/mangrove_cabinet_open
   show:kaleidoscope_farmersdelight/cabinet/cherry_closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cherry_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cherry_cabinet
   show:kaleidoscope_farmersdelight/cabinet/cherry_open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cherry_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cherry_cabinet_open
   show:kaleidoscope_farmersdelight/cabinet/bamboo_closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.bamboo_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/bamboo_cabinet
   show:kaleidoscope_farmersdelight/cabinet/bamboo_open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.bamboo_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/bamboo_cabinet_open
   show:kaleidoscope_farmersdelight/cabinet/crimson_closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.crimson_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/crimson_cabinet
   show:kaleidoscope_farmersdelight/cabinet/crimson_open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.crimson_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/crimson_cabinet_open
   show:kaleidoscope_farmersdelight/cabinet/warped_closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.warped_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/warped_cabinet
   show:kaleidoscope_farmersdelight/cabinet/warped_open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.warped_cabinet>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/warped_cabinet_open
   show:kaleidoscope_farmersdelight/carrot_crate:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.carrot_crate>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/carrot_crate
   show:kaleidoscope_farmersdelight/potato_crate:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.potato_crate>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/potato_crate
   show:kaleidoscope_farmersdelight/beetroot_crate:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.beetroot_crate>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/beetroot_crate
   show:kaleidoscope_farmersdelight/cabbage_crate:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cabbage_crate>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cabbage_crate
   show:kaleidoscope_farmersdelight/tomato_crate:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.tomato_crate>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tomato_crate
   show:kaleidoscope_farmersdelight/onion_crate:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.onion_crate>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/onion_crate
   show:kaleidoscope_farmersdelight/rice_bag:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_bag>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_bag
   show:kaleidoscope_farmersdelight/rice_bale:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_bale>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_bale
   show:kaleidoscope_farmersdelight/straw_bale/y:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.straw_bale>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/straw_bale
   show:kaleidoscope_farmersdelight/straw_bale/h:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.straw_bale>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/straw_bale_horizontal
   show:kaleidoscope_farmersdelight/rope/post:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rope_post
   show:kaleidoscope_farmersdelight/rope/bell:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rope_bell_tie
   show:kaleidoscope_farmersdelight/safety_net:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.safety_net>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/safety_net
   show:kaleidoscope_farmersdelight/rope/links_0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_0
   show:kaleidoscope_farmersdelight/rope/links_1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_1
   show:kaleidoscope_farmersdelight/rope/links_2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_2
   show:kaleidoscope_farmersdelight/rope/links_3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_3
   show:kaleidoscope_farmersdelight/rope/links_4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_4
   show:kaleidoscope_farmersdelight/rope/links_5:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_5
   show:kaleidoscope_farmersdelight/rope/links_6:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_6
   show:kaleidoscope_farmersdelight/rope/links_7:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_7
   show:kaleidoscope_farmersdelight/rope/links_8:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_8
   show:kaleidoscope_farmersdelight/rope/links_9:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_9
   show:kaleidoscope_farmersdelight/rope/links_10:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_10
   show:kaleidoscope_farmersdelight/rope/links_11:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_11
   show:kaleidoscope_farmersdelight/rope/links_12:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_12
   show:kaleidoscope_farmersdelight/rope/links_13:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_13
   show:kaleidoscope_farmersdelight/rope/links_14:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_14
   show:kaleidoscope_farmersdelight/rope/links_15:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_15
   show:kaleidoscope_farmersdelight/rope/links_16:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_16
   show:kaleidoscope_farmersdelight/rope/links_17:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_17
   show:kaleidoscope_farmersdelight/rope/links_18:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_18
   show:kaleidoscope_farmersdelight/rope/links_19:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_19
   show:kaleidoscope_farmersdelight/rope/links_20:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_20
   show:kaleidoscope_farmersdelight/rope/links_21:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_21
   show:kaleidoscope_farmersdelight/rope/links_22:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_22
   show:kaleidoscope_farmersdelight/rope/links_23:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_23
   show:kaleidoscope_farmersdelight/rope/links_24:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_24
   show:kaleidoscope_farmersdelight/rope/links_25:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_25
   show:kaleidoscope_farmersdelight/rope/links_26:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_26
   show:kaleidoscope_farmersdelight/rope/links_27:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_27
   show:kaleidoscope_farmersdelight/rope/links_28:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_28
   show:kaleidoscope_farmersdelight/rope/links_29:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_29
   show:kaleidoscope_farmersdelight/rope/links_30:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_30
   show:kaleidoscope_farmersdelight/rope/links_31:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_31
   show:kaleidoscope_farmersdelight/rope_fence/links_0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_0
   show:kaleidoscope_farmersdelight/rope_fence/links_1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_1
   show:kaleidoscope_farmersdelight/rope_fence/links_2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_2
   show:kaleidoscope_farmersdelight/rope_fence/links_3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_3
   show:kaleidoscope_farmersdelight/rope_fence/links_4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_4
   show:kaleidoscope_farmersdelight/rope_fence/links_5:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_5
   show:kaleidoscope_farmersdelight/rope_fence/links_6:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_6
   show:kaleidoscope_farmersdelight/rope_fence/links_7:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_7
   show:kaleidoscope_farmersdelight/rope_fence/links_8:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_8
   show:kaleidoscope_farmersdelight/rope_fence/links_9:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_9
   show:kaleidoscope_farmersdelight/rope_fence/links_10:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_10
   show:kaleidoscope_farmersdelight/rope_fence/links_11:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_11
   show:kaleidoscope_farmersdelight/rope_fence/links_12:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_12
   show:kaleidoscope_farmersdelight/rope_fence/links_13:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_13
   show:kaleidoscope_farmersdelight/rope_fence/links_14:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_14
   show:kaleidoscope_farmersdelight/rope_fence/links_15:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/connected/rope_fence_15
   show:kaleidoscope_farmersdelight/rope_fence_gate/wall_closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence_gate>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rope_fence_gate_wall
   show:kaleidoscope_farmersdelight/rope_fence_gate/wall_open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence_gate>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rope_fence_gate_wall_open
   show:kaleidoscope_farmersdelight/rope_fence_gate/closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence_gate>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rope_fence_gate
   show:kaleidoscope_farmersdelight/rope_fence_gate/open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rope_fence_gate>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rope_fence_gate_open
   show:kaleidoscope_farmersdelight/canvas_rug:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.canvas_rug>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_rug
   show:kaleidoscope_farmersdelight/tatami:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.full_tatami_mat>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tatami_odd
   show:kaleidoscope_farmersdelight/tatami/foot:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.half_tatami_mat>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tatami_mat_foot
   show:kaleidoscope_farmersdelight/tatami/head:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.half_tatami_mat>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tatami_mat_head
   show:kaleidoscope_farmersdelight/tatami/half:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.half_tatami_mat>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tatami_mat_half
   show:kaleidoscope_farmersdelight/compost/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.organic_compost>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/organic_compost_stage0
   show:kaleidoscope_farmersdelight/compost/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.organic_compost>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/organic_compost_stage0
   show:kaleidoscope_farmersdelight/compost/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.organic_compost>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/organic_compost_stage1
   show:kaleidoscope_farmersdelight/compost/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.organic_compost>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/organic_compost_stage1
   show:kaleidoscope_farmersdelight/compost/4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.organic_compost>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/organic_compost_stage2
   show:kaleidoscope_farmersdelight/compost/5:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.organic_compost>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/organic_compost_stage2
   show:kaleidoscope_farmersdelight/compost/6:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.organic_compost>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/organic_compost_stage3
   show:kaleidoscope_farmersdelight/compost/7:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.organic_compost>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/organic_compost_stage3
   show:kaleidoscope_farmersdelight/rich_soil:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rich_soil>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rich_soil
   show:kaleidoscope_farmersdelight/rich_soil_farmland/dry:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rich_soil_farmland>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rich_soil_farmland
   show:kaleidoscope_farmersdelight/rich_soil_farmland/moist:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rich_soil_farmland>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rich_soil_farmland_moist
   show:kaleidoscope_farmersdelight/brown_mushroom_colony/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.brown_mushroom_colony>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/brown_mushroom_colony_stage0
   show:kaleidoscope_farmersdelight/brown_mushroom_colony/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.brown_mushroom_colony>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/brown_mushroom_colony_stage1
   show:kaleidoscope_farmersdelight/brown_mushroom_colony/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.brown_mushroom_colony>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/brown_mushroom_colony_stage2
   show:kaleidoscope_farmersdelight/brown_mushroom_colony/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.brown_mushroom_colony>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/brown_mushroom_colony_stage3
   show:kaleidoscope_farmersdelight/red_mushroom_colony/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.red_mushroom_colony>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/red_mushroom_colony_stage0
   show:kaleidoscope_farmersdelight/red_mushroom_colony/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.red_mushroom_colony>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/red_mushroom_colony_stage1
   show:kaleidoscope_farmersdelight/red_mushroom_colony/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.red_mushroom_colony>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/red_mushroom_colony_stage2
   show:kaleidoscope_farmersdelight/red_mushroom_colony/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.red_mushroom_colony>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/red_mushroom_colony_stage3
   show:kaleidoscope_farmersdelight/pie/apple_pie/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.apple_pie>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/apple_pie
   show:kaleidoscope_farmersdelight/pie/apple_pie/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.apple_pie>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/apple_pie_slice1
   show:kaleidoscope_farmersdelight/pie/apple_pie/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.apple_pie>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/apple_pie_slice2
   show:kaleidoscope_farmersdelight/pie/apple_pie/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.apple_pie>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/apple_pie_slice3
   show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.sweet_berry_cheesecake>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/sweet_berry_cheesecake
   show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.sweet_berry_cheesecake>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/sweet_berry_cheesecake_slice1
   show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.sweet_berry_cheesecake>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/sweet_berry_cheesecake_slice2
   show:kaleidoscope_farmersdelight/pie/sweet_berry_cheesecake/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.sweet_berry_cheesecake>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/sweet_berry_cheesecake_slice3
   show:kaleidoscope_farmersdelight/pie/chocolate_pie/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.chocolate_pie>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/chocolate_pie
   show:kaleidoscope_farmersdelight/pie/chocolate_pie/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.chocolate_pie>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/chocolate_pie_slice1
   show:kaleidoscope_farmersdelight/pie/chocolate_pie/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.chocolate_pie>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/chocolate_pie_slice2
   show:kaleidoscope_farmersdelight/pie/chocolate_pie/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.chocolate_pie>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/chocolate_pie_slice3
   show:kaleidoscope_farmersdelight/pie/pumpkin_pie/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.pumpkin_pie>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/pumpkin_pie
   show:kaleidoscope_farmersdelight/pie/pumpkin_pie/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.pumpkin_pie>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/pumpkin_pie_slice1
   show:kaleidoscope_farmersdelight/pie/pumpkin_pie/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.pumpkin_pie>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/pumpkin_pie_slice2
   show:kaleidoscope_farmersdelight/pie/pumpkin_pie/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.pumpkin_pie>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/pumpkin_pie_slice3
   show:kaleidoscope_farmersdelight/feast/roast_chicken_block/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.roast_chicken_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/roast_chicken_block_stage3
   show:kaleidoscope_farmersdelight/feast/roast_chicken_block/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.roast_chicken_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/roast_chicken_block_stage3
   show:kaleidoscope_farmersdelight/feast/roast_chicken_block/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.roast_chicken_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/roast_chicken_block_stage2
   show:kaleidoscope_farmersdelight/feast/roast_chicken_block/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.roast_chicken_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/roast_chicken_block_stage1
   show:kaleidoscope_farmersdelight/feast/roast_chicken_block/4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.roast_chicken_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/roast_chicken_block_stage0
   show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.stuffed_pumpkin_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/stuffed_pumpkin_block_stage3
   show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.stuffed_pumpkin_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/stuffed_pumpkin_block_stage3
   show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.stuffed_pumpkin_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/stuffed_pumpkin_block_stage2
   show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.stuffed_pumpkin_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/stuffed_pumpkin_block_stage1
   show:kaleidoscope_farmersdelight/feast/stuffed_pumpkin_block/4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.stuffed_pumpkin_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/stuffed_pumpkin_block_stage0
   show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.honey_glazed_ham_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/honey_glazed_ham_block_stage3
   show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.honey_glazed_ham_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/honey_glazed_ham_block_stage3
   show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.honey_glazed_ham_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/honey_glazed_ham_block_stage2
   show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.honey_glazed_ham_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/honey_glazed_ham_block_stage1
   show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.honey_glazed_ham_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/honey_glazed_ham_block_stage0
   show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.shepherds_pie_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/shepherds_pie_block_stage3
   show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.shepherds_pie_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/shepherds_pie_block_stage3
   show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.shepherds_pie_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/shepherds_pie_block_stage2
   show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.shepherds_pie_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/shepherds_pie_block_stage1
   show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.shepherds_pie_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/shepherds_pie_block_stage0
   show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.gleaming_salad_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/gleaming_salad_block_stage3
   show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.gleaming_salad_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/gleaming_salad_block_stage3
   show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.gleaming_salad_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/gleaming_salad_block_stage2
   show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.gleaming_salad_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/gleaming_salad_block_stage1
   show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.gleaming_salad_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/gleaming_salad_block_stage0
   show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_roll_medley_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage3
   show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_roll_medley_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage7
   show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_roll_medley_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage6
   show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_roll_medley_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage5
   show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_roll_medley_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage4
   show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/5:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_roll_medley_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage3
   show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/6:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_roll_medley_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage2
   show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/7:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_roll_medley_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage1
   show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/8:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_roll_medley_block>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage0
   show:kaleidoscope_farmersdelight/crop/cabbages/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cabbages>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cabbages_stage0
   show:kaleidoscope_farmersdelight/crop/cabbages/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cabbages>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cabbages_stage1
   show:kaleidoscope_farmersdelight/crop/cabbages/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cabbages>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cabbages_stage2
   show:kaleidoscope_farmersdelight/crop/cabbages/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cabbages>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cabbages_stage3
   show:kaleidoscope_farmersdelight/crop/cabbages/4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cabbages>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cabbages_stage4
   show:kaleidoscope_farmersdelight/crop/cabbages/5:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cabbages>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cabbages_stage5
   show:kaleidoscope_farmersdelight/crop/cabbages/6:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cabbages>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cabbages_stage6
   show:kaleidoscope_farmersdelight/crop/cabbages/7:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cabbages>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/cabbages_stage7
   show:kaleidoscope_farmersdelight/crop/onions/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.onions>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/onions_stage0
   show:kaleidoscope_farmersdelight/crop/onions/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.onions>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/onions_stage0
   show:kaleidoscope_farmersdelight/crop/onions/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.onions>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/onions_stage1
   show:kaleidoscope_farmersdelight/crop/onions/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.onions>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/onions_stage1
   show:kaleidoscope_farmersdelight/crop/onions/4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.onions>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/onions_stage2
   show:kaleidoscope_farmersdelight/crop/onions/5:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.onions>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/onions_stage2
   show:kaleidoscope_farmersdelight/crop/onions/6:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.onions>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/onions_stage2
   show:kaleidoscope_farmersdelight/crop/onions/7:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.onions>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/onions_stage3
   show:kaleidoscope_farmersdelight/crop/budding_tomatoes/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.budding_tomatoes>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/budding_tomatoes_stage0
   show:kaleidoscope_farmersdelight/crop/budding_tomatoes/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.budding_tomatoes>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/budding_tomatoes_stage1
   show:kaleidoscope_farmersdelight/crop/budding_tomatoes/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.budding_tomatoes>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/budding_tomatoes_stage2
   show:kaleidoscope_farmersdelight/crop/budding_tomatoes/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.budding_tomatoes>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/budding_tomatoes_stage3
   show:kaleidoscope_farmersdelight/crop/budding_tomatoes/4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.budding_tomatoes>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/budding_tomatoes_stage3
   show:kaleidoscope_farmersdelight/crop/tomatoes/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.tomatoes>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tomatoes_stage0
   show:kaleidoscope_farmersdelight/crop/tomatoes/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.tomatoes>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tomatoes_stage1
   show:kaleidoscope_farmersdelight/crop/tomatoes/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.tomatoes>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tomatoes_stage2
   show:kaleidoscope_farmersdelight/crop/tomatoes/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.tomatoes>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tomatoes_stage3
   show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.tomatoes_on_rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tomatoes_on_rope_stage0
   show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.tomatoes_on_rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tomatoes_on_rope_stage1
   show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.tomatoes_on_rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tomatoes_on_rope_stage2
   show:kaleidoscope_farmersdelight/crop/tomatoes_on_rope/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.tomatoes_on_rope>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tomatoes_on_rope_stage3
   show:kaleidoscope_farmersdelight/crop/rice/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_stage0
   show:kaleidoscope_farmersdelight/crop/rice/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_stage1
   show:kaleidoscope_farmersdelight/crop/rice/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_stage2
   show:kaleidoscope_farmersdelight/crop/rice/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_stage3
   show:kaleidoscope_farmersdelight/crop/rice_panicles/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_panicles>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_panicles_stage0
   show:kaleidoscope_farmersdelight/crop/rice_panicles/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_panicles>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_panicles_stage1
   show:kaleidoscope_farmersdelight/crop/rice_panicles/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_panicles>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_panicles_stage2
   show:kaleidoscope_farmersdelight/crop/rice_panicles/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_panicles>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/rice_panicles_stage3
   show:kaleidoscope_farmersdelight/wild/sandy_shrub:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.sandy_shrub>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/sandy_shrub
   show:kaleidoscope_farmersdelight/wild/wild_cabbages:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.wild_cabbages>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/wild_cabbages
   show:kaleidoscope_farmersdelight/wild/wild_onions:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.wild_onions>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/wild_onions
   show:kaleidoscope_farmersdelight/wild/wild_tomatoes:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.wild_tomatoes>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/wild_tomatoes
   show:kaleidoscope_farmersdelight/wild/wild_carrots:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.wild_carrots>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/wild_carrots
   show:kaleidoscope_farmersdelight/wild/wild_potatoes:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.wild_potatoes>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/wild_potatoes
   show:kaleidoscope_farmersdelight/wild/wild_beetroots:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.wild_beetroots>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/wild_beetroots
   show:kaleidoscope_farmersdelight/wild/wild_rice_bottom:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.wild_rice>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/wild_rice_bottom
   show:kaleidoscope_farmersdelight/wild/wild_rice_top:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.wild_rice>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/wild_rice_top
   show:kaleidoscope_farmersdelight/canvas_sign/default_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/default_standing
   show:kaleidoscope_farmersdelight/canvas_sign/default_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/default_wall
   show:kaleidoscope_farmersdelight/canvas_sign/default_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/default_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/default_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/default_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/white_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.white_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/white_standing
   show:kaleidoscope_farmersdelight/canvas_sign/white_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.white_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/white_wall
   show:kaleidoscope_farmersdelight/canvas_sign/white_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.white_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/white_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/white_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.white_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/white_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/orange_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.orange_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/orange_standing
   show:kaleidoscope_farmersdelight/canvas_sign/orange_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.orange_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/orange_wall
   show:kaleidoscope_farmersdelight/canvas_sign/orange_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.orange_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/orange_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/orange_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.orange_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/orange_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/magenta_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.magenta_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/magenta_standing
   show:kaleidoscope_farmersdelight/canvas_sign/magenta_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.magenta_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/magenta_wall
   show:kaleidoscope_farmersdelight/canvas_sign/magenta_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.magenta_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/magenta_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/magenta_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.magenta_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/magenta_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/light_blue_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.light_blue_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/light_blue_standing
   show:kaleidoscope_farmersdelight/canvas_sign/light_blue_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.light_blue_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/light_blue_wall
   show:kaleidoscope_farmersdelight/canvas_sign/light_blue_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.light_blue_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/light_blue_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/light_blue_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.light_blue_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/light_blue_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/yellow_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.yellow_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/yellow_standing
   show:kaleidoscope_farmersdelight/canvas_sign/yellow_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.yellow_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/yellow_wall
   show:kaleidoscope_farmersdelight/canvas_sign/yellow_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.yellow_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/yellow_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/yellow_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.yellow_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/yellow_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/lime_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.lime_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/lime_standing
   show:kaleidoscope_farmersdelight/canvas_sign/lime_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.lime_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/lime_wall
   show:kaleidoscope_farmersdelight/canvas_sign/lime_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.lime_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/lime_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/lime_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.lime_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/lime_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/pink_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.pink_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/pink_standing
   show:kaleidoscope_farmersdelight/canvas_sign/pink_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.pink_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/pink_wall
   show:kaleidoscope_farmersdelight/canvas_sign/pink_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.pink_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/pink_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/pink_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.pink_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/pink_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/gray_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.gray_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/gray_standing
   show:kaleidoscope_farmersdelight/canvas_sign/gray_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.gray_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/gray_wall
   show:kaleidoscope_farmersdelight/canvas_sign/gray_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.gray_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/gray_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/gray_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.gray_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/gray_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/light_gray_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.light_gray_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/light_gray_standing
   show:kaleidoscope_farmersdelight/canvas_sign/light_gray_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.light_gray_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/light_gray_wall
   show:kaleidoscope_farmersdelight/canvas_sign/light_gray_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.light_gray_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/light_gray_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/light_gray_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.light_gray_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/light_gray_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/cyan_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cyan_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/cyan_standing
   show:kaleidoscope_farmersdelight/canvas_sign/cyan_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cyan_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/cyan_wall
   show:kaleidoscope_farmersdelight/canvas_sign/cyan_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cyan_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/cyan_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/cyan_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cyan_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/cyan_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/purple_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.purple_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/purple_standing
   show:kaleidoscope_farmersdelight/canvas_sign/purple_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.purple_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/purple_wall
   show:kaleidoscope_farmersdelight/canvas_sign/purple_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.purple_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/purple_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/purple_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.purple_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/purple_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/blue_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.blue_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/blue_standing
   show:kaleidoscope_farmersdelight/canvas_sign/blue_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.blue_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/blue_wall
   show:kaleidoscope_farmersdelight/canvas_sign/blue_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.blue_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/blue_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/blue_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.blue_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/blue_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/brown_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.brown_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/brown_standing
   show:kaleidoscope_farmersdelight/canvas_sign/brown_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.brown_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/brown_wall
   show:kaleidoscope_farmersdelight/canvas_sign/brown_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.brown_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/brown_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/brown_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.brown_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/brown_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/green_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.green_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/green_standing
   show:kaleidoscope_farmersdelight/canvas_sign/green_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.green_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/green_wall
   show:kaleidoscope_farmersdelight/canvas_sign/green_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.green_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/green_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/green_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.green_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/green_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/red_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.red_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/red_standing
   show:kaleidoscope_farmersdelight/canvas_sign/red_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.red_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/red_wall
   show:kaleidoscope_farmersdelight/canvas_sign/red_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.red_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/red_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/red_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.red_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/red_wall_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/black_standing:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.black_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/black_standing
   show:kaleidoscope_farmersdelight/canvas_sign/black_wall:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.black_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/black_wall
   show:kaleidoscope_farmersdelight/canvas_sign/black_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.black_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/black_hanging
   show:kaleidoscope_farmersdelight/canvas_sign/black_wall_hanging:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.black_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/black_wall_hanging
   show:kaleidoscope_farmersdelight/pot_ui/pot:
@@ -900,53 +1470,87 @@ items:
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:item/pot_ui/progress_8
   show:kaleidoscope_farmersdelight/canvas_sign/default_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/default_attached
   show:kaleidoscope_farmersdelight/canvas_sign/white_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.white_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/white_attached
   show:kaleidoscope_farmersdelight/canvas_sign/orange_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.orange_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/orange_attached
   show:kaleidoscope_farmersdelight/canvas_sign/magenta_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.magenta_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/magenta_attached
   show:kaleidoscope_farmersdelight/canvas_sign/light_blue_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.light_blue_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/light_blue_attached
   show:kaleidoscope_farmersdelight/canvas_sign/yellow_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.yellow_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/yellow_attached
   show:kaleidoscope_farmersdelight/canvas_sign/lime_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.lime_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/lime_attached
   show:kaleidoscope_farmersdelight/canvas_sign/pink_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.pink_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/pink_attached
   show:kaleidoscope_farmersdelight/canvas_sign/gray_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.gray_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/gray_attached
   show:kaleidoscope_farmersdelight/canvas_sign/light_gray_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.light_gray_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/light_gray_attached
   show:kaleidoscope_farmersdelight/canvas_sign/cyan_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cyan_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/cyan_attached
   show:kaleidoscope_farmersdelight/canvas_sign/purple_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.purple_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/purple_attached
   show:kaleidoscope_farmersdelight/canvas_sign/blue_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.blue_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/blue_attached
   show:kaleidoscope_farmersdelight/canvas_sign/brown_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.brown_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/brown_attached
   show:kaleidoscope_farmersdelight/canvas_sign/green_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.green_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/green_attached
   show:kaleidoscope_farmersdelight/canvas_sign/red_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.red_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/red_attached
   show:kaleidoscope_farmersdelight/canvas_sign/black_attached:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.black_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/black_attached
