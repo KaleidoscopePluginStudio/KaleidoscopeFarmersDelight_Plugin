@@ -1,28 +1,21 @@
 package ict.minesunshineone.farmersdelight.block.behavior;
 
 import ict.minesunshineone.farmersdelight.block.entity.CookingPotController;
-import ict.minesunshineone.farmersdelight.plugin.FarmersDelightIds;
 import ict.minesunshineone.farmersdelight.plugin.KaleidoscopeFarmersDelightPlugin;
-import net.momirealms.craftengine.core.util.Direction;
-import org.bukkit.Material;
-import net.momirealms.craftengine.bukkit.block.behavior.BukkitBlockBehavior;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.core.block.BlockDefinition;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
-import net.momirealms.craftengine.core.block.behavior.EntityBlock;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
 import net.momirealms.craftengine.core.block.entity.BlockEntityController;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
 import net.momirealms.craftengine.core.world.BlockPos;
-import net.momirealms.craftengine.core.world.context.BlockPlaceContext;
 import net.momirealms.craftengine.core.world.context.UseOnContext;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -33,40 +26,16 @@ import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.ClickType;
 import net.kaleidoscope.lib.item.Items;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.PlayerInventory;
 
 /** CraftEngine behavior and GUI guard listener for Farmer's Delight Cooking Pot. */
-public final class CookingPotBehavior extends BukkitBlockBehavior implements EntityBlock {
+public final class CookingPotBehavior extends CookwareBehavior {
     private final KaleidoscopeFarmersDelightPlugin plugin;
     private int controllerId;
 
     public CookingPotBehavior(BlockDefinition definition, KaleidoscopeFarmersDelightPlugin plugin) {
-        super(definition);
+        super(definition, true);
         this.plugin = plugin;
-    }
-
-    @Override
-    public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context, ImmutableBlockState state) {
-        ImmutableBlockState next = state;
-        var waterlogged = next.<Boolean>getProperty("waterlogged");
-        if (waterlogged != null) {
-            World world = (World) context.getLevel().platformWorld();
-            BlockPos pos = context.getClickedPos();
-            next = next.with(waterlogged, world.getBlockAt(pos.x(), pos.y(), pos.z()).getType() == Material.WATER);
-        }
-        var facing = next.<Direction>getProperty("facing");
-        if (facing != null) {
-            next = next.with(facing, context.getHorizontalDirection().opposite());
-        }
-        var support = next.<String>getProperty("support");
-        if (support != null) {
-            World world = (World) context.getLevel().platformWorld();
-            BlockPos pos = context.getClickedPos();
-            Block block = world.getBlockAt(pos.x(), pos.y(), pos.z());
-            String sup = FarmersDelightIds.isRopeOrChainAbove(block) ? "handle"
-                    : (FarmersDelightIds.isCampfireBelow(block) ? "tray" : "none");
-            next = next.with(support, sup);
-        }
-        return next;
     }
 
     @Override
@@ -118,12 +87,14 @@ public final class CookingPotBehavior extends BukkitBlockBehavior implements Ent
                 return;
             }
             int raw = event.getRawSlot();
-            // Never let Bukkit perform implicit transfers into this custom GUI.
-            // Shift-click, number-key swaps, offhand swaps and double-click collection
-            // bypass the per-slot checks below and can write into read-only slots.
-            if (event.getAction() == InventoryAction.MOVE_TO_OTHER_INVENTORY
-                    || event.getClick() == ClickType.NUMBER_KEY
-                    || event.getClick() == ClickType.SWAP_OFFHAND
+            // Allow direct hotbar/offhand swaps only within the player inventory.
+            // Shift transfers and double-click collection can cross inventories from either side.
+            boolean swap = event.getClick() == ClickType.NUMBER_KEY || event.getClick() == ClickType.SWAP_OFFHAND;
+            if (swap && event.getAction() == InventoryAction.HOTBAR_SWAP
+                    && raw >= top.getSize() && event.getClickedInventory() instanceof PlayerInventory) {
+                return;
+            }
+            if (swap || event.getAction() == InventoryAction.MOVE_TO_OTHER_INVENTORY
                     || event.getClick() == ClickType.DOUBLE_CLICK) {
                 event.setCancelled(true);
                 return;

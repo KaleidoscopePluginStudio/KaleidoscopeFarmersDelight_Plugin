@@ -71,7 +71,9 @@ public final class BasketController extends BlockEntityController implements Inv
             if (Bukkit.isOwnedByCurrentRegion(viewer)) {
                 viewer.closeInventory();
             } else if (this.plugin.isEnabled()) {
-                viewer.getScheduler().run(this.plugin, task -> viewer.closeInventory(), null);
+                viewer.getScheduler().run(this.plugin, task -> {
+                    if (viewer.getOpenInventory().getTopInventory().getHolder(false) == this) viewer.closeInventory();
+                }, null);
             }
         }
     }

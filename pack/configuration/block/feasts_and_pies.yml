@@ -14,8 +14,10 @@ blocks:
         place: minecraft:block.wool.place
         hit: minecraft:block.wool.hit
         fall: minecraft:block.wool.fall
-    behavior:
-      type: kaleidoscope_farmersdelight:pie
+    behaviors:
+      - type: sturdy_base_block
+        support_types: [rigid]
+      - type: kaleidoscope_farmersdelight:pie
     states:
       properties:
         facing:
@@ -157,8 +159,10 @@ blocks:
         place: minecraft:block.wool.place
         hit: minecraft:block.wool.hit
         fall: minecraft:block.wool.fall
-    behavior:
-      type: kaleidoscope_farmersdelight:pie
+    behaviors:
+      - type: sturdy_base_block
+        support_types: [rigid]
+      - type: kaleidoscope_farmersdelight:pie
     states:
       properties:
         facing:
@@ -300,8 +304,10 @@ blocks:
         place: minecraft:block.wool.place
         hit: minecraft:block.wool.hit
         fall: minecraft:block.wool.fall
-    behavior:
-      type: kaleidoscope_farmersdelight:pie
+    behaviors:
+      - type: sturdy_base_block
+        support_types: [rigid]
+      - type: kaleidoscope_farmersdelight:pie
     states:
       properties:
         facing:
@@ -443,8 +449,10 @@ blocks:
         place: minecraft:block.wool.place
         hit: minecraft:block.wool.hit
         fall: minecraft:block.wool.fall
-    behavior:
-      type: kaleidoscope_farmersdelight:pie
+    behaviors:
+      - type: sturdy_base_block
+        support_types: [rigid]
+      - type: kaleidoscope_farmersdelight:pie
     states:
       properties:
         facing:
@@ -586,8 +594,10 @@ blocks:
         place: minecraft:block.wood.place
         hit: minecraft:block.wood.hit
         fall: minecraft:block.wood.fall
-    behavior:
-      type: kaleidoscope_farmersdelight:feast
+    behaviors:
+      - type: sturdy_base_block
+        support_types: [rigid]
+      - type: kaleidoscope_farmersdelight:feast
     states:
       properties:
         facing:
@@ -765,8 +775,10 @@ blocks:
         place: minecraft:block.wood.place
         hit: minecraft:block.wood.hit
         fall: minecraft:block.wood.fall
-    behavior:
-      type: kaleidoscope_farmersdelight:feast
+    behaviors:
+      - type: sturdy_base_block
+        support_types: [rigid]
+      - type: kaleidoscope_farmersdelight:feast
     states:
       properties:
         facing:
@@ -944,8 +956,10 @@ blocks:
         place: minecraft:block.wood.place
         hit: minecraft:block.wood.hit
         fall: minecraft:block.wood.fall
-    behavior:
-      type: kaleidoscope_farmersdelight:feast
+    behaviors:
+      - type: sturdy_base_block
+        support_types: [rigid]
+      - type: kaleidoscope_farmersdelight:feast
     states:
       properties:
         facing:
@@ -1123,8 +1137,10 @@ blocks:
         place: minecraft:block.wood.place
         hit: minecraft:block.wood.hit
         fall: minecraft:block.wood.fall
-    behavior:
-      type: kaleidoscope_farmersdelight:feast
+    behaviors:
+      - type: sturdy_base_block
+        support_types: [rigid]
+      - type: kaleidoscope_farmersdelight:feast
     states:
       properties:
         facing:
@@ -1302,8 +1318,10 @@ blocks:
         place: minecraft:block.wood.place
         hit: minecraft:block.wood.hit
         fall: minecraft:block.wood.fall
-    behavior:
-      type: kaleidoscope_farmersdelight:feast
+    behaviors:
+      - type: sturdy_base_block
+        support_types: [rigid]
+      - type: kaleidoscope_farmersdelight:feast
     states:
       properties:
         facing:
@@ -1513,8 +1531,10 @@ blocks:
         place: minecraft:block.wood.place
         hit: minecraft:block.wood.hit
         fall: minecraft:block.wood.fall
-    behavior:
-      type: kaleidoscope_farmersdelight:feast
+    behaviors:
+      - type: sturdy_base_block
+        support_types: [rigid]
+      - type: kaleidoscope_farmersdelight:feast
     states:
       properties:
         facing:

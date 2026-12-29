@@ -13,6 +13,9 @@ import ict.minesunshineone.farmersdelight.block.behavior.CookingPotBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.CuttingBoardBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.FdCropBehaviors;
 import ict.minesunshineone.farmersdelight.block.behavior.FeastBehavior;
+import ict.minesunshineone.farmersdelight.block.CookwareShape;
+import ict.minesunshineone.farmersdelight.block.FoodShapes;
+import net.kaleidoscope.lib.block.GuardedBlockItemBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.PieBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.SkilletBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.SoilBehaviors;
@@ -186,6 +189,8 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
         FurnitureBehaviors.register(signKey, (definition, section) -> signs.template(definition));
         ItemBehaviors.register(signKey, (pack, path, id, section) ->
                 new CanvasSignItemBehavior(section.getNonNullIdentifier("furniture"), signs));
+        ItemBehaviors.register(Key.of(namespace() + ":place_on_block"), (pack, path, id, section) ->
+                new GuardedBlockItemBehavior(id, section.getNonNullIdentifier("block")));
         // Workstations & storage
         BlockBehaviors.register(Key.of(FarmersDelightIds.STOVE), (block, cfg) -> new StoveBehavior(block, this));
         BlockBehaviors.register(Key.of(FarmersDelightIds.COOKING_POT), (block, cfg) -> new CookingPotBehavior(block, this));
@@ -207,8 +212,8 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
                 new BuildingBehaviors.OrientedBehavior(block, context -> context.getClickedFace()));
         BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":tatami"), (block, cfg) ->
                 new BuildingBehaviors.OrientedBehavior(block, context -> context.getClickedFace().opposite()));
-        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":half_tatami_mat"), (block, cfg) ->
-                new BuildingBehaviors.OrientedBehavior(block, context -> context.getHorizontalDirection().opposite()));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.CANVAS_RUG), (block, cfg) -> new BuildingBehaviors.SimpleBehavior(block));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.HALF_TATAMI_MAT), (block, cfg) -> new BuildingBehaviors.TatamiMatBehavior(block));
         BlockBehaviors.register(Key.of(FarmersDelightIds.FULL_TATAMI_MAT), (block, cfg) -> new BuildingBehaviors.FullTatamiMatBehavior(block));
 
         // Soil & compost
@@ -250,7 +255,9 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
                 BuildingBehaviors.RopeBehavior.class,
                 BuildingBehaviors.RopeFenceBehavior.class,
                 BuildingBehaviors.RopeFenceGateBehavior.class,
-                BuildingBehaviors.FullTatamiMatBehavior.class,
+                BuildingBehaviors.SimpleBehavior.class, BuildingBehaviors.TatamiMatBehavior.class,
+                PieBehavior.class, FeastBehavior.class, CuttingBoardBehavior.class,
+                SkilletBehavior.class, CookingPotBehavior.class,
                 FdCropBehaviors.StandardCropBehavior.class,
                 FdCropBehaviors.BuddingTomatoBehavior.class,
                 FdCropBehaviors.TomatoVineBehavior.class,
@@ -258,13 +265,19 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
         registerFixedBlockShape(new BuildingBehaviors.ConnectedShape(false));
         registerFixedBlockShape(new BuildingBehaviors.ConnectedShape(true));
         registerFixedBlockShape(new BuildingBehaviors.GateShape());
-        registerBlockShape(FarmersDelightIds.FULL_TATAMI_MAT, state -> new double[][]{{0, 0, 0, 16, 1, 16}}, true);
+        registerBlockShape(FarmersDelightIds.CANVAS_RUG, state -> new double[][]{{0, 0, 0, 16, 1, 16}}, true);
+        for (String mat : List.of(FarmersDelightIds.FULL_TATAMI_MAT, FarmersDelightIds.HALF_TATAMI_MAT)) {
+            registerBlockShape(mat, state -> new double[][]{{0, 0, 0, 16, 2, 16}}, true);
+        }
         registerBlockShape(FarmersDelightIds.CUTTING_BOARD, state -> new double[][]{{1, 0, 1, 15, 1, 15}}, true);
-        registerBlockShape(FarmersDelightIds.SKILLET, state -> new double[][]{{1, 0, 1, 15, 4, 15}}, true);
-        registerBlockShape(FarmersDelightIds.COOKING_POT, state -> new double[][]{{2, 0, 2, 14, 10, 14}}, true);
+        registerFixedBlockShape(new CookwareShape(FarmersDelightIds.SKILLET, 1, 4));
+        registerFixedBlockShape(new CookwareShape(FarmersDelightIds.COOKING_POT, 2, 10));
         registerBlockShape(FarmersDelightIds.SAFETY_NET, state -> new double[][]{{0, 7, 0, 16, 9, 16}}, true);
         for (String pieId : FarmersDelightIds.PIES) {
-            registerBlockShape(pieId, state -> new double[][]{{2, 0, 2, 14, 4, 14}}, true);
+            registerBlockShape(pieId, FoodShapes::pie, true);
+        }
+        for (String feastId : FarmersDelightIds.FEASTS) {
+            registerBlockShape(feastId, FoodShapes::feast, true);
         }
     }
 

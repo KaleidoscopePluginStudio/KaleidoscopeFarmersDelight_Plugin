@@ -1,6 +1,7 @@
 package ict.minesunshineone.farmersdelight.block.behavior;
 
 import ict.minesunshineone.farmersdelight.block.entity.StoveController;
+import ict.minesunshineone.farmersdelight.plugin.FarmersDelightIds;
 import ict.minesunshineone.farmersdelight.plugin.KaleidoscopeFarmersDelightPlugin;
 import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
 import net.momirealms.craftengine.bukkit.block.behavior.BukkitBlockBehavior;
@@ -90,6 +91,10 @@ public final class StoveBehavior extends BukkitBlockBehavior implements EntityBl
                 }
                 return InteractionResult.SUCCESS_AND_CANCEL;
             }
+        }
+        // The skillet uses an iron shovel carrier; let its item behavior place it on the stove.
+        if (!held.isEmpty() && FarmersDelightIds.SKILLET.equals(context.getItem().id().asString())) {
+            return InteractionResult.PASS;
         }
         // Extinguish lit stove with shovel or water bucket
         if (lit && (Tag.ITEMS_SHOVELS.isTagged(held.getType()) || held.getType() == Material.WATER_BUCKET)) {

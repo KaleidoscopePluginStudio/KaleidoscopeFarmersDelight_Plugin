@@ -3,7 +3,6 @@ package ict.minesunshineone.farmersdelight.effect;
 import ict.minesunshineone.farmersdelight.plugin.FarmersDelightIds;
 import ict.minesunshineone.farmersdelight.plugin.KaleidoscopeFarmersDelightPlugin;
 import java.util.Set;
-import net.kaleidoscope.lib.compat.GameRuleCompat;
 import net.kaleidoscope.lib.compat.RegistryCompat;
 import net.kaleidoscope.lib.effect.EffectCategory;
 import net.kaleidoscope.lib.effect.LivingEffects;
@@ -69,12 +68,12 @@ public final class FarmersDelightEffects extends LivingEffects implements AutoCl
 
     @Override
     protected void tick(LivingEntity actor, int tick) {
-        if (has(actor, FarmersDelightIds.NOURISHMENT) && actor instanceof Player player) {
-            double maxHealth = maxHealth(player);
-            boolean healingWithSaturation = naturalRegeneration(player.getWorld())
-                    && player.getHealth() < maxHealth
-                    && player.getSaturation() > 0.0f;
-            if (!healingWithSaturation && player.getExhaustion() > 0.0f) {
+        if (actor instanceof Player player && has(player, FarmersDelightIds.NOURISHMENT)
+                && player.getExhaustion() > 0.0f) {
+            boolean healingWithSaturation = player.getSaturation() > 0.0f
+                    && player.getHealth() < maxHealth(player)
+                    && naturalRegeneration(player.getWorld());
+            if (!healingWithSaturation) {
                 player.setExhaustion(0.0f);
             }
         }

@@ -521,8 +521,10 @@ blocks:
         place: minecraft:block.wood.place
         hit: minecraft:block.wood.hit
         fall: minecraft:block.wood.fall
-    behavior:
-      type: kaleidoscope_farmersdelight:cutting_board
+    behaviors:
+      - type: sturdy_base_block
+        support_types: [rigid, center]
+      - type: kaleidoscope_farmersdelight:cutting_board
     states:
       properties:
         facing:

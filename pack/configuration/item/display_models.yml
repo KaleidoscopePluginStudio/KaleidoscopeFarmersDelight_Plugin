@@ -491,17 +491,17 @@ items:
     model: kaleidoscope_farmersdelight:block/canvas_rug
   show:kaleidoscope_farmersdelight/tatami:
     data:
-      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.full_tatami_mat>
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.tatami>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tatami_odd
   show:kaleidoscope_farmersdelight/tatami/foot:
     data:
-      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.half_tatami_mat>
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.full_tatami_mat>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tatami_mat_foot
   show:kaleidoscope_farmersdelight/tatami/head:
     data:
-      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.half_tatami_mat>
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.full_tatami_mat>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/tatami_mat_head
   show:kaleidoscope_farmersdelight/tatami/half:
@@ -688,7 +688,7 @@ items:
     data:
       item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.roast_chicken_block>
     material: minecraft:paper
-    model: kaleidoscope_farmersdelight:block/roast_chicken_block_stage3
+    model: kaleidoscope_farmersdelight:block/roast_chicken_block_leftovers
   show:kaleidoscope_farmersdelight/feast/roast_chicken_block/1:
     data:
       item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.roast_chicken_block>
@@ -738,7 +738,7 @@ items:
     data:
       item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.honey_glazed_ham_block>
     material: minecraft:paper
-    model: kaleidoscope_farmersdelight:block/honey_glazed_ham_block_stage3
+    model: kaleidoscope_farmersdelight:block/honey_glazed_ham_block_leftovers
   show:kaleidoscope_farmersdelight/feast/honey_glazed_ham_block/1:
     data:
       item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.honey_glazed_ham_block>
@@ -763,7 +763,7 @@ items:
     data:
       item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.shepherds_pie_block>
     material: minecraft:paper
-    model: kaleidoscope_farmersdelight:block/shepherds_pie_block_stage3
+    model: kaleidoscope_farmersdelight:block/shepherds_pie_block_leftovers
   show:kaleidoscope_farmersdelight/feast/shepherds_pie_block/1:
     data:
       item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.shepherds_pie_block>
@@ -788,7 +788,7 @@ items:
     data:
       item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.gleaming_salad_block>
     material: minecraft:paper
-    model: kaleidoscope_farmersdelight:block/gleaming_salad_block_stage3
+    model: kaleidoscope_farmersdelight:block/gleaming_salad_block_leftovers
   show:kaleidoscope_farmersdelight/feast/gleaming_salad_block/1:
     data:
       item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.gleaming_salad_block>
@@ -813,7 +813,7 @@ items:
     data:
       item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_roll_medley_block>
     material: minecraft:paper
-    model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_stage3
+    model: kaleidoscope_farmersdelight:block/rice_roll_medley_block_leftovers
   show:kaleidoscope_farmersdelight/feast/rice_roll_medley_block/1:
     data:
       item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.rice_roll_medley_block>

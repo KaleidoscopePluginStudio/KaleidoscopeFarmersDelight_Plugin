@@ -335,7 +335,28 @@ public final class BuildingBehaviors {
         }
     }
 
-    public static final class FullTatamiMatBehavior extends BukkitBlockBehavior {
+    public static class TatamiMatBehavior extends BukkitBlockBehavior {
+        public TatamiMatBehavior(BlockDefinition definition) {
+            super(definition);
+        }
+
+        @Override public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context, ImmutableBlockState state) {
+            return state.with(state.<Direction>getProperty("facing"), context.getHorizontalDirection().opposite());
+        }
+
+        @Override public boolean canSurvive(Object block, Object[] args) {
+            return !BlockBehaviourProxy.BlockStateBaseProxy.INSTANCE.isAir(
+                    BlockGetterProxy.INSTANCE.getBlockState(args[1], LocationUtils.below(args[2])));
+        }
+
+        @Override public Object updateShape(Object block, Object[] args) {
+            return DirectionUtils.fromNMSDirection(args[updateShape$direction]) == Direction.DOWN
+                    && BlockBehaviourProxy.BlockStateBaseProxy.INSTANCE.isAir(args[updateShape$neighborState])
+                    ? BlocksProxy.AIR$defaultState : args[0];
+        }
+    }
+
+    public static final class FullTatamiMatBehavior extends TatamiMatBehavior {
         public FullTatamiMatBehavior(BlockDefinition definition) {
             super(definition);
         }
@@ -348,7 +369,8 @@ public final class BuildingBehaviors {
             BlockPos head = pos.relative(dir);
             Location target = new Location(world, head.x(), head.y(), head.z());
             if (!world.isChunkLoaded(head.x() >> 4, head.z() >> 4) || !Bukkit.isOwnedByCurrentRegion(target)
-                    || !target.getBlock().getType().isAir() || !world.getWorldBorder().isInside(target)) return null;
+                    || !target.getBlock().getType().isAir() || !world.getWorldBorder().isInside(target)
+                    || target.getBlock().getRelative(BlockFace.DOWN).getType().isAir()) return null;
             if (context.getPlayer() != null && !BukkitCraftEngine.instance().antiGriefProvider()
                     .test((Player) context.getPlayer().platformPlayer(), Flag.PLACE, target)) return null;
             return state.with(state.<Direction>getProperty("facing"), dir).with(state.<String>getProperty("part"), "foot");
@@ -374,7 +396,7 @@ public final class BuildingBehaviors {
             Direction dir = state.get(facing);
             Direction towardPartner = "foot".equals(state.get(part)) ? dir : dir.opposite();
             if (DirectionUtils.fromNMSDirection(args[updateShape$direction]) != towardPartner) {
-                return args[0];
+                return super.updateShape(block, args);
             }
             var other = BlockStateUtils.getNullableCustomBlockState(args[updateShape$neighborState]);
             if (other != null && !other.isEmpty() && other.owner().value().id().equals(blockDefinition.id())

@@ -999,6 +999,8 @@ blocks:
             - type: item
               item: kaleidoscope_farmersdelight:rope_fence_gate
   kaleidoscope_farmersdelight:canvas_rug:
+    behavior:
+      type: kaleidoscope_farmersdelight:canvas_rug
     settings:
       hardness: 0.2
       resistance: 0.2

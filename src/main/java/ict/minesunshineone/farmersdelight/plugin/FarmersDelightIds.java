@@ -49,6 +49,8 @@ public final class FarmersDelightIds {
     public static final String ROPE_FENCE_GATE = NAMESPACE + ":rope_fence_gate";
     public static final String RICE_BALE = NAMESPACE + ":rice_bale";
     public static final String STRAW_BALE = NAMESPACE + ":straw_bale";
+    public static final String CANVAS_RUG = NAMESPACE + ":canvas_rug";
+    public static final String HALF_TATAMI_MAT = NAMESPACE + ":half_tatami_mat";
     public static final String FULL_TATAMI_MAT = NAMESPACE + ":full_tatami_mat";
 
     // Effects
@@ -197,14 +199,6 @@ public final class FarmersDelightIds {
             return isHeatSource(below.getRelative(0, -1, 0));
         }
         return false;
-    }
-
-    public static boolean isCampfireBelow(Block block) {
-        if (block == null) {
-            return false;
-        }
-        Material below = block.getRelative(0, -1, 0).getType();
-        return below == Material.CAMPFIRE || below == Material.SOUL_CAMPFIRE;
     }
 
     public static boolean isRopeOrChainAbove(Block block) {
