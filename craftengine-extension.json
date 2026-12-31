@@ -1,0 +1,13 @@
+{
+  "name": {
+    "en": "Kaleidoscope Farmer's Delight",
+    "zh-Hans": "森罗物语：农夫乐事"
+  },
+  "author": "Kaleidoscope Plugin Studio",
+  "description": {
+    "en": "Farmer's Delight port for CE with deep Kaleidoscope Cookery support.",
+    "zh-Hans": "农夫乐事移植版，还原厨具沃土与盛宴，与森罗厨房深度双向互通。"
+  },
+  "accent": "#5b8c3e",
+  "qq": "713747443"
+}
