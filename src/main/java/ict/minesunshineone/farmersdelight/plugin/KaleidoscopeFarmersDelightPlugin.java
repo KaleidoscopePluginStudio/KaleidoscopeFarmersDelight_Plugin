@@ -19,6 +19,7 @@ import net.kaleidoscope.lib.block.GuardedBlockItemBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.PieBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.SkilletBehavior;
 import ict.minesunshineone.farmersdelight.block.behavior.SoilBehaviors;
+import ict.minesunshineone.farmersdelight.block.behavior.SupportBehaviors;
 import ict.minesunshineone.farmersdelight.block.behavior.StoveBehavior;
 import ict.minesunshineone.farmersdelight.block.entity.CampfireCookingHelper;
 import ict.minesunshineone.farmersdelight.effect.FarmersDelightEffects;
@@ -226,6 +227,8 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
         BlockBehaviors.register(Key.of(FarmersDelightIds.ORGANIC_COMPOST), (block, cfg) -> new SoilBehaviors.OrganicCompostBehavior(block, this));
         BlockBehaviors.register(Key.of(FarmersDelightIds.RICH_SOIL), (block, cfg) -> new SoilBehaviors.RichSoilBehavior(block, this));
         BlockBehaviors.register(Key.of(FarmersDelightIds.RICH_SOIL_FARMLAND), (block, cfg) -> new SoilBehaviors.RichSoilFarmlandBehavior(block, this));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":colony_support"), (block, cfg) -> new SupportBehaviors.Colony(block));
+        BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":wild_rice"), (block, cfg) -> new SupportBehaviors.WildRice(block));
         BlockBehaviors.register(Key.of(FarmersDelightIds.NAMESPACE + ":mushroom_colony"), (block, cfg) -> new SoilBehaviors.MushroomColonyBehavior(block));
 
         // Crops
