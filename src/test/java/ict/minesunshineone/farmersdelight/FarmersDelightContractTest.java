@@ -224,7 +224,8 @@ final class FarmersDelightContractTest {
             String states = "blocks." + cabinet + ".states.";
             assertEquals("4-direction", blocks.getString(states + "properties.facing.type"));
             assertEquals("kaleidoscope_farmersdelight:cabinet_door", blocks.getString(states + "properties.open.type"));
-            assertEquals(Set.of("open=false"), blocks.getConfigurationSection(states + "variants").getKeys(false));
+            assertFalse(blocks.contains(states + "variants"));
+            assertEquals(Set.of("closed"), blocks.getConfigurationSection(states + "appearances").getKeys(false));
             assertFalse(blocks.contains(states + "appearances.closed.entity_renderer"));
             String wood = cabinet.substring(cabinet.indexOf(':') + 1, cabinet.length() - "_cabinet".length());
             for (String suffix : List.of("closed", "open")) {

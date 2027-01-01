@@ -1,0 +1,76 @@
+  blueprint:
+    blocks:
+      kaleidoscope_farmersdelight:${prefix}canvas_sign:
+        loot::template: default:loot_table/self
+        settings:
+          template: default:settings/sign
+          item: kaleidoscope_farmersdelight:${prefix}canvas_sign
+        behavior:
+          type: sign_block
+          front_text_position: 0,0.3125,0.0467
+          back_text_position: 0,0.3125,-0.0467
+        states:
+          template: default:block_state/sign
+          arguments:
+            sign_base_block: oak_sign
+            sign_item: show:kaleidoscope_farmersdelight/canvas_sign/${color}_standing
+      kaleidoscope_farmersdelight:${prefix}wall_canvas_sign:
+        loot:
+          template: default:loot_table/basic
+          arguments::item: kaleidoscope_farmersdelight:${prefix}canvas_sign
+        settings:
+          template: default:settings/sign
+          item: kaleidoscope_farmersdelight:${prefix}canvas_sign
+        behavior:
+          type: sign_block
+          front_text_position: 0,0,-0.402
+          back_text_position: 0,0,-0.504
+        states:
+          template: default:block_state/wall_sign
+          arguments:
+            sign_base_block: oak_wall_sign
+            sign_item: show:kaleidoscope_farmersdelight/canvas_sign/${color}_wall
+          # The existing canvas wall mesh sits at +Z; the CE wood mesh sits at -Z.
+          merges:
+            appearances:
+              facing=south,waterlogged=false::entity_renderer::yaw: 0
+              facing=south,waterlogged=true::entity_renderer::yaw: 0
+              facing=west,waterlogged=false::entity_renderer::yaw: 90
+              facing=west,waterlogged=true::entity_renderer::yaw: 90
+              facing=north,waterlogged=false::entity_renderer::yaw: 180
+              facing=north,waterlogged=true::entity_renderer::yaw: 180
+              facing=east,waterlogged=false::entity_renderer::yaw: 270
+              facing=east,waterlogged=true::entity_renderer::yaw: 270
+      kaleidoscope_farmersdelight:${prefix}hanging_canvas_sign:
+        loot::template: default:loot_table/self
+        settings:
+          template: default:settings/sign
+          arguments::block_type: hanging_sign
+          item: kaleidoscope_farmersdelight:${prefix}hanging_canvas_sign
+        behavior:
+          type: hanging_sign_block
+          front_text_position: 0,-0.1875,0.069
+          back_text_position: 0,-0.1875,-0.069
+        states:
+          template: default:block_state/hanging_sign
+          arguments:
+            sign_base_block: oak_hanging_sign
+            sign_item: show:kaleidoscope_farmersdelight/canvas_sign/${color}_hanging
+            attached_sign_item: show:kaleidoscope_farmersdelight/canvas_sign/${color}_attached
+      kaleidoscope_farmersdelight:${prefix}wall_hanging_canvas_sign:
+        loot:
+          template: default:loot_table/basic
+          arguments::item: kaleidoscope_farmersdelight:${prefix}hanging_canvas_sign
+        settings:
+          template: default:settings/sign
+          arguments::block_type: hanging_sign
+          item: kaleidoscope_farmersdelight:${prefix}hanging_canvas_sign
+        behavior:
+          type: hanging_sign_block
+          front_text_position: 0,-0.1875,0.069
+          back_text_position: 0,-0.1875,-0.069
+        states:
+          template: default:block_state/wall_sign
+          arguments:
+            sign_base_block: oak_wall_hanging_sign
+            sign_item: show:kaleidoscope_farmersdelight/canvas_sign/${color}_wall_hanging

@@ -927,9 +927,6 @@ blocks:
       appearances:
         closed:
           state: minecraft:barrier
-      variants:
-        open=false:
-          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -968,9 +965,6 @@ blocks:
       appearances:
         closed:
           state: minecraft:barrier
-      variants:
-        open=false:
-          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1009,9 +1003,6 @@ blocks:
       appearances:
         closed:
           state: minecraft:barrier
-      variants:
-        open=false:
-          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1050,9 +1041,6 @@ blocks:
       appearances:
         closed:
           state: minecraft:barrier
-      variants:
-        open=false:
-          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1091,9 +1079,6 @@ blocks:
       appearances:
         closed:
           state: minecraft:barrier
-      variants:
-        open=false:
-          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1132,9 +1117,6 @@ blocks:
       appearances:
         closed:
           state: minecraft:barrier
-      variants:
-        open=false:
-          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1173,9 +1155,6 @@ blocks:
       appearances:
         closed:
           state: minecraft:barrier
-      variants:
-        open=false:
-          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1214,9 +1193,6 @@ blocks:
       appearances:
         closed:
           state: minecraft:barrier
-      variants:
-        open=false:
-          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1255,9 +1231,6 @@ blocks:
       appearances:
         closed:
           state: minecraft:barrier
-      variants:
-        open=false:
-          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1296,9 +1269,6 @@ blocks:
       appearances:
         closed:
           state: minecraft:barrier
-      variants:
-        open=false:
-          appearance: closed
     loot:
       pools:
         - rolls: 1
@@ -1337,9 +1307,6 @@ blocks:
       appearances:
         closed:
           state: minecraft:barrier
-      variants:
-        open=false:
-          appearance: closed
     loot:
       pools:
         - rolls: 1

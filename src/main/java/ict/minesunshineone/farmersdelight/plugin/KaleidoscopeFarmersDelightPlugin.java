@@ -37,6 +37,7 @@ import net.kaleidoscope.lib.effect.SourceFoodEffectProfiles;
 import net.kaleidoscope.lib.hud.BlockHudService;
 import net.kaleidoscope.lib.hud.BlockHudSnapshot;
 import net.kaleidoscope.lib.plugin.AddonPlugin;
+import net.kaleidoscope.lib.plugin.ContentInstaller;
 import net.kaleidoscope.lib.plugin.IntegrationStatus;
 import net.kaleidoscope.lib.plugin.KaleidoscopeUpdateChecker;
 import net.kaleidoscope.lib.recipe.ConditionalCraftingRecipes;
@@ -46,7 +47,7 @@ import net.momirealms.craftengine.core.util.Key;
 
 /**
  * Kaleidoscope: Farmer's Delight (森罗物语：农夫乐事)
- * Built on kaleidoscope-lib (API 14) + CraftEngine 26.12 with full bidirectional KaleidoscopeCookery interoperability.
+ * Built on kaleidoscope-lib (API 17) + CraftEngine 26.12 with full bidirectional KaleidoscopeCookery interoperability.
  */
 public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
     private FarmersDelightEffects effects;
@@ -78,6 +79,11 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
     }
 
     @Override
+    protected ContentInstaller.EntryFilter managedPackFilter(ContentInstaller.EntryFilter base) throws java.io.IOException {
+        return NativeCanvasSigns.filter(this, base);
+    }
+
+    @Override
     protected boolean useManagedContentInstaller() {
         return true;
     }
@@ -99,7 +105,7 @@ public final class KaleidoscopeFarmersDelightPlugin extends AddonPlugin {
 
     @Override
     protected int requiredLibApiLevel() {
-        return 14;
+        return 17;
     }
 
     @Override

@@ -1,5 +1,9 @@
 # 本目录的 items.yml、effects.yml、recipes.yml 分别控制单件物品、食用效果和配方。
 # 首次加载 CE 后自动生成，升级只追加新 ID。修改这三份文件后执行 /ce reload all。
+# 新放置的画布牌使用 CE 26.12.2+ 原生双面编辑。需新版 default_templates 和 1904 个额外方块状态。
+# 家具牌的染色、发光和涂蜡不适用于原生牌。启用后请勿在世界仍有原生牌时关闭或降级 CE。
+native-canvas-signs: false
+
 features:
   # 农夫乐事食物效果表（含滋养与舒适）。
   food-effects: true

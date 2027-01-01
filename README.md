@@ -25,7 +25,7 @@
 
 ## 简介
 
-本项目（`KaleidoscopeFarmersDelightPlugin` / `kaleidoscope_farmersdelight`）基于 **CraftEngine `26.12+`** 与 **`kaleidoscope-lib`（API 14）** 打造，将经典模组 **[Farmer's Delight（农夫乐事）](https://github.com/vectorwing/FarmersDelight)**（`v1.3.4`，MIT License）的厨具、沃土农作、佳肴盛宴与建筑装饰完整迁移至 **Paper / Folia** 服务端，并与森罗厨房（`KaleidoscopeCookeryPlugin`）深度双向互通。
+本项目（`KaleidoscopeFarmersDelightPlugin` / `kaleidoscope_farmersdelight`）基于 **CraftEngine `26.12+`** 与 **`kaleidoscope-lib`（API 17）** 打造，将经典模组 **[Farmer's Delight（农夫乐事）](https://github.com/vectorwing/FarmersDelight)**（`v1.3.4`，MIT License）的厨具、沃土农作、佳肴盛宴与建筑装饰完整迁移至 **Paper / Folia** 服务端，并与森罗厨房（`KaleidoscopeCookeryPlugin`）深度双向互通。
 
 玩家仅使用原版客户端配合服务端资源包即可零门槛直连体验；如需原版级状态效果 HUD、方块注视卡片与精确方块选框同步，可选装统一客户端增强模组。
 
@@ -44,7 +44,9 @@
 ### 画布告示牌、绳栅栏与物品分类
 
 - 普通画布告示牌落在方格中心，按 16 个方向吸附；点墙面时贴墙，不再随点击高度漂移。悬挂式点方块底面时垂挂，完整底面通常为四向双链，潜行或中心支撑时使用 16 向合链；点侧面时横梁朝支撑方块伸入。手持悬挂牌点已有悬挂牌底部可以续挂，点墙挂横梁末端可以横向延伸。拆除支撑、活塞移动、爆炸、燃烧或树叶消失后按事件复查相邻牌，不为每块牌增加逐刻任务。支撑脱落遵守方块掉落规则。
-- 放置成功后自动打开文字编辑，取消可保留空白牌。仍采用铁砧输入，使用 `|` 换行，并非原版双面编辑界面。空白牌或颜色、发光状态未改变时不消耗染料与墨囊。旧版已自由摆放的牌不会强制移动，需重新摆放才能获得新对齐。
+- **默认家具模式**：放置成功后自动打开铁砧输入，使用 `|` 换行，取消可保留空白牌。空白牌或颜色、发光状态未改变时不消耗染料与墨囊。旧版已自由摆放的牌不会强制移动，需重新摆放才能获得新对齐。
+- **家具牌快捷编辑**：在支持虚拟告示牌的 Paper / Folia 1.21.6+ 上，手持原版羽毛右键已有家具牌，用原版四行界面编辑，羽毛不消耗。涂蜡锁定、染色与发光仍生效。无需开启下面的原生方块模式，不新增方块状态，也不会把旧牌转换为方块。原文过长时仍使用铁砧。
+- **可选原生模式**：使用 CraftEngine 26.12.2+ 并更新其 `default_templates`，停服备份后在插件 `config.yml` 顶层设置 `native-canvas-signs: true`，重启并重新生成、下发资源包。若自定义过 `configuration/item/items.yml`，先核对 `.new`。17 种配色的立式、贴墙、悬挂和墙挂共增加 1,904 个服务端方块状态，请先确认容量。新牌使用原版四行双面编辑器，支持含水和续挂；已有家具牌和文字不迁移，仍可正常编辑。CE 26.12.3 的原生牌不提供家具模式的染色、发光、涂蜡。世界中还有原生牌时不要关闭该选项、删除默认模板或降级 CE。
 - 绳栅栏和关闭的绳栅栏门高 1.5 格，门打开后可通行。借用 CE 已映射的诡异木栅栏门 `powered=true,in_wall=false` 中四个方向/开关组合，不新增逻辑状态。原版端按主轴预测碰撞，端点、拐角和交叉口的横向宽度可能与细绳不同；增强端会同步精确连接形状。其他资源包若也占用这些载体，需先排除冲突。
 - 在 `/ce` 打开农夫乐事，184 件自定义物品与原版南瓜派按用途分为 19 类，南瓜派列在甜品中。普通和悬挂式画布告示牌分列，各含 17 色。厨具、刀具、收纳、种植、食材、主食、汤菜、甜品与盛宴等分别列出。
 
@@ -64,7 +66,7 @@
 
 - 朝向修复使用展示模型旋转，不改存档状态编号。炉灶、厨锅、橱柜正面朝向放置者；篮口朝向视线反方向，稻草捆按点击面定轴。更新时请同步替换方块配置、展示物品和资源包（含厨锅字体），重新生成并让客户端加载新包。厨锅保留旧版库存键，无需转换已有存档。
 
-- 默认配置下，11 种橱柜从 88 个状态减至 44 个，农夫乐事在全新 CE 缓存中的有效方块状态从 543 个减至 499 个。每种橱柜保留四向的 `open=false` 旧键。开关动画由库存查看者驱动，不再通过换方块开关。旧版打开状态在重新加载时归为关闭，库存存储格式不变。CE 保留历史键，不要删缓存或据此下调服务器容量。
+- 为适配 CE 26.12.2 的属性接口，11 种橱柜改用内置布尔属性，保留四向 `open=false` 的旧键，额外预留 44 个 `open=true` 键。默认共 543 个状态。开关动画由库存查看者驱动，不再通过换方块开关。旧版打开状态在重新加载时归为关闭，库存存储格式不变。CE 保留历史键，不要删缓存或据此下调服务器容量。
 - 绳子和绳栅栏在打包时合并连接模型。请用同版本完整 JAR 或外置资源包，重启并更新客户端资源包。若修改过托管文件，请对照 `.new` 合并方块、物品、画布家具和分类配置，并同步模型、语言与 `blockstates/warped_fence_gate.json`。
 - 仅限目标服控制台：CE 加载完成后执行 `kfd migration-export`，输出当前 Minecraft DataVersion、有效方块状态和物品模板至插件目录下 `migration-target.tsv`。只导出定义，不读取或改写世界，不会自动迁移。
 
@@ -73,7 +75,7 @@
 | 依赖项 | 类型 | 版本要求 | 说明 |
 | --- | --- | --- | --- |
 | [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **必需前置** | `26.12+` | 自定义方块、物品与资源包核心框架 |
-| [KaleidoscopeCookery_Plugin](https://github.com/KaleidoscopePluginStudio/KaleidoscopeCookery_Plugin) | **必需前置** | **与本插件同版本**（`kaleidoscope-lib` API 14+） | 森罗物语厨房核心插件，提供共享库与厨具双向互通 |
+| [KaleidoscopeCookery_Plugin](https://github.com/KaleidoscopePluginStudio/KaleidoscopeCookery_Plugin) | **必需前置** | **与本插件同版本**（`kaleidoscope-lib` API 17+） | 森罗物语厨房核心插件，提供共享库与厨具双向互通 |
 | [KaleidoscopeClientEnhanced_Mod](https://github.com/KaleidoscopePluginStudio/KaleidoscopeClientEnhanced_Mod) | 可选增强 | MC `1.21–26.3` | 统一 Fabric 客户端增强模组（状态效果 HUD、方块注视卡片与精确选框同步，无需 Fabric API） |
 
 **安装方式（二选一）**：

@@ -46,7 +46,7 @@ public final class CabinetController extends BlockEntityController implements In
         String path = entity.blockState.owner().value().id().value();
         this.modelPrefix = "show:kaleidoscope_farmersdelight/cabinet/" + path.substring(0, path.length() - "cabinet".length());
         // Locally edited legacy packs may still have the two static renderers. Never stack both paths.
-        this.display = entity.blockState.<Boolean>getProperty("open") instanceof CabinetDoorProperty
+        this.display = entity.blockState.<Boolean>getProperty("open") == CabinetDoorProperty.OPEN
                 ? new ItemDisplaySlots(plugin, entity.pos, 1, 0) : null;
         this.inventory = Bukkit.createInventory(this, 27, Component.text("橱柜", NamedTextColor.DARK_GRAY));
     }

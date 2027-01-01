@@ -10,6 +10,7 @@ import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
 import net.kaleidoscope.lib.ui.input.AnvilTextPrompt;
+import net.kaleidoscope.lib.ui.input.SignTextPrompt;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
@@ -104,7 +105,7 @@ public final class CanvasSignListener implements Listener {
                     || player.getLocation().distanceSquared(loc) > 64) return;
             if (attached) furniture.setVariant("ceiling_attached", true);
             if (player.getOpenInventory().getType() == org.bukkit.event.inventory.InventoryType.CRAFTING)
-                edit(player, furniture, loc, "");
+                edit(player, furniture, loc, "", false);
         }, 1L);
     }
 
@@ -169,7 +170,7 @@ public final class CanvasSignListener implements Listener {
             loc.getWorld().playSound(loc, sound, SoundCategory.BLOCKS, 1.0f, 1.0f);
             return;
         }
-        edit(player, furniture, loc, currentText);
+        edit(player, furniture, loc, currentText, material == Material.FEATHER && "minecraft:feather".equals(Items.id(held)));
     }
 
     private static boolean mayEdit(Player player, Location loc) {
@@ -179,9 +180,9 @@ public final class CanvasSignListener implements Listener {
                 && BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.INTERACT, loc);
     }
 
-    private void edit(Player player, BukkitFurniture furniture, Location loc, String currentText) {
+    private void edit(Player player, BukkitFurniture furniture, Location loc, String currentText, boolean quick) {
         UUID ownerId = furniture.uuid();
-        AnvilTextPrompt.open(player, "编辑画布告示牌（用 | 换行）", currentText, input -> {
+        java.util.function.Consumer<String> save = input -> {
             SafeScheduler.runRegion(this.plugin, loc, () -> {
                 if (!plugin.isEnabled() || !Bukkit.isOwnedByCurrentRegion(loc) || !mayEdit(player, loc)
                         || !furniture.isValid() || !loc.equals(furniture.location())) return;
@@ -199,7 +200,10 @@ public final class CanvasSignListener implements Listener {
                 refreshDisplay(td);
                 loc.getWorld().playSound(loc, Sound.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundCategory.BLOCKS, 0.7f, 1.1f);
             });
-        }, () -> { });
+        };
+        if (quick && SignTextPrompt.tryOpen(plugin, player, currentText.replace('|', '\n'),
+                value -> save.accept(value.replace('\n', '|')))) return;
+        AnvilTextPrompt.open(player, "编辑画布告示牌（用 | 换行）", currentText, save, () -> { });
     }
 
     static void clearText(org.bukkit.plugin.Plugin plugin, BukkitFurniture furniture) {
