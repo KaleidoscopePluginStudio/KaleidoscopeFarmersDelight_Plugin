@@ -304,15 +304,12 @@ public final class FdCropBehaviors {
             var custom = BlockStateUtils.getNullableCustomBlockState(below);
             String id = custom == null || custom.isEmpty() ? BlockStateUtils.getBlockOwnerIdFromState(below).asString()
                     : custom.owner().value().id().asString();
-            return FarmersDelightIds.RICH_SOIL.equals(id) || FarmersDelightIds.RICH_SOIL_FARMLAND.equals(id)
-                    || "minecraft:dirt".equals(id) || "minecraft:coarse_dirt".equals(id)
-                    || "minecraft:grass_block".equals(id) || "minecraft:podzol".equals(id)
-                    || "minecraft:mud".equals(id) || "minecraft:clay".equals(id)
-                    || "minecraft:sand".equals(id) || "minecraft:red_sand".equals(id)
-                    || "minecraft:gravel".equals(id) || "minecraft:farmland".equals(id);
+            return SupportBehaviors.soil(below) || FarmersDelightIds.RICH_SOIL_FARMLAND.equals(id) || "minecraft:farmland".equals(id);
         }
 
-        @Override public boolean canSurvive(Object block, Object[] args) { return supported(args[1], args[2]); }
+        @Override public boolean canSurvive(Object block, Object[] args) {
+            return supported(args[1], args[2]) && SupportBehaviors.sourceWater(args[1], args[2]);
+        }
 
         @Override
         public Object updateShape(Object block, Object[] args) {

@@ -14,6 +14,10 @@ blocks:
         place: minecraft:block.grass.place
         hit: minecraft:block.grass.hit
         fall: minecraft:block.grass.fall
+    behavior:
+      type: bush_block
+      bottom_block_tags:
+        - minecraft:sand
     state:
       auto_state:
         type: sugar_cane
@@ -45,6 +49,14 @@ blocks:
         place: minecraft:block.grass.place
         hit: minecraft:block.grass.hit
         fall: minecraft:block.grass.fall
+    behavior:
+      type: bush_block
+      bottom_block_tags:
+        - minecraft:dirt
+        - minecraft:substrate_overworld
+        - minecraft:sand
+      bottom_blocks:
+        - kaleidoscope_farmersdelight:rich_soil
     state:
       auto_state:
         type: sugar_cane
@@ -76,6 +88,14 @@ blocks:
         place: minecraft:block.grass.place
         hit: minecraft:block.grass.hit
         fall: minecraft:block.grass.fall
+    behavior:
+      type: bush_block
+      bottom_block_tags:
+        - minecraft:dirt
+        - minecraft:substrate_overworld
+        - minecraft:sand
+      bottom_blocks:
+        - kaleidoscope_farmersdelight:rich_soil
     state:
       auto_state:
         type: sugar_cane
@@ -107,6 +127,14 @@ blocks:
         place: minecraft:block.grass.place
         hit: minecraft:block.grass.hit
         fall: minecraft:block.grass.fall
+    behavior:
+      type: bush_block
+      bottom_block_tags:
+        - minecraft:dirt
+        - minecraft:substrate_overworld
+        - minecraft:sand
+      bottom_blocks:
+        - kaleidoscope_farmersdelight:rich_soil
     state:
       auto_state:
         type: sugar_cane
@@ -138,6 +166,14 @@ blocks:
         place: minecraft:block.grass.place
         hit: minecraft:block.grass.hit
         fall: minecraft:block.grass.fall
+    behavior:
+      type: bush_block
+      bottom_block_tags:
+        - minecraft:dirt
+        - minecraft:substrate_overworld
+        - minecraft:sand
+      bottom_blocks:
+        - kaleidoscope_farmersdelight:rich_soil
     state:
       auto_state:
         type: sugar_cane
@@ -169,6 +205,14 @@ blocks:
         place: minecraft:block.grass.place
         hit: minecraft:block.grass.hit
         fall: minecraft:block.grass.fall
+    behavior:
+      type: bush_block
+      bottom_block_tags:
+        - minecraft:dirt
+        - minecraft:substrate_overworld
+        - minecraft:sand
+      bottom_blocks:
+        - kaleidoscope_farmersdelight:rich_soil
     state:
       auto_state:
         type: sugar_cane
@@ -200,6 +244,14 @@ blocks:
         place: minecraft:block.grass.place
         hit: minecraft:block.grass.hit
         fall: minecraft:block.grass.fall
+    behavior:
+      type: bush_block
+      bottom_block_tags:
+        - minecraft:dirt
+        - minecraft:substrate_overworld
+        - minecraft:sand
+      bottom_blocks:
+        - kaleidoscope_farmersdelight:rich_soil
     state:
       auto_state:
         type: sugar_cane
@@ -231,8 +283,9 @@ blocks:
         place: minecraft:block.grass.place
         hit: minecraft:block.grass.hit
         fall: minecraft:block.grass.fall
-    behavior:
-      type: double_high_block
+    behaviors:
+      - type: double_high_block
+      - type: kaleidoscope_farmersdelight:wild_rice
     states:
       properties:
         half:

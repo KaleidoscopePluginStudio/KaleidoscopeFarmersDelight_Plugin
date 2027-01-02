@@ -214,8 +214,9 @@ blocks:
         place: minecraft:block.grass.place
         hit: minecraft:block.grass.hit
         fall: minecraft:block.grass.fall
-    behavior:
-      type: kaleidoscope_farmersdelight:mushroom_colony
+    behaviors:
+      - type: kaleidoscope_farmersdelight:colony_support
+      - type: kaleidoscope_farmersdelight:mushroom_colony
     states:
       properties:
         age:
@@ -323,8 +324,9 @@ blocks:
         place: minecraft:block.grass.place
         hit: minecraft:block.grass.hit
         fall: minecraft:block.grass.fall
-    behavior:
-      type: kaleidoscope_farmersdelight:mushroom_colony
+    behaviors:
+      - type: kaleidoscope_farmersdelight:colony_support
+      - type: kaleidoscope_farmersdelight:mushroom_colony
     states:
       properties:
         age:
