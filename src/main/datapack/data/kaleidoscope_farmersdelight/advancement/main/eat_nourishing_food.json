@@ -1,0 +1,28 @@
+{
+  "parent": "kaleidoscope_farmersdelight:main/place_cooking_pot",
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.kaleidoscope_farmersdelight.eat_nourishing_food.description"
+    },
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "kaleidoscope_farmersdelight:steak_and_potatoes"
+      }
+    },
+    "title": {
+      "translate": "advancements.kaleidoscope_farmersdelight.eat_nourishing_food.title"
+    }
+  },
+  "requirements": [
+    [
+      "event"
+    ]
+  ]
+}

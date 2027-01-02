@@ -1,0 +1,80 @@
+# Whole-container exchanges, in mB. Only unmodified items are accepted.
+kaleidoscope_farmersdelight:fluid_containers:
+  kaleidoscope_farmersdelight:bone_broth:
+    fluid: kaleidoscope_farmersdelight:bone_broth
+    empty: minecraft:bowl
+    amount: 250
+    label: "大骨汤"
+    rgb: 14068585
+  kaleidoscope_farmersdelight:beef_stew:
+    fluid: kaleidoscope_farmersdelight:beef_stew
+    empty: minecraft:bowl
+    amount: 250
+    label: "牛肉炖"
+    rgb: 14068585
+  kaleidoscope_farmersdelight:vegetable_soup:
+    fluid: kaleidoscope_farmersdelight:vegetable_soup
+    empty: minecraft:bowl
+    amount: 250
+    label: "蔬菜汤"
+    rgb: 14068585
+  kaleidoscope_farmersdelight:fish_stew:
+    fluid: kaleidoscope_farmersdelight:fish_stew
+    empty: minecraft:bowl
+    amount: 250
+    label: "鱼肉炖"
+    rgb: 14068585
+  kaleidoscope_farmersdelight:onion_soup:
+    fluid: kaleidoscope_farmersdelight:onion_soup
+    empty: minecraft:bowl
+    amount: 250
+    label: "洋葱汤"
+    rgb: 14068585
+  kaleidoscope_farmersdelight:chicken_soup:
+    fluid: kaleidoscope_farmersdelight:chicken_soup
+    empty: minecraft:bowl
+    amount: 250
+    label: "鸡肉汤"
+    rgb: 14068585
+  kaleidoscope_farmersdelight:pumpkin_soup:
+    fluid: kaleidoscope_farmersdelight:pumpkin_soup
+    empty: minecraft:bowl
+    amount: 250
+    label: "南瓜汤"
+    rgb: 14068585
+  kaleidoscope_farmersdelight:baked_cod_stew:
+    fluid: kaleidoscope_farmersdelight:baked_cod_stew
+    empty: minecraft:bowl
+    amount: 250
+    label: "烘焙鳕鱼炖"
+    rgb: 14068585
+  kaleidoscope_farmersdelight:noodle_soup:
+    fluid: kaleidoscope_farmersdelight:noodle_soup
+    empty: minecraft:bowl
+    amount: 250
+    label: "面条汤"
+    rgb: 14068585
+  kaleidoscope_farmersdelight:milk_bottle:
+    fluid: minecraft:milk
+    empty: minecraft:glass_bottle
+    amount: 250
+    label: "奶瓶"
+    rgb: 16774883
+  kaleidoscope_farmersdelight:hot_cocoa:
+    fluid: kaleidoscope_farmersdelight:hot_cocoa
+    empty: minecraft:glass_bottle
+    amount: 250
+    label: "热可可"
+    rgb: 8602667
+  kaleidoscope_farmersdelight:apple_cider:
+    fluid: kaleidoscope_farmersdelight:apple_cider
+    empty: minecraft:glass_bottle
+    amount: 250
+    label: "苹果酒"
+    rgb: 14320415
+  kaleidoscope_farmersdelight:melon_juice:
+    fluid: kaleidoscope_farmersdelight:melon_juice
+    empty: minecraft:glass_bottle
+    amount: 250
+    label: "西瓜汁"
+    rgb: 15885926

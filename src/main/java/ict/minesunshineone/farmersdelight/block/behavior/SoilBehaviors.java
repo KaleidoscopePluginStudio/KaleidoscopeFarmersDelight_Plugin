@@ -3,10 +3,11 @@ package ict.minesunshineone.farmersdelight.block.behavior;
 import ict.minesunshineone.farmersdelight.plugin.FarmersDelightIds;
 import ict.minesunshineone.farmersdelight.plugin.KaleidoscopeFarmersDelightPlugin;
 import java.util.concurrent.ThreadLocalRandom;
+import net.kaleidoscope.lib.block.BlockControllers;
+import net.kaleidoscope.lib.block.WaterStates;
 import net.kaleidoscope.lib.compat.BlockGrowCompat;
 import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
 import net.momirealms.craftengine.bukkit.block.behavior.BukkitBlockBehavior;
-import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
 import net.momirealms.craftengine.bukkit.util.LocationUtils;
 import net.momirealms.craftengine.core.block.BlockDefinition;
@@ -15,13 +16,13 @@ import net.momirealms.craftengine.core.block.UpdateFlags;
 import net.momirealms.craftengine.core.block.behavior.BonemealableBlock;
 import net.momirealms.craftengine.core.block.behavior.RandomTickBlock;
 import net.momirealms.craftengine.core.block.property.IntegerProperty;
-import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
 import net.momirealms.craftengine.core.util.Key;
-import net.momirealms.craftengine.core.world.BlockPos;
 import net.momirealms.craftengine.core.world.context.UseOnContext;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
+import net.momirealms.craftengine.proxy.minecraft.world.level.BlockGetterProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.LevelProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.level.block.state.BlockBehaviourProxy;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -33,7 +34,6 @@ import org.bukkit.Tag;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.Ageable;
-import org.bukkit.block.data.Waterlogged;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
@@ -61,14 +61,13 @@ public final class SoilBehaviors {
         public void randomTick(Object block, Object[] args) {
             var pos = LocationUtils.fromBlockPos(args[2]);
             World world = LevelProxy.INSTANCE.getWorld(args[1]);
-            if (!world.isChunkLoaded(pos.x() >> 4, pos.z() >> 4)
-                    || !Bukkit.isOwnedByCurrentRegion(world, pos.x() >> 4, pos.z() >> 4)) {
+            if (!BlockControllers.ownedChunk(world, pos.x() >> 4, pos.z() >> 4)) {
                 return;
             }
             ImmutableBlockState state = BlockStateUtils.getNullableCustomBlockState(args[0]);
             if (state == null || state.isEmpty() || this.composting == null) return;
 
-            double chance = this.plugin.getConfig().getDouble("passives.organic-compost-base-chance", 0.05);
+            double chance = this.plugin.organicCompostBaseChance();
             Block self = world.getBlockAt(pos.x(), pos.y(), pos.z());
             if (self.getRelative(0, 1, 0).getLightFromSky() > 0) {
                 chance += 0.05;
@@ -76,32 +75,43 @@ public final class SoilBehaviors {
             boolean hasWater = false;
             int accelerators = 0;
             int cx = pos.x(), cy = pos.y(), cz = pos.z();
+            int minY = Math.max(world.getMinHeight(), cy - 1);
+            int maxY = Math.min(world.getMaxHeight() - 1, cy + 1);
+            Object level = args[1];
+            scan:
             for (int dx = -1; dx <= 1; dx++) {
                 int bx = cx + dx;
+                int chunkX = bx >> 4;
                 for (int dz = -1; dz <= 1; dz++) {
                     int bz = cz + dz;
-                    if (!world.isChunkLoaded(bx >> 4, bz >> 4) || !Bukkit.isOwnedByCurrentRegion(world, bx >> 4, bz >> 4)) {
+                    int chunkZ = bz >> 4;
+                    if ((chunkX != (cx >> 4) || chunkZ != (cz >> 4)) && !BlockControllers.ownedChunk(world, chunkX, chunkZ)) {
                         continue;
                     }
-                    for (int dy = -1; dy <= 1; dy++) {
-                        if (dx == 0 && dy == 0 && dz == 0) continue;
-                        int by = cy + dy;
-                        if (by < world.getMinHeight() || by >= world.getMaxHeight()) continue;
-                        Block near = world.getBlockAt(bx, by, bz);
-                        Material mat = near.getType();
-                        if (mat == Material.WATER || (near.getBlockData() instanceof Waterlogged wl && wl.isWaterlogged())) {
+                    for (int by = minY; by <= maxY; by++) {
+                        if (dx == 0 && by == cy && dz == 0) continue;
+                        Object raw = BlockGetterProxy.INSTANCE.getBlockState(level, LocationUtils.toBlockPos(bx, by, bz));
+                        if (BlockBehaviourProxy.BlockStateBaseProxy.INSTANCE.isAir(raw)) continue;
+                        if (!hasWater && WaterStates.isWater(BlockBehaviourProxy.BlockStateBaseProxy.INSTANCE.getFluidState(raw))) {
                             hasWater = true;
-                        } else if (mat == Material.BROWN_MUSHROOM || mat == Material.RED_MUSHROOM || mat == Material.PODZOL || mat == Material.MYCELIUM) {
-                            accelerators++;
+                            if (accelerators >= 10) break scan;
+                            continue;
+                        }
+                        if (accelerators >= 10) continue;
+                        ImmutableBlockState nce = BlockStateUtils.getNullableCustomBlockState(raw);
+                        if (nce != null && !nce.isEmpty()) {
+                            String nid = nce.owner().value().id().asString();
+                            if (FarmersDelightIds.ORGANIC_COMPOST.equals(nid) || FarmersDelightIds.RICH_SOIL.equals(nid)) {
+                                accelerators++;
+                            }
                         } else {
-                            ImmutableBlockState nce = CraftEngineBlocks.getCustomBlockState(near);
-                            if (nce != null && !nce.isEmpty()) {
-                                String nid = nce.owner().value().id().asString();
-                                if (FarmersDelightIds.ORGANIC_COMPOST.equals(nid) || FarmersDelightIds.RICH_SOIL.equals(nid)) {
-                                    accelerators++;
-                                }
+                            String ownerPath = BlockStateUtils.getBlockOwnerIdFromState(raw).value();
+                            if ("brown_mushroom".equals(ownerPath) || "red_mushroom".equals(ownerPath)
+                                    || "podzol".equals(ownerPath) || "mycelium".equals(ownerPath)) {
+                                accelerators++;
                             }
                         }
+                        if (hasWater && accelerators >= 10) break scan;
                     }
                 }
             }
@@ -141,23 +151,20 @@ public final class SoilBehaviors {
 
         @Override
         public InteractionResult useOnBlock(UseOnContext context, ImmutableBlockState state) {
-            if (context.getPlayer() == null || context.getHand() != InteractionHand.MAIN_HAND) {
+            if (!FdBehaviorGuards.isMainHand(context)) {
                 return InteractionResult.PASS;
             }
-            Player player = (Player) context.getPlayer().platformPlayer();
-            if (player.getGameMode() == GameMode.SPECTATOR) return InteractionResult.FAIL;
-            ItemStack held = player.getInventory().getItemInMainHand();
+            Player actor = (Player) context.getPlayer().platformPlayer();
+            ItemStack held = actor.getInventory().getItemInMainHand();
             if (!Tag.ITEMS_HOES.isTagged(held.getType())) {
                 return InteractionResult.PASS;
             }
-            World world = (World) context.getLevel().platformWorld();
-            BlockPos pos = context.getClickedPos();
-            Location loc = new Location(world, pos.x(), pos.y(), pos.z());
-            if (!Bukkit.isOwnedByCurrentRegion(player) || !Bukkit.isOwnedByCurrentRegion(loc)
-                    || !BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.INTERACT, loc)) {
-                return InteractionResult.FAIL;
-            }
-            if (!world.getBlockAt(pos.x(), pos.y() + 1, pos.z()).getType().isAir()) {
+            var hit = FdBehaviorGuards.interact(null, context, Flag.INTERACT);
+            if (hit == null) return InteractionResult.FAIL;
+            Player player = hit.player();
+            World world = hit.world();
+            Location loc = hit.location();
+            if (!world.getBlockAt(hit.pos().x(), hit.pos().y() + 1, hit.pos().z()).getType().isAir()) {
                 return InteractionResult.PASS;
             }
             var farmland = CraftEngineBlocks.byId(Key.of(FarmersDelightIds.RICH_SOIL_FARMLAND));
@@ -175,8 +182,7 @@ public final class SoilBehaviors {
             if (!this.plugin.features().enabled("rich-soil-boost")) return;
             var pos = LocationUtils.fromBlockPos(args[2]);
             World world = LevelProxy.INSTANCE.getWorld(args[1]);
-            if (!world.isChunkLoaded(pos.x() >> 4, pos.z() >> 4)
-                    || !Bukkit.isOwnedByCurrentRegion(world, pos.x() >> 4, pos.z() >> 4)) {
+            if (!BlockControllers.ownedChunk(world, pos.x() >> 4, pos.z() >> 4)) {
                 return;
             }
             Block above = world.getBlockAt(pos.x(), pos.y() + 1, pos.z());
@@ -215,8 +221,7 @@ public final class SoilBehaviors {
         public void randomTick(Object block, Object[] args) {
             var pos = LocationUtils.fromBlockPos(args[2]);
             World world = LevelProxy.INSTANCE.getWorld(args[1]);
-            if (!world.isChunkLoaded(pos.x() >> 4, pos.z() >> 4)
-                    || !Bukkit.isOwnedByCurrentRegion(world, pos.x() >> 4, pos.z() >> 4)) {
+            if (!BlockControllers.ownedChunk(world, pos.x() >> 4, pos.z() >> 4)) {
                 return;
             }
             ImmutableBlockState state = BlockStateUtils.getNullableCustomBlockState(args[0]);
@@ -224,7 +229,8 @@ public final class SoilBehaviors {
 
             Block self = world.getBlockAt(pos.x(), pos.y(), pos.z());
             int current = state.get(this.moisture);
-            boolean wet = isNearWater(self) || (world.hasStorm() && self.getRelative(0, 1, 0).getLightFromSky() > 0);
+            boolean wet = (world.hasStorm() && self.getRelative(0, 1, 0).getLightFromSky() > 0)
+                    || isNearWater(args[1], world, pos.x(), pos.y(), pos.z());
             if (wet && current < 7) {
                 CraftEngineBlocks.place(self.getLocation(), state.with(this.moisture, 7), false);
             } else if (!wet && current > 0) {
@@ -233,7 +239,7 @@ public final class SoilBehaviors {
 
             // Rich Soil Farmland bonus crop growth tick
             if (!this.plugin.features().enabled("rich-soil-boost")) return;
-            double bonusChance = this.plugin.getConfig().getDouble("passives.rich-soil-bonus-chance", 0.20);
+            double bonusChance = this.plugin.richSoilBonusChance();
             if (ThreadLocalRandom.current().nextDouble() >= bonusChance) return;
 
             Block above = self.getRelative(0, 1, 0);
@@ -267,19 +273,29 @@ public final class SoilBehaviors {
             }
         }
 
-        private static boolean isNearWater(Block center) {
-            World world = center.getWorld();
-            int cx = center.getX(), cy = center.getY(), cz = center.getZ();
-            for (int dx = -4; dx <= 4; dx++) {
-                for (int dz = -4; dz <= 4; dz++) {
-                    int bx = cx + dx, bz = cz + dz;
-                    if (!world.isChunkLoaded(bx >> 4, bz >> 4) || !Bukkit.isOwnedByCurrentRegion(world, bx >> 4, bz >> 4)) {
+        private static boolean isNearWater(Object level, World world, int cx, int cy, int cz) {
+            int minX = cx - 4, maxX = cx + 4;
+            int minZ = cz - 4, maxZ = cz + 4;
+            int minY = cy;
+            int maxY = Math.min(world.getMaxHeight() - 1, cy + 1);
+            int selfChunkX = cx >> 4, selfChunkZ = cz >> 4;
+            for (int chunkX = minX >> 4; chunkX <= (maxX >> 4); chunkX++) {
+                int xStart = Math.max(minX, chunkX << 4);
+                int xEnd = Math.min(maxX, (chunkX << 4) + 15);
+                for (int chunkZ = minZ >> 4; chunkZ <= (maxZ >> 4); chunkZ++) {
+                    if ((chunkX != selfChunkX || chunkZ != selfChunkZ)
+                            && !BlockControllers.ownedChunk(world, chunkX, chunkZ)) {
                         continue;
                     }
-                    for (int dy = 0; dy <= 1; dy++) {
-                        Block b = world.getBlockAt(bx, cy + dy, bz);
-                        if (b.getType() == Material.WATER || (b.getBlockData() instanceof Waterlogged wl && wl.isWaterlogged())) {
-                            return true;
+                    int zStart = Math.max(minZ, chunkZ << 4);
+                    int zEnd = Math.min(maxZ, (chunkZ << 4) + 15);
+                    for (int bx = xStart; bx <= xEnd; bx++) {
+                        for (int bz = zStart; bz <= zEnd; bz++) {
+                            for (int by = minY; by <= maxY; by++) {
+                                if (WaterStates.isWater(BlockGetterProxy.INSTANCE.getFluidState(level, LocationUtils.toBlockPos(bx, by, bz)))) {
+                                    return true;
+                                }
+                            }
                         }
                     }
                 }
@@ -307,8 +323,7 @@ public final class SoilBehaviors {
         public void randomTick(Object block, Object[] args) {
             var pos = LocationUtils.fromBlockPos(args[2]);
             World world = LevelProxy.INSTANCE.getWorld(args[1]);
-            if (!world.isChunkLoaded(pos.x() >> 4, pos.z() >> 4)
-                    || !Bukkit.isOwnedByCurrentRegion(world, pos.x() >> 4, pos.z() >> 4)) {
+            if (!BlockControllers.ownedChunk(world, pos.x() >> 4, pos.z() >> 4)) {
                 return;
             }
             ImmutableBlockState state = BlockStateUtils.getNullableCustomBlockState(args[0]);
@@ -345,24 +360,19 @@ public final class SoilBehaviors {
 
         @Override
         public InteractionResult useOnBlock(UseOnContext context, ImmutableBlockState state) {
-            if (context.getPlayer() == null || context.getHand() != InteractionHand.MAIN_HAND) {
+            if (!FdBehaviorGuards.isMainHand(context)) {
                 return InteractionResult.PASS;
             }
-            Player player = (Player) context.getPlayer().platformPlayer();
-            if (player.getGameMode() == GameMode.SPECTATOR) {
-                return InteractionResult.FAIL;
-            }
-            ItemStack held = player.getInventory().getItemInMainHand();
+            Player actor = (Player) context.getPlayer().platformPlayer();
+            ItemStack held = actor.getInventory().getItemInMainHand();
             if (held.getType() != Material.SHEARS || this.age == null) {
                 return InteractionResult.PASS;
             }
-            World world = (World) context.getLevel().platformWorld();
-            BlockPos pos = context.getClickedPos();
-            Location loc = new Location(world, pos.x(), pos.y(), pos.z());
-            if (!Bukkit.isOwnedByCurrentRegion(player) || !Bukkit.isOwnedByCurrentRegion(loc)
-                    || !BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.BREAK, loc)) {
-                return InteractionResult.FAIL;
-            }
+            var hit = FdBehaviorGuards.interact(null, context, Flag.BREAK);
+            if (hit == null) return InteractionResult.FAIL;
+            Player player = hit.player();
+            World world = hit.world();
+            Location loc = hit.location();
             int cur = state.get(this.age);
             if (cur > 0) {
                 if (!CraftEngineBlocks.place(loc, state.with(this.age, cur - 1), false)) {

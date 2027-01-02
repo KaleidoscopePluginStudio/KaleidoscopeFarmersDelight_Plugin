@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
 import net.kaleidoscope.lib.block.ItemDisplaySlots;
-import net.kaleidoscope.lib.compat.GameRuleCompat;
 import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
@@ -19,27 +18,23 @@ import net.momirealms.craftengine.core.block.entity.tick.SleepingBlockEntityTick
 import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
-import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /** Farmer's Delight Stove BlockEntity: cooks up to 6 raw foods on top with sizzling particles & ItemDisplaySlots. */
-public final class StoveController extends BlockEntityController {
+public final class StoveController extends FdBlockEntityController {
     public static final int SLOTS = 6;
     private static final float[][] OFFSETS = {
             {0.30f,  0.20f}, {0.0f,  0.20f}, {-0.30f,  0.20f},
             {0.30f, -0.20f}, {0.0f, -0.20f}, {-0.30f, -0.20f}
     };
 
-    private final KaleidoscopeFarmersDelightPlugin plugin;
     private final ItemStack[] items = new ItemStack[SLOTS];
     private final ItemStack[] results = new ItemStack[SLOTS];
     private final int[] cookingTimes = new int[SLOTS];
@@ -47,29 +42,12 @@ public final class StoveController extends BlockEntityController {
     private final ItemDisplaySlots display;
     private final SleepingBlockEntityTicker<StoveController> ticker = new SleepingBlockEntityTicker<>(
             (level, pos, state, controller) -> controller.tick());
-    private boolean removed;
-    private boolean unloaded;
 
     public StoveController(BlockEntity entity, KaleidoscopeFarmersDelightPlugin plugin) {
-        super(entity);
-        this.plugin = plugin;
+        super(entity, plugin);
         Arrays.setAll(this.items, i -> ItemStack.empty());
         Arrays.setAll(this.results, i -> ItemStack.empty());
         this.display = ItemDisplaySlots.forContainer(plugin, entity.pos, SLOTS);
-    }
-
-    private World world() {
-        return (World) this.blockEntity.world.world().platformWorld();
-    }
-
-    private Location location() {
-        return new Location(world(), this.blockEntity.pos.x(), this.blockEntity.pos.y(), this.blockEntity.pos.z());
-    }
-
-    private boolean owned() {
-        return this.plugin.isEnabled() && !this.removed && !this.unloaded
-                && this.blockEntity.world != null
-                && Bukkit.isOwnedByCurrentRegion(world(), this.blockEntity.pos.x() >> 4, this.blockEntity.pos.z() >> 4);
     }
 
     public boolean isLit() {
@@ -103,10 +81,8 @@ public final class StoveController extends BlockEntityController {
         this.results[free] = match.result().clone();
         this.cookingTimes[free] = 0;
         this.totalTimes[free] = match.cookTicks();
-        if (player.getGameMode() != GameMode.CREATIVE) {
-            held.setAmount(held.getAmount() - 1);
-        }
-        world().playSound(location().add(0.5, 1.0, 0.5), Sound.BLOCK_CAMPFIRE_CRACKLE, SoundCategory.BLOCKS, 0.6f, 1.2f);
+        Items.consume(player, held);
+        world().playSound(centered(1.0), Sound.BLOCK_CAMPFIRE_CRACKLE, SoundCategory.BLOCKS, 0.6f, 1.2f);
         changed();
         render();
         return true;
@@ -123,8 +99,8 @@ public final class StoveController extends BlockEntityController {
                 this.results[i] = ItemStack.empty();
                 this.cookingTimes[i] = 0;
                 this.totalTimes[i] = 0;
-                player.getInventory().addItem(stack).values().forEach(left -> world().dropItemNaturally(player.getLocation(), left));
-                world().playSound(location().add(0.5, 1.0, 0.5), Sound.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 0.5f, 1.0f);
+                Items.give(player, stack);
+                world().playSound(centered(1.0), Sound.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 0.5f, 1.0f);
                 changed();
                 render();
                 return true;
@@ -133,13 +109,16 @@ public final class StoveController extends BlockEntityController {
         return false;
     }
 
-    public List<ItemStack> snapshotItems() {
-        if (!owned()) return List.of();
-        List<ItemStack> out = new ArrayList<>();
+    public boolean forEachItem(Consumer<ItemStack> consumer) {
+        if (!owned()) return false;
+        boolean any = false;
         for (ItemStack s : this.items) {
-            if (!s.isEmpty()) out.add(s.clone());
+            if (!s.isEmpty()) {
+                consumer.accept(s);
+                any = true;
+            }
         }
-        return out;
+        return any;
     }
 
     public float maxProgress() {
@@ -158,7 +137,7 @@ public final class StoveController extends BlockEntityController {
         }
         boolean dirty = false;
         boolean progressDirty = false;
-        Location top = location().add(0.5, 1.05, 0.5);
+        Location top = null;
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         for (int i = 0; i < SLOTS; i++) {
             if (this.items[i].isEmpty()) {
@@ -179,9 +158,13 @@ public final class StoveController extends BlockEntityController {
                 progressDirty = true;
             }
             if (rng.nextInt(18) == 0) {
-                world().spawnParticle(Particle.SMOKE, top.clone().add(OFFSETS[i][0], 0.05, OFFSETS[i][1]), 1, 0.02, 0.04, 0.02, 0.01);
+                if (top == null) top = centered(1.05);
+                world().spawnParticle(Particle.SMOKE,
+                        top.getX() + OFFSETS[i][0], top.getY() + 0.05, top.getZ() + OFFSETS[i][1],
+                        1, 0.02, 0.04, 0.02, 0.01);
             }
             if (this.cookingTimes[i] >= this.totalTimes[i]) {
+                if (top == null) top = centered(1.05);
                 ItemStack cooked = this.results[i].clone();
                 this.items[i] = ItemStack.empty();
                 this.results[i] = ItemStack.empty();
@@ -242,9 +225,7 @@ public final class StoveController extends BlockEntityController {
 
     private void changed() {
         syncTicker();
-        if (this.blockEntity.world != null) {
-            this.blockEntity.world.blockEntityChanged(this.blockEntity.pos);
-        }
+        markBlockEntityChanged();
     }
 
     @Override
@@ -284,12 +265,7 @@ public final class StoveController extends BlockEntityController {
             this.cookingTimes[i] = 0;
             this.totalTimes[i] = 0;
         }
-        if (this.blockEntity.world != null && !drops.isEmpty() && GameRuleCompat.blockDrops(world())) {
-            Location dropLoc = location().add(0.5, 0.8, 0.5);
-            for (ItemStack drop : drops) {
-                world().dropItem(dropLoc, drop);
-            }
-        }
+        dropItemsIfAllowed(drops, 0.8);
     }
 
     @Override

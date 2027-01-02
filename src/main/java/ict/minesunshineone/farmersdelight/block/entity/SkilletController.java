@@ -1,12 +1,10 @@
 package ict.minesunshineone.farmersdelight.block.entity;
 
-import ict.minesunshineone.farmersdelight.plugin.FarmersDelightIds;
 import ict.minesunshineone.farmersdelight.plugin.KaleidoscopeFarmersDelightPlugin;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
 import net.kaleidoscope.lib.block.ItemDisplaySlots;
-import net.kaleidoscope.lib.compat.GameRuleCompat;
 import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
@@ -17,70 +15,38 @@ import net.momirealms.craftengine.core.block.entity.tick.BlockEntityTicker;
 import net.momirealms.craftengine.core.block.entity.tick.SleepingBlockEntityTicker;
 import net.momirealms.craftengine.core.world.CEWorld;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
-import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /** Farmer's Delight Skillet BlockEntity: sizzles a stack of cookable food over any heat source. */
-public final class SkilletController extends BlockEntityController {
-    private final KaleidoscopeFarmersDelightPlugin plugin;
+public final class SkilletController extends FdBlockEntityController {
+    private final ThrottledHeatCheck heat = new ThrottledHeatCheck();
     private ItemStack stored = ItemStack.empty();
     private ItemStack pendingResult = ItemStack.empty();
     private int cookingTime;
     private int totalTime;
-    private int heatCheckCooldown;
-    private boolean cachedHeated;
     private final ItemDisplaySlots display;
     private final SleepingBlockEntityTicker<SkilletController> ticker = new SleepingBlockEntityTicker<>(
             (level, pos, state, controller) -> controller.tick());
-    private boolean removed;
-    private boolean unloaded;
 
     public SkilletController(BlockEntity entity, KaleidoscopeFarmersDelightPlugin plugin) {
-        super(entity);
-        this.plugin = plugin;
+        super(entity, plugin);
         this.display = ItemDisplaySlots.forContainer(plugin, entity.pos, 1);
     }
 
-    private World world() {
-        return (World) this.blockEntity.world.world().platformWorld();
+    public ItemStack storedView() {
+        return this.stored.isEmpty() ? ItemStack.empty() : this.stored;
     }
 
-    private Location location() {
-        return new Location(world(), this.blockEntity.pos.x(), this.blockEntity.pos.y(), this.blockEntity.pos.z());
-    }
-
-    private boolean owned() {
-        return this.plugin.isEnabled() && !this.removed && !this.unloaded
-                && this.blockEntity.world != null
-                && Bukkit.isOwnedByCurrentRegion(world(), this.blockEntity.pos.x() >> 4, this.blockEntity.pos.z() >> 4);
-    }
-
-    public ItemStack stored() {
-        return this.stored.isEmpty() ? ItemStack.empty() : this.stored.clone();
-    }
-
-    public boolean isHeated() {
-        if (!owned()) return false;
-        this.cachedHeated = FarmersDelightIds.isHeated(location().getBlock());
-        this.heatCheckCooldown = this.cachedHeated ? 5 : 10;
-        return this.cachedHeated;
-    }
-
-    private boolean checkHeatedThrottled() {
-        if (--this.heatCheckCooldown <= 0) {
-            this.cachedHeated = FarmersDelightIds.isHeated(location().getBlock());
-            this.heatCheckCooldown = (this.cachedHeated || this.cookingTime > 0) ? 5 : 10;
-        }
-        return this.cachedHeated;
+    public boolean cachedHeated() {
+        return owned() && this.heat.cachedOrRefresh(location().getBlock());
     }
 
     public float progress() {
@@ -97,8 +63,8 @@ public final class SkilletController extends BlockEntityController {
             this.pendingResult = ItemStack.empty();
             this.cookingTime = 0;
             this.totalTime = 0;
-            player.getInventory().addItem(out).values().forEach(left -> world().dropItemNaturally(player.getLocation(), left));
-            world().playSound(location().add(0.5, 0.2, 0.5), Sound.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 0.5f, 1.0f);
+            Items.give(player, out);
+            world().playSound(centered(0.2), Sound.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 0.5f, 1.0f);
             changed();
             render();
             return true;
@@ -115,7 +81,7 @@ public final class SkilletController extends BlockEntityController {
             this.pendingResult = match.result().clone();
             this.cookingTime = 0;
             this.totalTime = match.cookTicks();
-            world().playSound(location().add(0.5, 0.2, 0.5), "kaleidoscope_farmersdelight:block.skillet.add_food", SoundCategory.BLOCKS, 0.8f, 1.0f);
+            world().playSound(centered(0.2), "kaleidoscope_farmersdelight:block.skillet.add_food", SoundCategory.BLOCKS, 0.8f, 1.0f);
             changed();
             render();
             return true;
@@ -127,7 +93,7 @@ public final class SkilletController extends BlockEntityController {
             if (player.getGameMode() != GameMode.CREATIVE) {
                 held.setAmount(held.getAmount() - add);
             }
-            world().playSound(location().add(0.5, 0.2, 0.5), "kaleidoscope_farmersdelight:block.skillet.add_food", SoundCategory.BLOCKS, 0.8f, 1.0f);
+            world().playSound(centered(0.2), "kaleidoscope_farmersdelight:block.skillet.add_food", SoundCategory.BLOCKS, 0.8f, 1.0f);
             changed();
             render();
             return true;
@@ -140,7 +106,7 @@ public final class SkilletController extends BlockEntityController {
             this.ticker.sleep();
             return;
         }
-        if (!checkHeatedThrottled()) {
+        if (!this.heat.check(location().getBlock(), this.cookingTime > 0)) {
             if (this.cookingTime > 0) {
                 this.cookingTime = Math.max(0, this.cookingTime - 2);
             }
@@ -154,30 +120,32 @@ public final class SkilletController extends BlockEntityController {
         }
         int prev = this.cookingTime;
         this.cookingTime++;
-        Location center = location().add(0.5, 0.18, 0.5);
-        ThreadLocalRandom rng = ThreadLocalRandom.current();
-        if (rng.nextInt(15) == 0) {
-            world().spawnParticle(Particle.SMOKE, center, 1, 0.12, 0.05, 0.12, 0.01);
-        }
-        if (this.cookingTime % 35 == 0) {
-            world().playSound(center, "kaleidoscope_farmersdelight:block.skillet.sizzle", SoundCategory.BLOCKS, 0.4f, 1.0f);
-        }
-        if (this.cookingTime >= this.totalTime) {
-            ItemStack cooked = this.pendingResult.clone();
-            if (this.stored.getAmount() <= 1) {
-                this.stored = ItemStack.empty();
-                this.pendingResult = ItemStack.empty();
-                this.cookingTime = 0;
-                this.totalTime = 0;
-            } else {
-                this.stored.setAmount(this.stored.getAmount() - 1);
-                this.cookingTime = 0;
+        boolean smoke = ThreadLocalRandom.current().nextInt(15) == 0;
+        boolean sizzle = this.cookingTime % 35 == 0;
+        boolean done = this.cookingTime >= this.totalTime;
+        if (smoke || sizzle || done) {
+            Location center = centered(0.18);
+            if (smoke) world().spawnParticle(Particle.SMOKE, center, 1, 0.12, 0.05, 0.12, 0.01);
+            if (sizzle) world().playSound(center, "kaleidoscope_farmersdelight:block.skillet.sizzle", SoundCategory.BLOCKS, 0.4f, 1.0f);
+            if (done) {
+                ItemStack cooked = this.pendingResult.clone();
+                if (this.stored.getAmount() <= 1) {
+                    this.stored = ItemStack.empty();
+                    this.pendingResult = ItemStack.empty();
+                    this.cookingTime = 0;
+                    this.totalTime = 0;
+                } else {
+                    this.stored.setAmount(this.stored.getAmount() - 1);
+                    this.cookingTime = 0;
+                }
+                world().dropItem(center.clone().add(0, 0.15, 0), cooked);
+                world().playSound(center, Sound.BLOCK_FIRE_EXTINGUISH, SoundCategory.BLOCKS, 0.3f, 1.4f);
+                changed();
+                render();
+                return;
             }
-            world().dropItem(center.clone().add(0, 0.15, 0), cooked);
-            world().playSound(center, Sound.BLOCK_FIRE_EXTINGUISH, SoundCategory.BLOCKS, 0.3f, 1.4f);
-            changed();
-            render();
-        } else if (prev / 20 != this.cookingTime / 20) {
+        }
+        if (prev / 20 != this.cookingTime / 20) {
             changed();
         }
     }
@@ -200,11 +168,9 @@ public final class SkilletController extends BlockEntityController {
     }
 
     private void changed() {
-        this.heatCheckCooldown = 0;
+        this.heat.invalidate();
         syncTicker();
-        if (this.blockEntity.world != null) {
-            this.blockEntity.world.blockEntityChanged(this.blockEntity.pos);
-        }
+        markBlockEntityChanged();
     }
 
     @Override
@@ -218,7 +184,7 @@ public final class SkilletController extends BlockEntityController {
     @Override
     public void onLoad() {
         this.unloaded = false;
-        this.heatCheckCooldown = 0;
+        this.heat.invalidate();
         syncTicker();
         this.display.activate();
         render();
@@ -240,8 +206,8 @@ public final class SkilletController extends BlockEntityController {
         this.pendingResult = ItemStack.empty();
         this.cookingTime = 0;
         this.totalTime = 0;
-        if (this.blockEntity.world != null && !drop.isEmpty() && GameRuleCompat.blockDrops(world())) {
-            world().dropItem(location().add(0.5, 0.3, 0.5), drop);
+        if (!drop.isEmpty()) {
+            dropItemsIfAllowed(List.of(drop), 0.3);
         }
     }
 

@@ -7,6 +7,7 @@ import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.item.Item;
+import net.momirealms.craftengine.core.item.ItemBuildContext;
 import net.momirealms.craftengine.core.item.recipe.CustomCampfireRecipe;
 import net.momirealms.craftengine.core.item.recipe.CustomSmokingRecipe;
 import net.momirealms.craftengine.core.item.recipe.Recipe;
@@ -41,6 +42,8 @@ public final class CampfireCookingHelper {
             @EventHandler(priority = EventPriority.MONITOR)
             public void onReload(CraftEngineReloadEvent event) {
                 clearCache();
+                CookingPotController.wakeAll();
+                ict.minesunshineone.farmersdelight.fluid.JugController.wakeAll();
             }
         };
     }
@@ -67,30 +70,29 @@ public final class CampfireCookingHelper {
         return resolved;
     }
 
-    @SuppressWarnings("unchecked")
     private static Match resolve(ItemStack input, String inputId) {
         try {
             RecipeManager manager = CraftEngine.instance().recipeManager();
             Item ceItem = ItemStackUtils.wrap(input.asOne());
             SingleItemInput single = new SingleItemInput(UniqueIdItem.of(ceItem));
             for (Recipe recipe : manager.recipesByType(RecipeType.CAMPFIRE_COOKING)) {
-                if (recipe instanceof CustomCampfireRecipe campfire && campfire.matches(single)) {
-                    Item out = campfire.assemble(single, null);
+                if (recipe instanceof CustomCampfireRecipe campfire && !campfire.hasCondition() && campfire.matches(single)) {
+                    Item out = campfire.assemble(single, ItemBuildContext.empty());
                     if (out != null && !out.isEmpty() && out.platformItem() instanceof ItemStack stack) {
                         return new Match(stack.clone(), Math.max(20, campfire.cookingTime()), campfire.experience());
                     }
                 }
             }
             for (Recipe recipe : manager.recipesByType(RecipeType.SMOKING)) {
-                if (recipe instanceof CustomSmokingRecipe smoking && smoking.matches(single)) {
-                    Item out = smoking.assemble(single, null);
+                if (recipe instanceof CustomSmokingRecipe smoking && !smoking.hasCondition() && smoking.matches(single)) {
+                    Item out = smoking.assemble(single, ItemBuildContext.empty());
                     if (out != null && !out.isEmpty() && out.platformItem() instanceof ItemStack stack) {
                         return new Match(stack.clone(), Math.max(20, smoking.cookingTime() * 2), smoking.experience());
                     }
                 }
             }
-        } catch (Throwable ignored) {
-            // Fall back to Bukkit recipe iterator
+        } catch (RuntimeException | LinkageError failure) {
+            Bukkit.getLogger().log(java.util.logging.Level.WARNING, "Cannot resolve cooking input " + inputId, failure);
         }
         if (!inputId.startsWith("minecraft:")) {
             return null;

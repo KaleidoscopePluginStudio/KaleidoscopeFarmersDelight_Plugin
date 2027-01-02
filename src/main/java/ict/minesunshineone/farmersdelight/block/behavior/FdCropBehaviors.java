@@ -2,6 +2,7 @@ package ict.minesunshineone.farmersdelight.block.behavior;
 
 import ict.minesunshineone.farmersdelight.plugin.FarmersDelightIds;
 import java.util.concurrent.ThreadLocalRandom;
+import net.kaleidoscope.lib.block.BlockControllers;
 import net.kaleidoscope.lib.compat.BlockGrowCompat;
 import net.kaleidoscope.lib.item.Items;
 import net.kaleidoscope.lib.recipe.CropLoot;
@@ -9,7 +10,6 @@ import net.kaleidoscope.lib.recipe.CropSettings;
 import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
 import net.momirealms.craftengine.bukkit.block.behavior.BukkitBlockBehavior;
 import net.momirealms.craftengine.bukkit.block.behavior.CropBlockBehavior;
-import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
 import net.momirealms.craftengine.bukkit.util.DirectionUtils;
 import net.momirealms.craftengine.bukkit.util.LocationUtils;
@@ -19,12 +19,10 @@ import net.momirealms.craftengine.core.block.UpdateFlags;
 import net.momirealms.craftengine.core.block.behavior.BonemealableBlock;
 import net.momirealms.craftengine.core.block.behavior.RandomTickBlock;
 import net.momirealms.craftengine.core.block.property.IntegerProperty;
-import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
 import net.momirealms.craftengine.core.plugin.config.ConfigSection;
 import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.core.util.Key;
-import net.momirealms.craftengine.core.world.BlockPos;
 import net.momirealms.craftengine.core.world.context.BlockPlaceContext;
 import net.momirealms.craftengine.core.world.context.UseOnContext;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
@@ -32,13 +30,11 @@ import net.momirealms.craftengine.proxy.minecraft.world.level.BlockGetterProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.LevelProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.block.BlocksProxy;
 import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
 import org.bukkit.World;
 import org.bukkit.block.Block;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 /** Farmer's Delight crops: Cabbages, Onions, Budding Tomatoes -> Tomato Vines (climbs ropes!), and Rice -> Rice Panicles. */
@@ -98,8 +94,7 @@ public final class FdCropBehaviors {
         public void randomTick(Object block, Object[] args) {
             var pos = LocationUtils.fromBlockPos(args[2]);
             World world = LevelProxy.INSTANCE.getWorld(args[1]);
-            if (!world.isChunkLoaded(pos.x() >> 4, pos.z() >> 4)
-                    || !Bukkit.isOwnedByCurrentRegion(world, pos.x() >> 4, pos.z() >> 4)) {
+            if (!BlockControllers.ownedChunk(world, pos.x() >> 4, pos.z() >> 4)) {
                 return;
             }
             ImmutableBlockState state = BlockStateUtils.getNullableCustomBlockState(args[0]);
@@ -118,22 +113,17 @@ public final class FdCropBehaviors {
 
         @Override
         public InteractionResult useOnBlock(UseOnContext context, ImmutableBlockState state) {
-            if (context.getPlayer() == null || context.getHand() != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+            if (!FdBehaviorGuards.isMainHand(context)) return InteractionResult.PASS;
             if (CropLoot.isRangeTool(context.getItem())) return InteractionResult.PASS;
             if (this.age == null) return InteractionResult.PASS;
             if (state.get(this.age) < this.maxAge) {
                 return this.bonemeal.useOnBlock(context, state);
             }
             if (!CropSettings.of(state).hand()) return InteractionResult.PASS;
-            Player player = (Player) context.getPlayer().platformPlayer();
-            if (player.getGameMode() == GameMode.SPECTATOR) return InteractionResult.FAIL;
-            World world = (World) context.getLevel().platformWorld();
-            BlockPos pos = context.getClickedPos();
-            Location loc = new Location(world, pos.x(), pos.y(), pos.z());
-            if (!Bukkit.isOwnedByCurrentRegion(player) || !Bukkit.isOwnedByCurrentRegion(loc)
-                    || !BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.BREAK, loc)) {
-                return InteractionResult.FAIL;
-            }
+            var hit = FdBehaviorGuards.interact(null, context, Flag.BREAK);
+            if (hit == null) return InteractionResult.FAIL;
+            World world = hit.world();
+            Location loc = hit.location();
             if (!CraftEngineBlocks.place(loc, state.with(this.age, this.resetAge), false)) {
                 return InteractionResult.FAIL;
             }
@@ -162,8 +152,7 @@ public final class FdCropBehaviors {
         public void randomTick(Object block, Object[] args) {
             var pos = LocationUtils.fromBlockPos(args[2]);
             World world = LevelProxy.INSTANCE.getWorld(args[1]);
-            if (!world.isChunkLoaded(pos.x() >> 4, pos.z() >> 4)
-                    || !Bukkit.isOwnedByCurrentRegion(world, pos.x() >> 4, pos.z() >> 4)) return;
+            if (!BlockControllers.ownedChunk(world, pos.x() >> 4, pos.z() >> 4)) return;
             ImmutableBlockState state = BlockStateUtils.getNullableCustomBlockState(args[0]);
             if (state == null || this.age == null) return;
             if (!supported(args[1], args[2]) || !CropSettings.of(state).grows(10)) return;
@@ -217,8 +206,7 @@ public final class FdCropBehaviors {
         public void randomTick(Object block, Object[] args) {
             var pos = LocationUtils.fromBlockPos(args[2]);
             World world = LevelProxy.INSTANCE.getWorld(args[1]);
-            if (!world.isChunkLoaded(pos.x() >> 4, pos.z() >> 4)
-                    || !Bukkit.isOwnedByCurrentRegion(world, pos.x() >> 4, pos.z() >> 4)) return;
+            if (!BlockControllers.ownedChunk(world, pos.x() >> 4, pos.z() >> 4)) return;
             ImmutableBlockState state = BlockStateUtils.getNullableCustomBlockState(args[0]);
             if (state == null || this.age == null) return;
             if (!supported(args[1], args[2]) || !CropSettings.of(state).grows(10)) return;
@@ -265,21 +253,19 @@ public final class FdCropBehaviors {
 
         @Override
         public InteractionResult useOnBlock(UseOnContext context, ImmutableBlockState state) {
-            if (context.getPlayer() == null || context.getHand() != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+            if (!FdBehaviorGuards.isMainHand(context)) return InteractionResult.PASS;
             if (this.age == null || state.get(this.age) < 3) return InteractionResult.PASS;
-            Player player = (Player) context.getPlayer().platformPlayer();
-            if (player.getGameMode() == GameMode.SPECTATOR) return InteractionResult.FAIL;
-            World world = (World) context.getLevel().platformWorld();
-            BlockPos pos = context.getClickedPos();
-            Location loc = new Location(world, pos.x(), pos.y(), pos.z());
-            if (!Bukkit.isOwnedByCurrentRegion(player) || !Bukkit.isOwnedByCurrentRegion(loc)
-                    || !BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.BREAK, loc)) {
-                return InteractionResult.FAIL;
-            }
+            var hit = FdBehaviorGuards.interact(null, context, Flag.BREAK);
+            if (hit == null) return InteractionResult.FAIL;
+            World world = hit.world();
+            Location loc = hit.location();
             if (!CraftEngineBlocks.place(loc, state.with(this.age, 0), false)) {
                 return InteractionResult.FAIL;
             }
             int qty = 1 + ThreadLocalRandom.current().nextInt(2);
+            if (FarmersDelightIds.TOMATOES_ON_ROPE.equals(state.owner().value().id().asString())) {
+                ict.minesunshineone.farmersdelight.progress.FarmProgress.award(hit.player(), "harvest_ropelogged_tomato");
+            }
             ItemStack tomato = Items.create(FarmersDelightIds.NAMESPACE + ":tomato", qty);
             if (tomato != null) world.dropItemNaturally(loc.clone().add(0.5, 0.4, 0.5), tomato);
             if (ThreadLocalRandom.current().nextDouble() < 0.05) {
@@ -306,8 +292,7 @@ public final class FdCropBehaviors {
         public void randomTick(Object block, Object[] args) {
             var pos = LocationUtils.fromBlockPos(args[2]);
             World world = LevelProxy.INSTANCE.getWorld(args[1]);
-            if (!world.isChunkLoaded(pos.x() >> 4, pos.z() >> 4)
-                    || !Bukkit.isOwnedByCurrentRegion(world, pos.x() >> 4, pos.z() >> 4)) return;
+            if (!BlockControllers.ownedChunk(world, pos.x() >> 4, pos.z() >> 4)) return;
             ImmutableBlockState state = BlockStateUtils.getNullableCustomBlockState(args[0]);
             if (state == null || this.age == null) return;
             if (!CropSettings.of(state).grows(10)) return;

@@ -1,0 +1,25 @@
+{
+  "parent": "kaleidoscope_farmersdelight:main/root",
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.kaleidoscope_farmersdelight.place_campfire.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:campfire"
+    },
+    "title": {
+      "translate": "advancements.kaleidoscope_farmersdelight.place_campfire.title"
+    }
+  },
+  "requirements": [
+    [
+      "event"
+    ]
+  ]
+}

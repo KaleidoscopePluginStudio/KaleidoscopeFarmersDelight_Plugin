@@ -23,8 +23,6 @@ public final class FarmersDelightIds {
     public static final String COOKING_POT = NAMESPACE + ":cooking_pot";
     public static final String SKILLET = NAMESPACE + ":skillet";
     public static final String CUTTING_BOARD = NAMESPACE + ":cutting_board";
-    public static final String WOODEN_BASKET = NAMESPACE + ":wooden_basket";
-    public static final String BAMBOO_BASKET = NAMESPACE + ":bamboo_basket";
 
     // Soil & compost
     public static final String ORGANIC_COMPOST = NAMESPACE + ":organic_compost";
@@ -70,6 +68,7 @@ public final class FarmersDelightIds {
     public static final List<String> KNIVES = List.of(
             NAMESPACE + ":flint_knife",
             NAMESPACE + ":iron_knife",
+            NAMESPACE + ":copper_knife",
             NAMESPACE + ":golden_knife",
             NAMESPACE + ":diamond_knife",
             NAMESPACE + ":netherite_knife"
@@ -80,6 +79,7 @@ public final class FarmersDelightIds {
     public static final Map<String, String> KNIFE_REPAIR_MATERIALS = Map.of(
             NAMESPACE + ":flint_knife", "minecraft:flint",
             NAMESPACE + ":iron_knife", "minecraft:iron_ingot",
+            NAMESPACE + ":copper_knife", "minecraft:copper_ingot",
             NAMESPACE + ":golden_knife", "minecraft:gold_ingot",
             NAMESPACE + ":diamond_knife", "minecraft:diamond",
             NAMESPACE + ":netherite_knife", "minecraft:netherite_ingot"
@@ -87,6 +87,7 @@ public final class FarmersDelightIds {
 
     public static final List<String> CABINETS = List.of(
             NAMESPACE + ":oak_cabinet",
+            NAMESPACE + ":pale_oak_cabinet",
             NAMESPACE + ":spruce_cabinet",
             NAMESPACE + ":birch_cabinet",
             NAMESPACE + ":jungle_cabinet",
@@ -106,6 +107,8 @@ public final class FarmersDelightIds {
             NAMESPACE + ":pumpkin_pie"
     );
 
+    public static final Set<String> PIE_SET = Set.copyOf(PIES);
+
     public static final List<String> FEASTS = List.of(
             NAMESPACE + ":roast_chicken_block",
             NAMESPACE + ":stuffed_pumpkin_block",
@@ -115,11 +118,9 @@ public final class FarmersDelightIds {
             NAMESPACE + ":rice_roll_medley_block"
     );
 
-    private FarmersDelightIds() { }
+    public static final Set<String> FEAST_SET = Set.copyOf(FEASTS);
 
-    public static boolean isFdKnife(ItemStack stack) {
-        return stack != null && !stack.isEmpty() && KNIFE_SET.contains(Items.id(stack));
-    }
+    private FarmersDelightIds() { }
 
     public static boolean isAnyKnife(ItemStack stack) {
         if (stack == null || stack.isEmpty()) {
@@ -131,11 +132,11 @@ public final class FarmersDelightIds {
         }
         try {
             var knives = net.kaleidoscope.cookery.api.KaleidoscopeCookeryAPI.choppingBoardKnives();
-            if (knives.isRegistered("craftengine:" + id) || knives.isRegistered(id)) {
+            if (knives.isRegistered(id) || knives.isRegistered("craftengine:" + id)) {
                 return true;
             }
             return net.kaleidoscope.cookery.api.KaleidoscopeCookeryAPI.itemTags()
-                    .matchesId(KITCHEN_KNIFE_TAG, Key.of(id));
+                    .matchesId(KITCHEN_KNIFE_TAG, Key.ofCached(id));
         } catch (Throwable ignored) {
             return false;
         }
@@ -194,6 +195,10 @@ public final class FarmersDelightIds {
             return true;
         }
         Material belowType = below.getType();
+        var custom = CraftEngineBlocks.getCustomBlockState(below);
+        if (custom != null && !custom.isEmpty() && (NAMESPACE + ":tray").equals(custom.owner().value().id().asString())) {
+            return isHeatSource(below.getRelative(0, -1, 0));
+        }
         if (belowType == Material.IRON_TRAPDOOR || belowType == Material.IRON_BARS
                 || belowType == Material.HOPPER || belowType == Material.CAULDRON) {
             return isHeatSource(below.getRelative(0, -1, 0));

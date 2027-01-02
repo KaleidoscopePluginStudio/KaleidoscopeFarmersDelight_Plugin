@@ -205,13 +205,13 @@ public final class BuildingBehaviors {
                     if (!below.getType().isAir() || !protection.test(player, Flag.PLACE, target)) return InteractionResult.FAIL;
                     var next = connected(context.getLevel().minecraftWorld(), LocationUtils.toBlockPos(target), blockDefinition.defaultState(), false);
                     if (!CraftEngineBlocks.place(target, next, true)) return InteractionResult.FAIL;
-                    if (!creative) held.setAmount(held.getAmount() - 1);
+                    Items.consume(player, held);
                 } else {
                     if (!protection.test(player, Flag.BREAK, bottom.getLocation())) return InteractionResult.FAIL;
                     ItemStack refund = Items.create(FarmersDelightIds.ROPE, 1);
                     if (!creative && (refund == null || !fits(player, refund))) return InteractionResult.FAIL;
                     if (!rope(bottom) || !CraftEngineBlocks.remove(bottom, player, false, false, true)) return InteractionResult.FAIL;
-                    if (!creative) player.getInventory().addItem(refund).values().forEach(item -> world.dropItemNaturally(at, item));
+                    if (!creative) Items.give(player, refund);
                 }
                 return InteractionResult.SUCCESS_AND_CANCEL;
             }
@@ -308,18 +308,13 @@ public final class BuildingBehaviors {
 
         @Override
         public InteractionResult useOnBlock(UseOnContext context, ImmutableBlockState state) {
-            if (context.getPlayer() == null || context.getHand() != InteractionHand.MAIN_HAND) {
+            if (!FdBehaviorGuards.isMainHand(context)) {
                 return InteractionResult.PASS;
             }
-            Player player = (Player) context.getPlayer().platformPlayer();
-            if (player.getGameMode() == GameMode.SPECTATOR) return InteractionResult.FAIL;
-            World world = (World) context.getLevel().platformWorld();
-            BlockPos pos = context.getClickedPos();
-            Location loc = new Location(world, pos.x(), pos.y(), pos.z());
-            if (!Bukkit.isOwnedByCurrentRegion(player) || !Bukkit.isOwnedByCurrentRegion(loc)
-                    || !BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.INTERACT, loc)) {
-                return InteractionResult.FAIL;
-            }
+            var hit = FdBehaviorGuards.interact(null, context, Flag.INTERACT);
+            if (hit == null) return InteractionResult.FAIL;
+            World world = hit.world();
+            Location loc = hit.location();
             var openProp = state.<Boolean>getProperty("open");
             if (openProp == null) return InteractionResult.PASS;
             boolean nextOpen = !Boolean.TRUE.equals(state.get(openProp));
@@ -470,8 +465,9 @@ public final class BuildingBehaviors {
             if (player.getGameMode() == GameMode.CREATIVE || player.isSneaking()) return;
             Location to = event.getTo();
             if (!Bukkit.isOwnedByCurrentRegion(to) || !to.isChunkLoaded()) return;
-            ImmutableBlockState belowCe = CraftEngineBlocks.getCustomBlockState(
-                    to.getWorld().getBlockAt(to.getBlockX(), Location.locToBlock(to.getY() - 0.2), to.getBlockZ()));
+            Block below = to.getWorld().getBlockAt(to.getBlockX(), Location.locToBlock(to.getY() - 0.2), to.getBlockZ());
+            if (below.getType().isAir()) return;
+            ImmutableBlockState belowCe = CraftEngineBlocks.getCustomBlockState(below);
             if (belowCe != null && !belowCe.isEmpty() && FarmersDelightIds.STOVE.equals(belowCe.owner().value().id().asString())) {
                 var lit = belowCe.<Boolean>getProperty("lit");
                 if (lit != null && Boolean.TRUE.equals(belowCe.get(lit)) && !player.hasPotionEffect(PotionEffectType.FIRE_RESISTANCE)) {

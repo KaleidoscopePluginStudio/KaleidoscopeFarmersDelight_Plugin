@@ -1,0 +1,276 @@
+items:
+  kaleidoscope_farmersdelight:apple_crate:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.apple_crate>'
+    model: kaleidoscope_farmersdelight:item/apple_crate
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:apple_crate
+  show:kaleidoscope_farmersdelight/apple_crate:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.apple_crate>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/apple_crate
+  kaleidoscope_farmersdelight:golden_apple_crate:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.golden_apple_crate>'
+    model: kaleidoscope_farmersdelight:item/golden_apple_crate
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:golden_apple_crate
+  show:kaleidoscope_farmersdelight/golden_apple_crate:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.golden_apple_crate>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/golden_apple_crate
+  kaleidoscope_farmersdelight:golden_carrot_crate:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.golden_carrot_crate>'
+    model: kaleidoscope_farmersdelight:item/golden_carrot_crate
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:golden_carrot_crate
+  show:kaleidoscope_farmersdelight/golden_carrot_crate:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.golden_carrot_crate>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/golden_carrot_crate
+  kaleidoscope_farmersdelight:chorus_fruit_crate:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.chorus_fruit_crate>'
+    model: kaleidoscope_farmersdelight:item/chorus_fruit_crate
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:chorus_fruit_crate
+  show:kaleidoscope_farmersdelight/chorus_fruit_crate:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.chorus_fruit_crate>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/chorus_fruit_crate
+  kaleidoscope_farmersdelight:brown_mushroom_crate:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.brown_mushroom_crate>'
+    model: kaleidoscope_farmersdelight:item/brown_mushroom_crate
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:brown_mushroom_crate
+  show:kaleidoscope_farmersdelight/brown_mushroom_crate:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.brown_mushroom_crate>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/brown_mushroom_crate
+  kaleidoscope_farmersdelight:red_mushroom_crate:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.red_mushroom_crate>'
+    model: kaleidoscope_farmersdelight:item/red_mushroom_crate
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:red_mushroom_crate
+  show:kaleidoscope_farmersdelight/red_mushroom_crate:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.red_mushroom_crate>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/red_mushroom_crate
+  kaleidoscope_farmersdelight:cocoa_beans_bag:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.cocoa_beans_bag>'
+    model: kaleidoscope_farmersdelight:item/cocoa_beans_bag
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:cocoa_beans_bag
+  show:kaleidoscope_farmersdelight/cocoa_beans_bag:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.cocoa_beans_bag>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/cocoa_beans_bag
+  kaleidoscope_farmersdelight:glow_berries_bag:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.glow_berries_bag>'
+    model: kaleidoscope_farmersdelight:item/glow_berries_bag
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:glow_berries_bag
+  show:kaleidoscope_farmersdelight/glow_berries_bag:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.glow_berries_bag>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/glow_berries_bag
+  kaleidoscope_farmersdelight:sweet_berries_bag:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.sweet_berries_bag>'
+    model: kaleidoscope_farmersdelight:item/sweet_berries_bag
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:sweet_berries_bag
+  show:kaleidoscope_farmersdelight/sweet_berries_bag:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.sweet_berries_bag>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/sweet_berries_bag
+  kaleidoscope_farmersdelight:egg_carton:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.egg_carton>'
+    model: kaleidoscope_farmersdelight:item/egg_carton
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:egg_carton
+  show:kaleidoscope_farmersdelight/egg_carton:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.egg_carton>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/egg_carton
+  kaleidoscope_farmersdelight:jug:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.jug>'
+      lore:
+        - '<gray><!i><lang:tooltip.kaleidoscope_farmersdelight.jug>'
+      components:
+        minecraft:max_stack_size: 1
+    model: kaleidoscope_farmersdelight:item/jug
+    behavior:
+      type: kaleidoscope_farmersdelight:jug
+  show:kaleidoscope_farmersdelight/jug:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.jug>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/jug
+  kaleidoscope_farmersdelight:glass_jug:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.glass_jug>'
+      lore:
+        - '<gray><!i><lang:tooltip.kaleidoscope_farmersdelight.jug>'
+      components:
+        minecraft:max_stack_size: 1
+    model: kaleidoscope_farmersdelight:item/glass_jug
+    behavior:
+      type: kaleidoscope_farmersdelight:jug
+  show:kaleidoscope_farmersdelight/glass_jug:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.glass_jug>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/glass_jug
+  kaleidoscope_farmersdelight:tray:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.tray>'
+    model: kaleidoscope_farmersdelight:item/tray
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:tray
+  show:kaleidoscope_farmersdelight/tray:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.tray>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/tray
+  kaleidoscope_farmersdelight:pale_oak_cabinet:
+    material: minecraft:paper
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.pale_oak_cabinet>'
+    model: kaleidoscope_farmersdelight:item/pale_oak_cabinet
+    behavior:
+      type: block_item
+      block: kaleidoscope_farmersdelight:pale_oak_cabinet
+  show:kaleidoscope_farmersdelight/jug_liquid:
+    material: minecraft:leather_horse_armor
+    data:
+      item_name: '<!i><lang:block.kaleidoscope_farmersdelight.glass_jug>'
+    model:
+      type: model
+      model: kaleidoscope_farmersdelight:block/jug_liquid
+      tints:
+        - type: dye
+          default: 8435924
+  kaleidoscope_farmersdelight:meat_skewer:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.meat_skewer>'
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 1.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:stick
+    model: kaleidoscope_farmersdelight:item/meat_skewer
+  kaleidoscope_farmersdelight:cooked_meat_skewer:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cooked_meat_skewer>'
+      components:
+        minecraft:food:
+          nutrition: 8
+          saturation: 9.6
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:stick
+    model: kaleidoscope_farmersdelight:item/cooked_meat_skewer
+  kaleidoscope_farmersdelight:vegetable_skewer:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.vegetable_skewer>'
+      components:
+        minecraft:food:
+          nutrition: 3
+          saturation: 1.8
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:stick
+    model: kaleidoscope_farmersdelight:item/vegetable_skewer
+  kaleidoscope_farmersdelight:cooked_vegetable_skewer:
+    material: minecraft:apple
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.cooked_vegetable_skewer>'
+      components:
+        minecraft:food:
+          nutrition: 6
+          saturation: 7.2
+          can_always_eat: false
+        minecraft:consumable:
+          consume_seconds: 1.6
+          animation: eat
+      '$$>=26.3':
+        remove_components:
+          - minecraft:compostable
+      use_remainder:
+        id: minecraft:stick
+    model: kaleidoscope_farmersdelight:item/cooked_vegetable_skewer
+  kaleidoscope_farmersdelight:copper_knife:
+    $$>=1.21.9:
+      material: minecraft:copper_sword
+    $$<1.21.9:
+      material: minecraft:stone_sword
+    data:
+      item_name: '<!i><lang:item.kaleidoscope_farmersdelight.copper_knife>'
+      components:
+        minecraft:max_damage: 190
+    model: kaleidoscope_farmersdelight:item/copper_knife

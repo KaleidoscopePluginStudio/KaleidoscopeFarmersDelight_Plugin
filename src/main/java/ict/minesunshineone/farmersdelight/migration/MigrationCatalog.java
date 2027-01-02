@@ -2,12 +2,12 @@ package ict.minesunshineone.farmersdelight.migration;
 
 import ict.minesunshineone.farmersdelight.plugin.FarmersDelightIds;
 import java.io.IOException;
-import java.nio.file.Files;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
 import net.kaleidoscope.lib.item.Items;
+import net.kaleidoscope.lib.util.AtomicFiles;
 import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
 import net.momirealms.craftengine.bukkit.api.CraftEngineItems;
 import net.momirealms.craftengine.core.plugin.CraftEngine;
@@ -52,14 +52,9 @@ public final class MigrationCatalog {
             if (items == 0 || blocks == 0 || CraftEngine.instance().isReloading()) throw new IOException("CE not ready");
             Collections.sort(entries);
             entries.addFirst("KFD1\t" + VersionHelper.WORLD_VERSION);
-            Path folder = owner.getDataFolder().toPath();
-            Path temp = Files.createTempFile(folder, "migration-", ".tmp");
-            try {
-                Files.write(temp, entries);
-                Files.move(temp, folder.resolve("migration-target.tsv"), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-            } finally {
-                Files.deleteIfExists(temp);
-            }
+            Path target = owner.getDataFolder().toPath().resolve("migration-target.tsv");
+            String payload = String.join(System.lineSeparator(), entries) + System.lineSeparator();
+            AtomicFiles.writeAtomic(target, payload.getBytes(StandardCharsets.UTF_8));
             sender.sendMessage("KFD migration-target.tsv: states=" + blocks + ", items=" + items);
         } catch (IOException | RuntimeException failure) {
             owner.getLogger().log(java.util.logging.Level.SEVERE, "Migration export failed; do not use a stale catalog", failure);

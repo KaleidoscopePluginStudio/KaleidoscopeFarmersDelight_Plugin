@@ -1554,3 +1554,13 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.black_hanging_canvas_sign>
     material: minecraft:paper
     model: kaleidoscope_farmersdelight:block/canvas_sign/black_attached
+  show:kaleidoscope_farmersdelight/cabinet/pale_oak_closed:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.pale_oak_cabinet>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/pale_oak_cabinet
+  show:kaleidoscope_farmersdelight/cabinet/pale_oak_open:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_farmersdelight.pale_oak_cabinet>
+    material: minecraft:paper
+    model: kaleidoscope_farmersdelight:block/pale_oak_cabinet_open

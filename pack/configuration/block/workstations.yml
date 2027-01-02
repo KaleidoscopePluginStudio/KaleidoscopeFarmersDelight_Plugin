@@ -1315,3 +1315,41 @@ blocks:
           entries:
             - type: item
               item: kaleidoscope_farmersdelight:warped_cabinet
+  kaleidoscope_farmersdelight:pale_oak_cabinet:
+    settings:
+      hardness: 2.5
+      resistance: 2.5
+      push_reaction: immoveable
+      item: kaleidoscope_farmersdelight:pale_oak_cabinet
+      tags:
+        - minecraft:mineable/axe
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+    behavior:
+      type: kaleidoscope_farmersdelight:cabinet
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        open:
+          type: kaleidoscope_farmersdelight:cabinet_door
+          default: false
+      appearances:
+        closed:
+          state: minecraft:barrier
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+          entries:
+            - type: item
+              item: kaleidoscope_farmersdelight:pale_oak_cabinet

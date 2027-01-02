@@ -1,11 +1,15 @@
 plugins { id 'java' }
 
 group = 'ict.minesunshineone'
-version = providers.gradleProperty('version').orElse('27.1.1').get()
+version = providers.gradleProperty('version').orElse('27.1.2').get()
 
 repositories {
     mavenLocal()
     mavenCentral()
+    maven {
+        url = 'https://repo.extendedclip.com/releases/'
+        content { includeGroup 'me.clip' }
+    }
     maven { url = 'https://repo.papermc.io/repository/maven-public/' }
     maven { url = 'https://repo.momirealms.net/releases/' }
     if (providers.gradleProperty('craftEngineVersion').orElse('').get().endsWith('-SNAPSHOT')) {
@@ -18,8 +22,8 @@ repositories {
 }
 
 def craftEngineVersion = providers.gradleProperty('craftEngineVersion').orElse('26.12').get()
-def kaleidoscopeLibVersion = providers.gradleProperty('kaleidoscopeLibVersion').orElse('27.1.1').get()
-def kaleidoscopeCookeryVersion = providers.gradleProperty('kaleidoscopeCookeryVersion').orElse('27.1.1').get()
+def kaleidoscopeLibVersion = providers.gradleProperty('kaleidoscopeLibVersion').orElse('27.1.2').get()
+def kaleidoscopeCookeryVersion = providers.gradleProperty('kaleidoscopeCookeryVersion').orElse('27.1.2').get()
 def serverDir = providers.gradleProperty('serverDir').orElse(providers.environmentVariable('KALEIDOSCOPE_SERVER_DIR'))
 def serverHome = file(serverDir.orElse('local-server').get())
 def detectServerJar = { File home ->
@@ -56,6 +60,7 @@ sourceSets {
 }
 
 dependencies {
+    compileOnly 'me.clip:placeholderapi:2.11.6'
     compileOnly 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
     compileOnly "net.momirealms:craft-engine-core:${craftEngineVersion}"
     compileOnly "net.momirealms:craft-engine-bukkit:${craftEngineVersion}"
@@ -75,15 +80,6 @@ dependencies {
         include 'netty-transport/**/*.jar', 'netty-common/**/*.jar', 'netty-buffer/**/*.jar'
     }
     compatCompileOnly fileTree(new File(serverHome, 'libraries/com/mojang/datafixerupper')) { include '**/*.jar' }
-
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
-    testImplementation 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
-    testImplementation "net.momirealms:craft-engine-core:${craftEngineVersion}"
-    testImplementation "net.momirealms:craft-engine-bukkit:${craftEngineVersion}"
-    testImplementation "net.momirealms:craft-engine-bukkit-proxy:${craftEngineVersion}"
-    testImplementation "net.kaleidoscope:kaleidoscope-lib:${kaleidoscopeLibVersion}"
-    testImplementation "net.kaleidoscope:kaleidoscope-cookery:${kaleidoscopeCookeryVersion}"
 }
 
 sourceSets.named('compat') {
@@ -99,10 +95,6 @@ tasks.named('compileCompatJava') {
             throw new GradleException('Set -PserverDir to an initialized 26.3 server directory with CraftEngine 26.12.')
         }
     }
-}
-
-tasks.named('test') {
-    useJUnitPlatform()
 }
 
 def includeResourcePack = providers.gradleProperty('includeResourcePack').map { it.toBoolean() }.orElse(true).get()
@@ -172,13 +164,17 @@ if (includeResourcePack) {
     }
 }
 
-tasks.named('test') {
-    dependsOn bakeRopes
-    inputs.dir(bakedModels)
-    inputs.dir('pack/configuration')
+def bundleAdvancements = tasks.register('bundleAdvancements', Zip) {
+    from layout.projectDirectory.dir('src/main/datapack')
+    destinationDirectory = layout.buildDirectory.dir('generated/datapack')
+    archiveFileName = 'advancement-data.zip'
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
 }
 
 processResources {
+    inputs.property('pluginVersion', project.version.toString())
+    from(bundleAdvancements.flatMap { it.archiveFile })
     from(bundleCraftEnginePack.flatMap { it.archiveFile })
     filesMatching(['paper-plugin.yml']) { expand(version: project.version) }
 }

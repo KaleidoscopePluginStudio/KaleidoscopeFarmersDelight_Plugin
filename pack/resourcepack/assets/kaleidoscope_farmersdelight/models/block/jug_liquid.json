@@ -1,0 +1,47 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "white": "kaleidoscope_farmersdelight:block/pantry_white",
+    "particle": "kaleidoscope_farmersdelight:block/pantry_white"
+  },
+  "elements": [
+    {
+      "from": [
+        2.3,
+        0,
+        2.3
+      ],
+      "to": [
+        13.7,
+        16,
+        13.7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#white",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#white",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#white",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#white",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#white",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#white",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

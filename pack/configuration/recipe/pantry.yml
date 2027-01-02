@@ -1,0 +1,307 @@
+recipes:
+  kaleidoscope_farmersdelight:apple_crate:
+    type: shaped
+    pattern:
+      - '###'
+      - '###'
+      - '###'
+    ingredients:
+      '#': minecraft:apple
+    result:
+      id: kaleidoscope_farmersdelight:apple_crate
+      count: 1
+  kaleidoscope_farmersdelight:unpack_apple_crate:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_farmersdelight:apple_crate
+    result:
+      id: minecraft:apple
+      count: 9
+  kaleidoscope_farmersdelight:golden_apple_crate:
+    type: shaped
+    pattern:
+      - '###'
+      - '###'
+      - '###'
+    ingredients:
+      '#': minecraft:golden_apple
+    result:
+      id: kaleidoscope_farmersdelight:golden_apple_crate
+      count: 1
+  kaleidoscope_farmersdelight:unpack_golden_apple_crate:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_farmersdelight:golden_apple_crate
+    result:
+      id: minecraft:golden_apple
+      count: 9
+  kaleidoscope_farmersdelight:golden_carrot_crate:
+    type: shaped
+    pattern:
+      - '###'
+      - '###'
+      - '###'
+    ingredients:
+      '#': minecraft:golden_carrot
+    result:
+      id: kaleidoscope_farmersdelight:golden_carrot_crate
+      count: 1
+  kaleidoscope_farmersdelight:unpack_golden_carrot_crate:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_farmersdelight:golden_carrot_crate
+    result:
+      id: minecraft:golden_carrot
+      count: 9
+  kaleidoscope_farmersdelight:chorus_fruit_crate:
+    type: shaped
+    pattern:
+      - '###'
+      - '###'
+      - '###'
+    ingredients:
+      '#': minecraft:chorus_fruit
+    result:
+      id: kaleidoscope_farmersdelight:chorus_fruit_crate
+      count: 1
+  kaleidoscope_farmersdelight:unpack_chorus_fruit_crate:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_farmersdelight:chorus_fruit_crate
+    result:
+      id: minecraft:chorus_fruit
+      count: 9
+  kaleidoscope_farmersdelight:brown_mushroom_crate:
+    type: shaped
+    pattern:
+      - '###'
+      - '###'
+      - '###'
+    ingredients:
+      '#': minecraft:brown_mushroom
+    result:
+      id: kaleidoscope_farmersdelight:brown_mushroom_crate
+      count: 1
+  kaleidoscope_farmersdelight:unpack_brown_mushroom_crate:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_farmersdelight:brown_mushroom_crate
+    result:
+      id: minecraft:brown_mushroom
+      count: 9
+  kaleidoscope_farmersdelight:red_mushroom_crate:
+    type: shaped
+    pattern:
+      - '###'
+      - '###'
+      - '###'
+    ingredients:
+      '#': minecraft:red_mushroom
+    result:
+      id: kaleidoscope_farmersdelight:red_mushroom_crate
+      count: 1
+  kaleidoscope_farmersdelight:unpack_red_mushroom_crate:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_farmersdelight:red_mushroom_crate
+    result:
+      id: minecraft:red_mushroom
+      count: 9
+  kaleidoscope_farmersdelight:cocoa_beans_bag:
+    type: shaped
+    pattern:
+      - '###'
+      - '###'
+      - '###'
+    ingredients:
+      '#': minecraft:cocoa_beans
+    result:
+      id: kaleidoscope_farmersdelight:cocoa_beans_bag
+      count: 1
+  kaleidoscope_farmersdelight:unpack_cocoa_beans_bag:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_farmersdelight:cocoa_beans_bag
+    result:
+      id: minecraft:cocoa_beans
+      count: 9
+  kaleidoscope_farmersdelight:glow_berries_bag:
+    type: shaped
+    pattern:
+      - '###'
+      - '###'
+      - '###'
+    ingredients:
+      '#': minecraft:glow_berries
+    result:
+      id: kaleidoscope_farmersdelight:glow_berries_bag
+      count: 1
+  kaleidoscope_farmersdelight:unpack_glow_berries_bag:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_farmersdelight:glow_berries_bag
+    result:
+      id: minecraft:glow_berries
+      count: 9
+  kaleidoscope_farmersdelight:sweet_berries_bag:
+    type: shaped
+    pattern:
+      - '###'
+      - '###'
+      - '###'
+    ingredients:
+      '#': minecraft:sweet_berries
+    result:
+      id: kaleidoscope_farmersdelight:sweet_berries_bag
+      count: 1
+  kaleidoscope_farmersdelight:unpack_sweet_berries_bag:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_farmersdelight:sweet_berries_bag
+    result:
+      id: minecraft:sweet_berries
+      count: 9
+  kaleidoscope_farmersdelight:egg_carton:
+    type: shaped
+    pattern:
+      - '###'
+      - '###'
+      - '###'
+    ingredients:
+      '#': minecraft:egg
+    result:
+      id: kaleidoscope_farmersdelight:egg_carton
+      count: 1
+  kaleidoscope_farmersdelight:unpack_egg_carton:
+    type: shapeless
+    ingredients:
+      - kaleidoscope_farmersdelight:egg_carton
+    result:
+      id: minecraft:egg
+      count: 9
+  kaleidoscope_farmersdelight:copper_knife:
+    type: shaped
+    pattern:
+      - m
+      - s
+    ingredients:
+      m: minecraft:copper_ingot
+      s: minecraft:stick
+    result:
+      id: kaleidoscope_farmersdelight:copper_knife
+      count: 1
+  $$>=1.21.4:
+    kaleidoscope_farmersdelight:pale_oak_cabinet:
+      type: shaped
+      pattern:
+        - ___
+        - D D
+        - ___
+      ingredients:
+        D: minecraft:pale_oak_trapdoor
+        _: minecraft:pale_oak_slab
+      result:
+        id: kaleidoscope_farmersdelight:pale_oak_cabinet
+        count: 1
+  kaleidoscope_farmersdelight:jug:
+    type: shaped
+    pattern: [" B ", "B B", "BBB"]
+    ingredients:
+      B: minecraft:brick
+    result:
+      id: kaleidoscope_farmersdelight:jug
+      count: 1
+  kaleidoscope_farmersdelight:glass_jug:
+    type: shaped
+    pattern: [" G ", "G G", "GGG"]
+    ingredients:
+      G: minecraft:glass
+    result:
+      id: kaleidoscope_farmersdelight:glass_jug
+      count: 1
+  kaleidoscope_farmersdelight:tray:
+    type: shaped
+    pattern: ["I I", "III"]
+    ingredients:
+      I: minecraft:iron_ingot
+    result:
+      id: kaleidoscope_farmersdelight:tray
+      count: 1
+  kaleidoscope_farmersdelight:meat_skewer:
+    type: shapeless
+    ingredients:
+      - minecraft:stick
+      - ["kaleidoscope_farmersdelight:minced_beef", "kaleidoscope_farmersdelight:bacon", "kaleidoscope_farmersdelight:chicken_cuts", "kaleidoscope_farmersdelight:mutton_chops"]
+      - ["kaleidoscope_farmersdelight:minced_beef", "kaleidoscope_farmersdelight:bacon", "kaleidoscope_farmersdelight:chicken_cuts", "kaleidoscope_farmersdelight:mutton_chops"]
+    result:
+      id: kaleidoscope_farmersdelight:meat_skewer
+      count: 1
+  kaleidoscope_farmersdelight:cooked_meat_skewer:
+    type: smelting
+    category: food
+    ingredients:
+      - kaleidoscope_farmersdelight:meat_skewer
+    result:
+      id: kaleidoscope_farmersdelight:cooked_meat_skewer
+      count: 1
+    time: 200
+    experience: 0.35
+  kaleidoscope_farmersdelight:cooked_meat_skewer_from_smoking:
+    type: smoking
+    category: food
+    ingredients:
+      - kaleidoscope_farmersdelight:meat_skewer
+    result:
+      id: kaleidoscope_farmersdelight:cooked_meat_skewer
+      count: 1
+    time: 100
+    experience: 0.35
+  kaleidoscope_farmersdelight:cooked_meat_skewer_from_campfire_cooking:
+    type: campfire_cooking
+    category: food
+    ingredients:
+      - kaleidoscope_farmersdelight:meat_skewer
+    result:
+      id: kaleidoscope_farmersdelight:cooked_meat_skewer
+      count: 1
+    time: 600
+    experience: 0.35
+  kaleidoscope_farmersdelight:vegetable_skewer:
+    type: shapeless
+    ingredients:
+      - minecraft:stick
+      - ["kaleidoscope_farmersdelight:cabbage", "kaleidoscope_farmersdelight:tomato", "kaleidoscope_farmersdelight:onion"]
+      - ["kaleidoscope_farmersdelight:cabbage", "kaleidoscope_farmersdelight:tomato", "kaleidoscope_farmersdelight:onion"]
+    result:
+      id: kaleidoscope_farmersdelight:vegetable_skewer
+      count: 1
+  kaleidoscope_farmersdelight:cooked_vegetable_skewer:
+    type: smelting
+    category: food
+    ingredients:
+      - kaleidoscope_farmersdelight:vegetable_skewer
+    result:
+      id: kaleidoscope_farmersdelight:cooked_vegetable_skewer
+      count: 1
+    time: 200
+    experience: 0.35
+  kaleidoscope_farmersdelight:cooked_vegetable_skewer_from_smoking:
+    type: smoking
+    category: food
+    ingredients:
+      - kaleidoscope_farmersdelight:vegetable_skewer
+    result:
+      id: kaleidoscope_farmersdelight:cooked_vegetable_skewer
+      count: 1
+    time: 100
+    experience: 0.35
+  kaleidoscope_farmersdelight:cooked_vegetable_skewer_from_campfire_cooking:
+    type: campfire_cooking
+    category: food
+    ingredients:
+      - kaleidoscope_farmersdelight:vegetable_skewer
+    result:
+      id: kaleidoscope_farmersdelight:cooked_vegetable_skewer
+      count: 1
+    time: 600
+    experience: 0.35

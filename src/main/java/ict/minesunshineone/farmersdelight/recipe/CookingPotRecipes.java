@@ -143,17 +143,6 @@ public final class CookingPotRecipes extends ItemRecipeCatalog<CookingPotRecipes
         return index().recipes();
     }
 
-    /** Matches an unordered set of up to 6 non-empty ingredient items against all enabled Cooking Pot recipes. */
-    public Recipe match(List<ItemStack> inputStacks) {
-        List<String> present = new ArrayList<>(6);
-        for (ItemStack stack : inputStacks) {
-            if (stack != null && !stack.isEmpty()) {
-                present.add(Items.id(stack));
-            }
-        }
-        return matchIds(present, index(), interopAliases);
-    }
-
     private static Recipe matchIds(List<String> present, Index index, Map<String, Set<String>> aliases) {
         if (present.isEmpty()) return null;
         for (Recipe recipe : index.byIngredientCount().getOrDefault(present.size(), List.of())) {
@@ -174,6 +163,10 @@ public final class CookingPotRecipes extends ItemRecipeCatalog<CookingPotRecipes
         private Map<String, Set<String>> aliases;
         private Object policy;
         private Recipe result;
+
+        public boolean isStale() {
+            return index() != catalog || interopAliases != aliases || CraftingPolicy.revision() != policy;
+        }
 
         public Recipe resolve(org.bukkit.inventory.Inventory inventory, int[] slots) {
             Index current = index();

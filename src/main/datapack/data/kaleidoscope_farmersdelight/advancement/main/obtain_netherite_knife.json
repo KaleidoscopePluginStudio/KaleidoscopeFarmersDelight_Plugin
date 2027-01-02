@@ -1,0 +1,31 @@
+{
+  "parent": "kaleidoscope_farmersdelight:main/use_cutting_board",
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.kaleidoscope_farmersdelight.obtain_netherite_knife.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "kaleidoscope_farmersdelight:netherite_knife"
+      }
+    },
+    "title": {
+      "translate": "advancements.kaleidoscope_farmersdelight.obtain_netherite_knife.title"
+    }
+  },
+  "requirements": [
+    [
+      "event"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

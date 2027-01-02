@@ -1,0 +1,28 @@
+{
+  "parent": "kaleidoscope_farmersdelight:main/place_organic_compost",
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.kaleidoscope_farmersdelight.get_rich_soil.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "kaleidoscope_farmersdelight:rich_soil"
+      }
+    },
+    "title": {
+      "translate": "advancements.kaleidoscope_farmersdelight.get_rich_soil.title"
+    }
+  },
+  "requirements": [
+    [
+      "event"
+    ]
+  ]
+}

@@ -24,6 +24,7 @@ loot-sources:
               items:
                 - kaleidoscope_farmersdelight:flint_knife
                 - kaleidoscope_farmersdelight:iron_knife
+                - kaleidoscope_farmersdelight:copper_knife
                 - kaleidoscope_farmersdelight:golden_knife
                 - kaleidoscope_farmersdelight:diamond_knife
                 - kaleidoscope_farmersdelight:netherite_knife
@@ -60,6 +61,7 @@ loot-sources:
               items:
                 - kaleidoscope_farmersdelight:flint_knife
                 - kaleidoscope_farmersdelight:iron_knife
+                - kaleidoscope_farmersdelight:copper_knife
                 - kaleidoscope_farmersdelight:golden_knife
                 - kaleidoscope_farmersdelight:diamond_knife
                 - kaleidoscope_farmersdelight:netherite_knife
@@ -94,6 +96,7 @@ loot-sources:
               items:
                 - kaleidoscope_farmersdelight:flint_knife
                 - kaleidoscope_farmersdelight:iron_knife
+                - kaleidoscope_farmersdelight:copper_knife
                 - kaleidoscope_farmersdelight:golden_knife
                 - kaleidoscope_farmersdelight:diamond_knife
                 - kaleidoscope_farmersdelight:netherite_knife
@@ -128,6 +131,7 @@ loot-sources:
               items:
                 - kaleidoscope_farmersdelight:flint_knife
                 - kaleidoscope_farmersdelight:iron_knife
+                - kaleidoscope_farmersdelight:copper_knife
                 - kaleidoscope_farmersdelight:golden_knife
                 - kaleidoscope_farmersdelight:diamond_knife
                 - kaleidoscope_farmersdelight:netherite_knife
@@ -162,6 +166,7 @@ loot-sources:
               items:
                 - kaleidoscope_farmersdelight:flint_knife
                 - kaleidoscope_farmersdelight:iron_knife
+                - kaleidoscope_farmersdelight:copper_knife
                 - kaleidoscope_farmersdelight:golden_knife
                 - kaleidoscope_farmersdelight:diamond_knife
                 - kaleidoscope_farmersdelight:netherite_knife

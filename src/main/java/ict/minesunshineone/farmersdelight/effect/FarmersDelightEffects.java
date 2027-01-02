@@ -3,11 +3,10 @@ package ict.minesunshineone.farmersdelight.effect;
 import ict.minesunshineone.farmersdelight.plugin.FarmersDelightIds;
 import ict.minesunshineone.farmersdelight.plugin.KaleidoscopeFarmersDelightPlugin;
 import java.util.Set;
+import net.kaleidoscope.lib.compat.GameRuleCompat;
 import net.kaleidoscope.lib.compat.RegistryCompat;
 import net.kaleidoscope.lib.effect.EffectCategory;
 import net.kaleidoscope.lib.effect.LivingEffects;
-import org.bukkit.GameRule;
-import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.LivingEntity;
@@ -22,23 +21,6 @@ import org.bukkit.potion.PotionEffectType;
 public final class FarmersDelightEffects extends LivingEffects implements AutoCloseable {
     private static final Set<String> IDS = Set.of(FarmersDelightIds.NOURISHMENT, FarmersDelightIds.COMFORT);
     private static final Attribute MAX_HEALTH = RegistryCompat.maxHealth();
-    @SuppressWarnings("unchecked")
-    private static final GameRule<Boolean> NATURAL_REGEN = resolveNaturalRegen();
-
-    @SuppressWarnings("unchecked")
-    private static GameRule<Boolean> resolveNaturalRegen() {
-        for (String name : new String[]{"natural_health_regeneration", "naturalRegeneration"}) {
-            GameRule<?> rule = GameRule.getByName(name);
-            if (rule != null && rule.getType() == Boolean.class) {
-                return (GameRule<Boolean>) rule;
-            }
-        }
-        return null;
-    }
-
-    private static boolean naturalRegeneration(World world) {
-        return NATURAL_REGEN == null || Boolean.TRUE.equals(world.getGameRuleValue(NATURAL_REGEN));
-    }
 
     public FarmersDelightEffects(KaleidoscopeFarmersDelightPlugin plugin) {
         super(plugin, plugin.namespace());
@@ -72,7 +54,7 @@ public final class FarmersDelightEffects extends LivingEffects implements AutoCl
                 && player.getExhaustion() > 0.0f) {
             boolean healingWithSaturation = player.getSaturation() > 0.0f
                     && player.getHealth() < maxHealth(player)
-                    && naturalRegeneration(player.getWorld());
+                    && GameRuleCompat.naturalRegeneration(player.getWorld());
             if (!healingWithSaturation) {
                 player.setExhaustion(0.0f);
             }

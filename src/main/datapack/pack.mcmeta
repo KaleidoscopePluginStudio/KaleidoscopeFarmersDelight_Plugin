@@ -1,0 +1,18 @@
+{
+  "pack": {
+    "description": "Farmer's Delight \u2022 Farm to table",
+    "pack_format": 48,
+    "supported_formats": [
+      48,
+      129
+    ],
+    "min_format": [
+      48,
+      0
+    ],
+    "max_format": [
+      129,
+      999
+    ]
+  }
+}

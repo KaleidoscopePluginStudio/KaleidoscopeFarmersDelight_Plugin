@@ -135,15 +135,17 @@ public final class FarmersDelightItemListener implements Listener {
         proj.setItem(held.asOne());
         proj.getPersistentDataContainer().set(this.rottenTomatoTag, PersistentDataType.BYTE, (byte) 1);
         player.getWorld().playSound(player.getLocation(), "kaleidoscope_farmersdelight:entity.rotten_tomato.throw", SoundCategory.PLAYERS, 0.5f, 0.9f);
-        if (player.getGameMode() != GameMode.CREATIVE) {
-            held.setAmount(held.getAmount() - 1);
-        }
+        Items.consume(player, held);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onRottenTomatoHit(ProjectileHitEvent event) {
         Projectile proj = event.getEntity();
         if (!proj.getPersistentDataContainer().has(this.rottenTomatoTag, PersistentDataType.BYTE)) return;
+        if (event.getHitEntity() instanceof org.bukkit.entity.Raider && proj.getShooter() instanceof Player shooter) {
+            net.kaleidoscope.lib.scheduler.SafeScheduler.runEntity(this.plugin, shooter,
+                    () -> ict.minesunshineone.farmersdelight.progress.FarmProgress.award(shooter, "hit_raider_with_rotten_tomato"));
+        }
         Location at = proj.getLocation();
         if (at.getWorld() == null) return;
         at.getWorld().playSound(at, "kaleidoscope_farmersdelight:entity.rotten_tomato.hit", SoundCategory.NEUTRAL, 0.8f, 1.0f);
@@ -174,8 +176,7 @@ public final class FarmersDelightItemListener implements Listener {
             wolf.getWorld().playSound(wolf.getLocation(), Sound.ENTITY_GENERIC_EAT, SoundCategory.NEUTRAL, 0.8f, 1.0f);
             if (player.getGameMode() != GameMode.CREATIVE) {
                 held.setAmount(held.getAmount() - 1);
-                player.getInventory().addItem(new ItemStack(Material.BOWL)).values()
-                        .forEach(left -> player.getWorld().dropItemNaturally(player.getLocation(), left));
+                Items.give(player, new ItemStack(Material.BOWL));
             }
             return;
         }
@@ -189,9 +190,7 @@ public final class FarmersDelightItemListener implements Listener {
             horse.addPotionEffect(new PotionEffect(PotionEffectType.JUMP_BOOST, 6000, 0));
             horse.getWorld().spawnParticle(Particle.HEART, horse.getLocation().add(0, 1.2, 0), 5, 0.4, 0.3, 0.4, 0);
             horse.getWorld().playSound(horse.getLocation(), Sound.ENTITY_HORSE_EAT, SoundCategory.NEUTRAL, 0.8f, 1.0f);
-            if (player.getGameMode() != GameMode.CREATIVE) {
-                held.setAmount(held.getAmount() - 1);
-            }
+            Items.consume(player, held);
         }
     }
 
@@ -227,7 +226,7 @@ public final class FarmersDelightItemListener implements Listener {
             Vector attackDir = target.getLocation().toVector().subtract(attacker.getLocation().toVector()).setY(0);
             if (targetLook.lengthSquared() > 1.0E-6 && attackDir.lengthSquared() > 1.0E-6
                     && targetLook.normalize().dot(attackDir.normalize()) > 0.5) {
-                double bonusPerLevel = this.plugin.getConfig().getDouble("passives.backstabbing-bonus-per-level", 0.40);
+                double bonusPerLevel = this.plugin.backstabbingBonusPerLevel();
                 event.setDamage(event.getDamage() * (1.0 + bonusPerLevel * (1.0 + (level - 1) * 0.5)));
                 target.getWorld().playSound(target.getLocation(), Sound.ENTITY_PLAYER_ATTACK_CRIT, SoundCategory.PLAYERS, 1.0f, 1.2f);
             }

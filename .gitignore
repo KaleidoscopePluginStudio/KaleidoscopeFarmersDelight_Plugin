@@ -37,3 +37,8 @@ hs_err_pid*
 
 # Local-only verification harnesses
 local-tests.gradle
+**/src/test/
+**/src/compatTest/
+**/src/*Contract/
+**/src/integrationTest/
+/tests/

@@ -11,15 +11,11 @@ import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.core.block.BlockDefinition;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.property.IntegerProperty;
-import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
 import net.momirealms.craftengine.core.util.Direction;
-import net.momirealms.craftengine.core.world.BlockPos;
 import net.momirealms.craftengine.core.world.context.BlockPlaceContext;
 import net.momirealms.craftengine.core.world.context.UseOnContext;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
-import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -59,18 +55,14 @@ public final class FeastBehavior extends BukkitBlockBehavior {
 
     @Override
     public InteractionResult useOnBlock(UseOnContext context, ImmutableBlockState state) {
-        if (context.getPlayer() == null || context.getHand() != InteractionHand.MAIN_HAND) {
+        if (!FdBehaviorGuards.isMainHand(context)) {
             return InteractionResult.PASS;
         }
-        Player player = (Player) context.getPlayer().platformPlayer();
-        if (player.getGameMode() == GameMode.SPECTATOR) return InteractionResult.FAIL;
-        World world = (World) context.getLevel().platformWorld();
-        BlockPos pos = context.getClickedPos();
-        Location loc = new Location(world, pos.x(), pos.y(), pos.z());
-        if (!Bukkit.isOwnedByCurrentRegion(player) || !Bukkit.isOwnedByCurrentRegion(loc)
-                || !BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.INTERACT, loc)) {
-            return InteractionResult.FAIL;
-        }
+        var hit = FdBehaviorGuards.interact(null, context, Flag.INTERACT);
+        if (hit == null) return InteractionResult.FAIL;
+        Player player = hit.player();
+        World world = hit.world();
+        Location loc = hit.location();
 
         IntegerProperty servingsProp = (IntegerProperty) state.<Integer>getProperty("servings");
         if (servingsProp == null) return InteractionResult.PASS;
@@ -110,15 +102,13 @@ public final class FeastBehavior extends BukkitBlockBehavior {
             loc.getBlock().setType(Material.AIR, true);
         }
 
-        if (this.requiresBowl && player.getGameMode() != GameMode.CREATIVE) {
-            held.setAmount(held.getAmount() - 1);
+        if (this.requiresBowl) {
+            Items.consume(player, held);
         }
 
         String servingId = servingItemId(servings);
         ItemStack dish = Items.create(servingId, 1);
-        if (dish != null && !dish.isEmpty()) {
-            player.getInventory().addItem(dish).values().forEach(left -> world.dropItemNaturally(player.getLocation(), left));
-        }
+        Items.give(player, dish);
         world.playSound(loc.clone().add(0.5, 0.3, 0.5), Sound.ITEM_ARMOR_EQUIP_GENERIC, SoundCategory.BLOCKS, 0.8f, 1.0f);
         return InteractionResult.SUCCESS_AND_CANCEL;
     }

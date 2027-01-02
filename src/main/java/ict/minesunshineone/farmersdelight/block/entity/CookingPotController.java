@@ -1,11 +1,13 @@
 package ict.minesunshineone.farmersdelight.block.entity;
 
+import net.kaleidoscope.lib.block.LoadedControllers;
 import ict.minesunshineone.farmersdelight.plugin.FarmersDelightIds;
 import ict.minesunshineone.farmersdelight.plugin.KaleidoscopeFarmersDelightPlugin;
 import ict.minesunshineone.farmersdelight.recipe.CookingPotRecipes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Consumer;
 import net.kaleidoscope.lib.compat.GameRuleCompat;
 import net.kaleidoscope.lib.item.Items;
 import net.kaleidoscope.lib.recipe.RecipeHub;
@@ -19,25 +21,30 @@ import net.momirealms.craftengine.core.block.entity.BlockEntityController;
 import net.momirealms.craftengine.core.block.entity.tick.BlockEntityTicker;
 import net.momirealms.craftengine.core.block.entity.tick.SleepingBlockEntityTicker;
 import net.momirealms.craftengine.core.world.CEWorld;
-import net.momirealms.craftengine.libraries.antigrieflib.Flag;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
 import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
-import org.bukkit.World;
 import org.bukkit.entity.ExperienceOrb;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 /** The menu uses a 9x3 chest; only the nine real stacks belong to the block entity. */
-public final class CookingPotController extends BlockEntityController implements InventoryHolder {
+public final class CookingPotController extends StorageController {
+    private static final LoadedControllers<CookingPotController> LOADED = new LoadedControllers<>();
+    public static void clearLoaded() { LOADED.clear(); }
+    public static void wakeAll() {
+        LOADED.onRegions(controller -> {
+            controller.inputsDirty = true;
+            controller.heat.invalidate();
+            controller.ticker.wakeUp();
+        });
+    }
+
     public static final int[] INPUT_SLOTS = {1, 2, 3, 10, 11, 12};
     public static final int SLOT_PROGRESS = 4;
     public static final int SLOT_BOOK = 9;
@@ -46,6 +53,10 @@ public final class CookingPotController extends BlockEntityController implements
     public static final int SLOT_CONTAINER = 23;
     public static final int SLOT_OUTPUT = 25;
     private static final int[] STORAGE = {1, 2, 3, 10, 11, 12, SLOT_MEAL, SLOT_CONTAINER, SLOT_OUTPUT};
+    private static final Component TITLE = Component.empty()
+            .append(Component.text("\ue000\ue001\ue002", NamedTextColor.WHITE)
+                    .font(net.kyori.adventure.key.Key.key(FarmersDelightIds.NAMESPACE, "cooking_pot")))
+            .append(Component.text("厨锅", NamedTextColor.DARK_GRAY));
 
     // These keys also form the contract with the offline converter. Never use new GUI indices on disk.
     static String storageKey(int slot) {
@@ -57,33 +68,25 @@ public final class CookingPotController extends BlockEntityController implements
         };
     }
 
-    private final KaleidoscopeFarmersDelightPlugin plugin;
-    private final Inventory inventory;
     private final SleepingBlockEntityTicker<CookingPotController> ticker =
             new SleepingBlockEntityTicker<>((level, pos, state, controller) -> controller.tick());
+    private final ThrottledHeatCheck heat = new ThrottledHeatCheck();
     private CookingPotRecipes.Lookup lookup;
+    private CookingPotRecipes.Recipe cachedMatch;
+    private boolean inputsDirty = true;
     private int cookTime;
     private int cookTimeTotal = 200;
     private String activeRecipeId = "";
     private String mealContainer = "";
     private double storedExperience;
     private int syncCounter;
-    private int heatCheckCooldown;
-    private boolean cachedHeated;
     private int lastPercent = -1;
     private boolean lastHeated;
     private String lastContainer;
-    private boolean removed;
-    private boolean unloaded;
 
     public CookingPotController(BlockEntity entity, KaleidoscopeFarmersDelightPlugin plugin) {
-        super(entity);
-        this.plugin = plugin;
         // Overlay the chest slots only. The title and player inventory remain native text.
-        Component panel = Component.text("\ue000\ue001\ue002", NamedTextColor.WHITE)
-                .font(net.kyori.adventure.key.Key.key(FarmersDelightIds.NAMESPACE, "cooking_pot"));
-        this.inventory = Bukkit.createInventory(this, 27, Component.empty().append(panel)
-                .append(Component.text("厨锅", NamedTextColor.DARK_GRAY)));
+        super(entity, plugin, 27, TITLE);
     }
 
     public static boolean isInteractiveSlot(int rawSlot) {
@@ -108,87 +111,46 @@ public final class CookingPotController extends BlockEntityController implements
             RecipeHub.openStation(player, FarmersDelightIds.NAMESPACE, "cooking_pot", () -> {
                 if (!owned() || player.getWorld() != world()) return;
                 Location pos = location();
-                if (player.getLocation().distanceSquared(pos.clone().add(0.5, 0.5, 0.5)) <= 64
-                        && BukkitCraftEngine.instance().antiGriefProvider().test(player, Flag.INTERACT, pos)) {
+                if (player.getLocation().distanceSquared(centered(0.5)) <= 64
+                        && BukkitCraftEngine.instance().antiGriefProvider().test(player,
+                                net.momirealms.craftengine.libraries.antigrieflib.Flag.INTERACT, pos)) {
                     open(player);
                 }
             });
         }, null);
     }
 
-    private World world() {
-        return (World) this.blockEntity.world.world().platformWorld();
-    }
-
-    private Location location() {
-        return new Location(world(), this.blockEntity.pos.x(), this.blockEntity.pos.y(), this.blockEntity.pos.z());
-    }
-
-    public boolean owned() {
-        return this.plugin.isEnabled() && !this.removed && !this.unloaded
-                && this.blockEntity.world != null
-                && Bukkit.isOwnedByCurrentRegion(world(), this.blockEntity.pos.x() >> 4, this.blockEntity.pos.z() >> 4);
-    }
-
-    public boolean isAccessibleTo(org.bukkit.entity.HumanEntity viewer) {
-        if (!owned() || viewer == null || !Bukkit.isOwnedByCurrentRegion(viewer) || viewer.getWorld() != world()) {
-            return false;
-        }
-        return viewer.getLocation().distanceSquared(location().add(0.5, 0.5, 0.5)) <= 64.0;
-    }
-
-    private void closeViewersSafely() {
-        for (org.bukkit.entity.HumanEntity viewer : List.copyOf(this.inventory.getViewers())) {
-            if (Bukkit.isOwnedByCurrentRegion(viewer)) {
-                viewer.closeInventory();
-            } else if (this.plugin.isEnabled()) {
-                viewer.getScheduler().run(this.plugin, task -> {
-                    if (viewer.getOpenInventory().getTopInventory().getHolder(false) == this) viewer.closeInventory();
-                }, null);
-            }
-        }
-    }
-
-    @Override
-    public Inventory getInventory() {
-        return this.inventory;
-    }
-
     public boolean isHeated() {
-        if (!owned()) return false;
-        this.cachedHeated = FarmersDelightIds.isHeated(location().getBlock());
-        this.heatCheckCooldown = this.cachedHeated ? 5 : 10;
-        return this.cachedHeated;
+        return owned() && this.heat.refresh(location().getBlock());
     }
 
-    private boolean checkHeatedThrottled() {
-        if (--this.heatCheckCooldown <= 0) {
-            this.cachedHeated = FarmersDelightIds.isHeated(location().getBlock());
-            this.heatCheckCooldown = (this.cachedHeated || this.cookTime > 0) ? 5 : 10;
-        }
-        return this.cachedHeated;
+    public boolean cachedHeated() {
+        return owned() && this.heat.cachedOrRefresh(location().getBlock());
     }
 
     public float progress() {
         return this.cookTimeTotal > 0 ? Math.min(1f, (float) this.cookTime / this.cookTimeTotal) : 0f;
     }
 
-    public ItemStack mealSnapshot() {
+    public ItemStack mealView() {
         ItemStack meal = this.inventory.getItem(SLOT_MEAL);
-        return meal == null || meal.isEmpty() ? ItemStack.empty() : meal.clone();
+        return meal == null || meal.isEmpty() ? ItemStack.empty() : meal;
     }
 
     public String requiredContainer() {
         return this.mealContainer;
     }
 
-    public List<ItemStack> inputSnapshot() {
-        List<ItemStack> out = new ArrayList<>(6);
+    public boolean forEachInput(Consumer<ItemStack> consumer) {
+        boolean any = false;
         for (int s : INPUT_SLOTS) {
             ItemStack st = this.inventory.getItem(s);
-            if (st != null && !st.isEmpty()) out.add(st.clone());
+            if (st != null && !st.isEmpty()) {
+                consumer.accept(st);
+                any = true;
+            }
         }
-        return out;
+        return any;
     }
 
     public boolean open(Player player) {
@@ -225,12 +187,11 @@ public final class CookingPotController extends BlockEntityController implements
             meal.setAmount(meal.getAmount() - 1);
             this.inventory.setItem(SLOT_MEAL, meal);
         }
-        if (player.getGameMode() != GameMode.CREATIVE) {
-            held.setAmount(held.getAmount() - 1);
-        }
-        player.getInventory().addItem(served).values().forEach(left -> world().dropItemNaturally(player.getLocation(), left));
+        Items.consume(player, held);
+        Items.give(player, served);
+        ict.minesunshineone.farmersdelight.progress.FarmProgress.Counter.SERVINGS.increment(player);
         awardExperience(player.getLocation());
-        world().playSound(location().add(0.5, 0.5, 0.5), Sound.ITEM_ARMOR_EQUIP_GENERIC, SoundCategory.BLOCKS, 0.8f, 1.0f);
+        world().playSound(centered(0.5), Sound.ITEM_ARMOR_EQUIP_GENERIC, SoundCategory.BLOCKS, 0.8f, 1.0f);
         changed();
         updateIndicator();
         return true;
@@ -253,11 +214,18 @@ public final class CookingPotController extends BlockEntityController implements
             return;
         }
         boolean dirty = false;
-        if (lookup == null) lookup = plugin.cookingPotRecipes().new Lookup();
-        CookingPotRecipes.Recipe match = lookup.resolve(inventory, INPUT_SLOTS);
+        if (lookup == null) {
+            lookup = plugin.cookingPotRecipes().new Lookup();
+            inputsDirty = true;
+        }
+        if (inputsDirty || lookup.isStale()) {
+            cachedMatch = lookup.resolve(inventory, INPUT_SLOTS);
+            inputsDirty = false;
+        }
+        CookingPotRecipes.Recipe match = cachedMatch;
         int previousTime = cookTime;
         boolean canCook = match != null && canAcceptMeal(match);
-        if (canCook && checkHeatedThrottled()) {
+        if (canCook && this.heat.check(location().getBlock(), this.cookTime > 0)) {
             this.cookTimeTotal = match.time();
             if (!match.id().equals(this.activeRecipeId)) {
                 this.activeRecipeId = match.id();
@@ -267,13 +235,14 @@ public final class CookingPotController extends BlockEntityController implements
             boolean bubble = ThreadLocalRandom.current().nextInt(12) == 0;
             boolean boil = cookTime % 45 == 0;
             if (bubble || boil) {
-                Location top = location().add(0.5, 0.65, 0.5);
+                Location top = centered(0.65);
                 if (bubble) world().spawnParticle(Particle.BUBBLE_POP, top, 1, 0.15, 0.05, 0.15, 0.01);
                 if (boil) world().playSound(top, "kaleidoscope_farmersdelight:block.cooking_pot.boil", SoundCategory.BLOCKS, 0.45f, 1.0f);
             }
             if (this.cookTime >= this.cookTimeTotal) {
                 finishRecipe(match);
                 this.cookTime = 0;
+                this.inputsDirty = true;
                 dirty = true;
             }
         } else if (this.cookTime > 0) {
@@ -299,7 +268,10 @@ public final class CookingPotController extends BlockEntityController implements
         // Sleep whenever no recipe can progress and no viewer is watching; only wake on inventory change or load.
         // Never sleep when a valid recipe is merely waiting for its external heat source.
         if (!dirty && cookTime == 0 && !canCook && inventory.getViewers().isEmpty()) {
-            if (lookup.empty()) lookup = null;
+            if (lookup.empty()) {
+                lookup = null;
+                cachedMatch = null;
+            }
             ticker.sleep();
         }
     }
@@ -428,11 +400,13 @@ public final class CookingPotController extends BlockEntityController implements
         this.lastContainer = this.mealContainer;
     }
 
+    @Override
     public void changed() {
-        this.heatCheckCooldown = 0;
+        this.heat.invalidate();
+        this.inputsDirty = true;
         if (this.blockEntity.world != null) {
             ticker.wakeUp();
-            this.blockEntity.world.blockEntityChanged(this.blockEntity.pos);
+            markBlockEntityChanged();
         }
     }
 
@@ -443,21 +417,26 @@ public final class CookingPotController extends BlockEntityController implements
 
     @Override
     public void onLoad() {
+        LOADED.add(this, plugin);
         this.unloaded = false;
-        this.heatCheckCooldown = 0;
+        this.heat.invalidate();
+        this.inputsDirty = true;
         ticker.wakeUp();
         this.lastPercent = -1;
     }
 
     @Override
     public void onUnload() {
+        LOADED.remove(this);
         this.unloaded = true;
         this.lookup = null;
+        this.cachedMatch = null;
         closeViewersSafely();
     }
 
     @Override
     public void onRemove() {
+        LOADED.remove(this);
         if (this.removed) return;
         this.removed = true;
         closeViewersSafely();
@@ -470,7 +449,7 @@ public final class CookingPotController extends BlockEntityController implements
             this.inventory.setItem(slot, null);
         }
         if (this.blockEntity.world != null && GameRuleCompat.blockDrops(world())) {
-            Location dropAt = location().add(0.5, 0.5, 0.5);
+            Location dropAt = centered(0.5);
             for (ItemStack st : drops) {
                 world().dropItem(dropAt, st);
             }
@@ -506,6 +485,8 @@ public final class CookingPotController extends BlockEntityController implements
         this.cookTimeTotal = 200;
         this.activeRecipeId = "";
         this.lookup = null;
+        this.cachedMatch = null;
+        this.inputsDirty = true;
         this.mealContainer = "";
         this.storedExperience = 0.0;
         CompoundTag data = tag.getCompound("kfd:cooking_pot");

@@ -3,17 +3,19 @@ package ict.minesunshineone.farmersdelight.block;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import net.kaleidoscope.lib.compat.GameRuleCompat;
 import net.kaleidoscope.lib.scheduler.SafeScheduler;
-import net.momirealms.craftengine.bukkit.api.event.FurnitureBreakEvent;
 import net.momirealms.craftengine.bukkit.api.CraftEngineFurniture;
 import net.momirealms.craftengine.bukkit.api.event.CustomBlockBreakEvent;
 import net.momirealms.craftengine.bukkit.api.event.CustomBlockPlaceEvent;
+import net.momirealms.craftengine.bukkit.api.event.FurnitureBreakEvent;
 import net.momirealms.craftengine.bukkit.entity.furniture.BukkitFurniture;
 import net.momirealms.craftengine.core.entity.furniture.Furniture;
 import net.momirealms.craftengine.core.entity.furniture.FurnitureDefinition;
 import net.momirealms.craftengine.core.entity.furniture.behavior.FurnitureBehaviorTemplate;
 import net.momirealms.craftengine.core.entity.furniture.behavior.FurnitureController;
+import net.momirealms.craftengine.core.world.BlockPos;
 import org.bukkit.Bukkit;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -38,17 +40,48 @@ import org.bukkit.plugin.Plugin;
 
 /** Loaded cells only. No furniture tickers, chunk loads or proximity scans on block changes. */
 public final class CanvasSignSupports implements Listener, AutoCloseable {
-    private record Cell(UUID world, int x, int y, int z) {
-        static Cell at(Block block) {
-            return new Cell(block.getWorld().getUID(), block.getX(), block.getY(), block.getZ());
+    private static final class WorldIndex {
+        final ConcurrentHashMap<Long, BukkitFurniture> byPos = new ConcurrentHashMap<>();
+        final ConcurrentHashMap<Long, AtomicInteger> chunkCounts = new ConcurrentHashMap<>();
+
+        void put(long pos, int chunkX, int chunkZ, BukkitFurniture sign) {
+            if (byPos.put(pos, sign) == null) {
+                chunkCounts.computeIfAbsent(chunkKey(chunkX, chunkZ), ignored -> new AtomicInteger()).incrementAndGet();
+            }
         }
-        Cell offset(BlockFace face) {
-            return new Cell(world, x + face.getModX(), y + face.getModY(), z + face.getModZ());
+
+        void remove(long pos, int chunkX, int chunkZ, BukkitFurniture sign) {
+            if (byPos.remove(pos, sign)) {
+                long ck = chunkKey(chunkX, chunkZ);
+                AtomicInteger counter = chunkCounts.get(ck);
+                if (counter != null && counter.decrementAndGet() <= 0) {
+                    chunkCounts.remove(ck, counter);
+                }
+            }
+        }
+
+        boolean hasNearbyChunk(int x, int z) {
+            int cx = x >> 4, cz = z >> 4;
+            if (chunkCounts.containsKey(chunkKey(cx, cz))) return true;
+            int lx = x & 15, lz = z & 15;
+            if (lx == 0 && chunkCounts.containsKey(chunkKey(cx - 1, cz))) return true;
+            if (lx == 15 && chunkCounts.containsKey(chunkKey(cx + 1, cz))) return true;
+            if (lz == 0 && chunkCounts.containsKey(chunkKey(cx, cz - 1))) return true;
+            return lz == 15 && chunkCounts.containsKey(chunkKey(cx, cz + 1));
         }
     }
+
+    private static long chunkKey(int cx, int cz) {
+        return (((long) cx) << 32) | (cz & 0xffffffffL);
+    }
+
+    private static long pack(int x, int y, int z) {
+        return BlockPos.asLong(x, y, z);
+    }
+
     private static final BlockFace[] FACES = {BlockFace.SOUTH, BlockFace.WEST, BlockFace.NORTH, BlockFace.EAST,
             BlockFace.UP, BlockFace.DOWN};
-    private final Map<Cell, BukkitFurniture> loaded = new ConcurrentHashMap<>();
+    private final Map<UUID, WorldIndex> loaded = new ConcurrentHashMap<>();
     private final Plugin plugin;
 
     public CanvasSignSupports(Plugin plugin) { this.plugin = plugin; }
@@ -61,24 +94,46 @@ public final class CanvasSignSupports implements Listener, AutoCloseable {
     }
 
     static BlockFace facing(float yaw) { return FACES[Math.floorMod(Math.round(yaw / 90f), 4)]; }
-    BukkitFurniture at(Block block) { return loaded.get(Cell.at(block)); }
+
+    BukkitFurniture at(Block block) {
+        WorldIndex index = loaded.get(block.getWorld().getUID());
+        return index == null ? null : index.byPos.get(pack(block.getX(), block.getY(), block.getZ()));
+    }
 
     public FurnitureBehaviorTemplate template(FurnitureDefinition definition) {
         return new FurnitureBehaviorTemplate(definition) {
             @Override public FurnitureController createController(Furniture instance) {
                 BukkitFurniture sign = (BukkitFurniture) instance;
                 return new FurnitureController(instance) {
-                    private Cell key;
+                    private UUID worldId;
+                    private long posKey;
+                    private int chunkX, chunkZ;
+                    private boolean tracked;
+
                     // CE moves and rotates furniture by rebuilding its variant, without another onLoad.
                     @Override public void onVariantLoad() {
-                        key = Cell.at(cell(sign));
-                        loaded.put(key, sign);
+                        Block block = cell(sign);
+                        worldId = block.getWorld().getUID();
+                        posKey = pack(block.getX(), block.getY(), block.getZ());
+                        chunkX = block.getX() >> 4;
+                        chunkZ = block.getZ() >> 4;
+                        tracked = true;
+                        loaded.computeIfAbsent(worldId, ignored -> new WorldIndex()).put(posKey, chunkX, chunkZ, sign);
                     }
-                    @Override public void onVariantUnload() { if (key != null) loaded.remove(key, sign); }
+                    @Override public void onVariantUnload() {
+                        if (!tracked) return;
+                        tracked = false;
+                        WorldIndex index = loaded.get(worldId);
+                        if (index != null) {
+                            index.remove(posKey, chunkX, chunkZ, sign);
+                            if (index.byPos.isEmpty()) loaded.remove(worldId, index);
+                        }
+                    }
                     @Override public void onUnload() { onVariantUnload(); }
                     @Override public void preRemove(net.momirealms.craftengine.core.entity.player.Player player) {
+                        boolean wasTracked = tracked;
                         onUnload();
-                        if (key != null && plugin.isEnabled()) {
+                        if (wasTracked && plugin.isEnabled()) {
                             CanvasSignListener.clearText(plugin, sign);
                             changed(cell(sign));
                         }
@@ -159,18 +214,24 @@ public final class CanvasSignSupports implements Listener, AutoCloseable {
 
     private void changed(Block support, long delay) {
         if (loaded.isEmpty()) return;
-        var source = Cell.at(support);
+        UUID worldId = support.getWorld().getUID();
+        WorldIndex index = loaded.get(worldId);
+        if (index == null) return;
+        int sx = support.getX(), sy = support.getY(), sz = support.getZ();
+        if (!index.hasNearbyChunk(sx, sz)) return;
         for (BlockFace side : FACES) {
-            Cell key = source.offset(side);
-            var sign = loaded.get(key);
+            int kx = sx + side.getModX(), ky = sy + side.getModY(), kz = sz + side.getModZ();
+            long posKey = pack(kx, ky, kz);
+            var sign = index.byPos.get(posKey);
             if (sign == null) continue;
-            var location = new org.bukkit.Location(support.getWorld(), key.x, key.y, key.z);
+            var location = new org.bukkit.Location(support.getWorld(), kx, ky, kz);
             SafeScheduler.runRegionDelayed(plugin, location, () -> {
-                if (loaded.get(key) != sign || !Bukkit.isOwnedByCurrentRegion(sign.location()) || !sign.isValid()
+                WorldIndex current = loaded.get(worldId);
+                if (current == null || current.byPos.get(posKey) != sign || !Bukkit.isOwnedByCurrentRegion(sign.location()) || !sign.isValid()
                         || !Bukkit.isOwnedByCurrentRegion(support.getLocation())
-                        || !support.getWorld().isChunkLoaded(support.getX() >> 4, support.getZ() >> 4)) return;
+                        || !support.getWorld().isChunkLoaded(sx >> 4, sz >> 4)) return;
                 var target = cell(sign);
-                if (!key.equals(Cell.at(target))) return;
+                if (pack(target.getX(), target.getY(), target.getZ()) != posKey) return;
                 boolean hanging = sign.id().value().endsWith("hanging_canvas_sign");
                 BlockFace front = facing(sign.location().getYaw());
                 BlockFace toward = side.getOppositeFace();

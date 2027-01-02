@@ -139,7 +139,7 @@ jobs:
             "Kaleidoscope Farmer's Delight" \
             "${{ steps.meta.outputs.version }}" \
             'pack.zip' \
-            '需先安装同版本 `KaleidoscopeCookeryPlugin`（内置 `kaleidoscope-lib` API 14+）与 `CraftEngine`。'
+            '需先安装同版本 `KaleidoscopeCookeryPlugin`（内置 `kaleidoscope-lib` API 18）与 `CraftEngine`。'
 
       - name: Upload CI build artifacts
         uses: actions/upload-artifact@v7

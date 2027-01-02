@@ -5,10 +5,8 @@ import ict.minesunshineone.farmersdelight.block.entity.CuttingBoardController;
 import ict.minesunshineone.farmersdelight.block.entity.SkilletController;
 import ict.minesunshineone.farmersdelight.block.entity.StoveController;
 import ict.minesunshineone.farmersdelight.plugin.FarmersDelightIds;
-import java.util.List;
 import net.kaleidoscope.lib.hud.BlockHudAccess;
 import net.kaleidoscope.lib.hud.BlockHudSnapshot;
-import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
 import net.momirealms.craftengine.core.block.property.IntegerProperty;
 import org.bukkit.Location;
@@ -29,6 +27,8 @@ public final class FarmersDelightBlockHud {
         BlockHudAccess access = BlockHudAccess.target(player, block);
         var entity = access == null ? null : access.entity();
         if (entity != null) {
+            var jug = entity.controller.get(ict.minesunshineone.farmersdelight.fluid.JugController.class, 0);
+            if (jug != null) return jug.hud();
             CookingPotController pot = entity.controller.get(CookingPotController.class, 0);
             if (pot != null) return provideCookingPot(player, pot);
             StoveController stove = entity.controller.get(StoveController.class, 0);
@@ -39,7 +39,7 @@ public final class FarmersDelightBlockHud {
             if (board != null) return provideCuttingBoard(player, board);
         }
 
-        ImmutableBlockState state = CraftEngineBlocks.getCustomBlockState(block);
+        ImmutableBlockState state = access == null ? null : access.state();
         if (state == null || state.isEmpty()) return null;
         String id = state.owner().value().id().asString();
         if (!id.startsWith(FarmersDelightIds.NAMESPACE + ":")) return null;
@@ -55,7 +55,7 @@ public final class FarmersDelightBlockHud {
                         .build();
             }
         }
-        if (FarmersDelightIds.PIES.contains(id)) {
+        if (FarmersDelightIds.PIE_SET.contains(id)) {
             IntegerProperty prop = (IntegerProperty) state.<Integer>getProperty("bites");
             if (prop != null) {
                 int remain = Math.max(0, 4 - state.get(prop));
@@ -66,7 +66,7 @@ public final class FarmersDelightBlockHud {
                         .build();
             }
         }
-        if (FarmersDelightIds.FEASTS.contains(id)) {
+        if (FarmersDelightIds.FEAST_SET.contains(id)) {
             IntegerProperty prop = (IntegerProperty) state.<Integer>getProperty("servings");
             if (prop != null) {
                 int remain = state.get(prop);
@@ -84,23 +84,16 @@ public final class FarmersDelightBlockHud {
         BlockHudSnapshot.Builder builder = BlockHudSnapshot.builder(
                         BlockHudSnapshot.tr("block." + FarmersDelightIds.NAMESPACE + ".cooking_pot", "厨锅"))
                 .accentColor(ACCENT_WARM)
-                .subtitle(pot.isHeated() ? "加热中" : "未加热");
+                .subtitle(pot.cachedHeated() ? "加热中" : "未加热");
         float prog = pot.progress();
         if (prog > 0f) {
             builder.bar("烹煮进度", prog, ACCENT_WARM, Math.round(prog * 100f) + "%");
         }
-        ItemStack meal = pot.mealSnapshot();
+        ItemStack meal = pot.mealView();
         if (!meal.isEmpty()) {
             builder.item(player, meal);
-        } else {
-            List<ItemStack> inputs = pot.inputSnapshot();
-            if (inputs.isEmpty()) {
-                builder.line("空锅 · 右键打开烹煮界面", COLOR_MUTED);
-            } else {
-                for (ItemStack st : inputs) {
-                    builder.gridItem(player, st);
-                }
-            }
+        } else if (!pot.forEachInput(st -> builder.gridItem(player, st))) {
+            builder.line("空锅 · 右键打开烹煮界面", COLOR_MUTED);
         }
         return builder.build();
     }
@@ -110,17 +103,12 @@ public final class FarmersDelightBlockHud {
                         BlockHudSnapshot.tr("block." + FarmersDelightIds.NAMESPACE + ".stove", "炉灶"))
                 .accentColor(ACCENT_WARM)
                 .subtitle(stove.isLit() ? "燃烧中" : "已熄灭");
-        List<ItemStack> items = stove.snapshotItems();
-        if (items.isEmpty()) {
+        float prog = stove.maxProgress();
+        if (prog > 0f) {
+            builder.bar("炙烤进度", prog, ACCENT_WARM, Math.round(prog * 100f) + "%");
+        }
+        if (!stove.forEachItem(st -> builder.gridItem(player, st))) {
             builder.line(stove.isLit() ? "空灶面 · 手持食材右键炙烤" : "打火石点燃", COLOR_MUTED);
-        } else {
-            float prog = stove.maxProgress();
-            if (prog > 0f) {
-                builder.bar("炙烤进度", prog, ACCENT_WARM, Math.round(prog * 100f) + "%");
-            }
-            for (ItemStack st : items) {
-                builder.gridItem(player, st);
-            }
         }
         return builder.build();
     }
@@ -129,8 +117,8 @@ public final class FarmersDelightBlockHud {
         BlockHudSnapshot.Builder builder = BlockHudSnapshot.builder(
                         BlockHudSnapshot.tr("block." + FarmersDelightIds.NAMESPACE + ".skillet", "煎锅"))
                 .accentColor(ACCENT_WARM)
-                .subtitle(skillet.isHeated() ? "加热中" : "未加热");
-        ItemStack stored = skillet.stored();
+                .subtitle(skillet.cachedHeated() ? "加热中" : "未加热");
+        ItemStack stored = skillet.storedView();
         if (stored.isEmpty()) {
             builder.line("空锅 · 手持食材右键煎烤", COLOR_MUTED);
         } else {
@@ -147,7 +135,7 @@ public final class FarmersDelightBlockHud {
         BlockHudSnapshot.Builder builder = BlockHudSnapshot.builder(
                         BlockHudSnapshot.tr("block." + FarmersDelightIds.NAMESPACE + ".cutting_board", "砧板"))
                 .accentColor(ACCENT_WARM);
-        ItemStack stored = board.stored();
+        ItemStack stored = board.storedView();
         if (stored.isEmpty()) {
             builder.line("空砧板 · 右键放置食材", COLOR_MUTED);
         } else {

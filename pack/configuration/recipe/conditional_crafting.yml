@@ -23,3 +23,29 @@ kaleidoscope_farmersdelight:conditional_crafting:
         -
           - kaleidoscope_farmersdelight:cooked_rice
           - kaleidoscopecookery:cooked_rice
+  kaleidoscope_farmersdelight:optional/grilling/meat_skewer:
+    required-items:
+      - kaleidoscope_grilling:beef_chunks
+    recipe:
+      type: shapeless
+      category: misc
+      ingredients:
+        - minecraft:stick
+        - kaleidoscope_grilling:beef_chunks
+        - kaleidoscope_grilling:beef_chunks
+      result:
+        id: kaleidoscope_farmersdelight:meat_skewer
+        count: 1
+  kaleidoscope_farmersdelight:optional/grilling/vegetable_skewer:
+    required-items:
+      - kaleidoscope_grilling:sweet_potato
+    recipe:
+      type: shapeless
+      category: misc
+      ingredients:
+        - minecraft:stick
+        - kaleidoscope_grilling:sweet_potato
+        - kaleidoscope_grilling:sweet_potato
+      result:
+        id: kaleidoscope_farmersdelight:vegetable_skewer
+        count: 1

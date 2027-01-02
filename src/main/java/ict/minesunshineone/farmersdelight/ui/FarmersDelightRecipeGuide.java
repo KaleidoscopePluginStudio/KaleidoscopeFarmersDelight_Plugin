@@ -9,9 +9,13 @@ import java.util.List;
 import java.util.Set;
 import net.kaleidoscope.lib.recipe.CraftEngineRecipeEntries;
 import net.kaleidoscope.lib.recipe.CraftingPolicy;
+import net.kaleidoscope.lib.recipe.FluidContainers;
 import net.kaleidoscope.lib.recipe.RecipeEntry;
 import net.kaleidoscope.lib.recipe.RecipeHub;
-import net.kaleidoscope.lib.ui.GuiIcons;
+import net.kaleidoscope.cookery.api.KaleidoscopeCookeryAPI;
+import net.momirealms.craftengine.bukkit.api.CraftEngineItems;
+import net.momirealms.craftengine.core.util.Key;
+import org.bukkit.Tag;
 
 /** Registers Farmer's Delight Cooking Pot, Cutting Board, and Smelting stations into /kcrecipe & /kfdrecipe. */
 public final class FarmersDelightRecipeGuide {
@@ -43,16 +47,24 @@ public final class FarmersDelightRecipeGuide {
                         FarmersDelightIds.STOVE,
                         List.of("炉灶、煎锅、熔炉、烟熏炉与营火加工农夫乐事食材"),
                         RecipeHub.indexed(() -> CraftEngineRecipeEntries.collectAllCooking(NS))
-                )
+                ),
+                RecipeHub.Station.of("jug", "储液与分装", NS + ":glass_jug",
+                        List.of("同一罐只能储存一种液体", "手持容器右键存取，漏斗从顶部输入、底部输出"),
+                        RecipeHub.indexed(FluidContainers::storage, FarmersDelightRecipeGuide::fluidEntries))
         );
     }
 
     public static Set<String> stationIds() {
-        return Set.of("cooking_pot", "cutting_board", "cooking");
+        return Set.of("cooking_pot", "cutting_board", "cooking", "jug");
     }
 
-    public static List<String> describe(String station, CookingPotRecipes potRecipes, CuttingBoardRecipes cutRecipes) {
-        return CraftEngineRecipeEntries.describeStations(stations(potRecipes, cutRecipes), station);
+    private static List<RecipeEntry> fluidEntries() {
+        return FluidContainers.storage().all().stream()
+                .filter(mapping -> CraftingPolicy.allowedResult(mapping.filled()))
+                .map(mapping -> RecipeEntry.builder(NS + ":jug/" + mapping.filled().replace(':', '/'), mapping.filled())
+                        .input(mapping.empty()).liquid(mapping.filled(), mapping.label(), mapping.amount())
+                        .note("存入或取出 " + mapping.amount() + " mB · " + mapping.label())
+                        .searchTerm(mapping.fluid()).searchTerm("分装").build()).toList();
     }
 
     private static List<RecipeEntry> cookingPotEntries(CookingPotRecipes catalog) {
@@ -71,7 +83,7 @@ public final class FarmersDelightRecipeGuide {
                 }
             }
             if (!recipe.container().isBlank()) {
-                builder.note("盛菜容器：" + GuiIcons.itemReference(recipe.container()));
+                builder.carrier(recipe.container());
             }
             list.add(builder.build());
         });
@@ -79,9 +91,35 @@ public final class FarmersDelightRecipeGuide {
         return list;
     }
 
+    /** Use the same runtime knife registry and tool tags as the cutting board, once per guide rebuild. */
+    private static List<String> toolChoices(String kind) {
+        if ("knife".equals(kind)) {
+            var ids = new java.util.TreeSet<>(FarmersDelightIds.KNIVES);
+            for (String id : KaleidoscopeCookeryAPI.choppingBoardKnives().registeredIds()) {
+                ids.add(id.startsWith("craftengine:") ? id.substring("craftengine:".length()) : id);
+            }
+            var tags = KaleidoscopeCookeryAPI.itemTags();
+            var knives = Key.of("kaleidoscopecookery:kitchen_knife");
+            for (Key key : CraftEngineItems.loadedItems().keySet()) {
+                if (tags.matchesId(knives, key)) ids.add(key.asString());
+            }
+            return List.copyOf(ids);
+        }
+        var tag = switch (kind) {
+            case "axe" -> Tag.ITEMS_AXES;
+            case "pickaxe" -> Tag.ITEMS_PICKAXES;
+            case "hoe" -> Tag.ITEMS_HOES;
+            case "shovel" -> Tag.ITEMS_SHOVELS;
+            default -> null;
+        };
+        if (tag != null) return tag.getValues().stream().map(m -> m.getKey().asString()).sorted().toList();
+        return List.of("shears".equals(kind) ? "minecraft:shears" : kind);
+    }
+
     private static List<RecipeEntry> cuttingBoardEntries(CuttingBoardRecipes catalog) {
         if (catalog == null) return List.of();
         List<RecipeEntry> list = new ArrayList<>();
+        var tools = new java.util.HashMap<String, List<String>>();
         catalog.recipes().forEach((id, recipe) -> {
             if (recipe.results().isEmpty()) return;
             CuttingBoardRecipes.Output primary = recipe.results().getFirst();
@@ -103,11 +141,12 @@ public final class FarmersDelightRecipeGuide {
                     .searchTerm("砧板")
                     .searchTerm("cutting_board")
                     .searchTerm(toolLabel);
+            var alternatives = tools.computeIfAbsent(recipe.toolKind(), FarmersDelightRecipeGuide::toolChoices);
+            if (!alternatives.isEmpty()) builder.tool(alternatives);
             if (recipe.results().size() > 1) {
                 for (int i = 1; i < recipe.results().size(); i++) {
                     CuttingBoardRecipes.Output extra = recipe.results().get(i);
-                    String pct = extra.chance() < 1.0 ? " (" + Math.round(extra.chance() * 100) + "%)" : "";
-                    builder.note("副产物：" + GuiIcons.itemReference(extra.itemId()) + " ×" + extra.count() + pct);
+                    builder.byproduct(extra.itemId(), extra.count(), extra.chance());
                 }
             }
             list.add(builder.build());

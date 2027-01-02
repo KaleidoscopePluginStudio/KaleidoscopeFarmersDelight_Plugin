@@ -6,21 +6,17 @@ import ict.minesunshineone.farmersdelight.recipe.CuttingBoardRecipes;
 import java.util.List;
 import java.util.function.Consumer;
 import net.kaleidoscope.lib.block.ItemDisplaySlots;
-import net.kaleidoscope.lib.compat.GameRuleCompat;
 import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
-import net.momirealms.craftengine.core.block.entity.BlockEntityController;
 import net.momirealms.craftengine.core.block.entity.render.element.BlockEntityElement;
 import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.libraries.nbt.CompoundTag;
-import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
-import org.bukkit.World;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
@@ -29,36 +25,18 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /** Farmer's Delight Cutting Board BlockEntity: 1-item display with cutting, salvaging, and tool carving. */
-public final class CuttingBoardController extends BlockEntityController {
-    private final KaleidoscopeFarmersDelightPlugin plugin;
+public final class CuttingBoardController extends FdBlockEntityController {
     private ItemStack stored = ItemStack.empty();
     private boolean itemCarved;
     private final ItemDisplaySlots display;
-    private boolean removed;
-    private boolean unloaded;
 
     public CuttingBoardController(BlockEntity entity, KaleidoscopeFarmersDelightPlugin plugin) {
-        super(entity);
-        this.plugin = plugin;
+        super(entity, plugin);
         this.display = ItemDisplaySlots.forContainer(plugin, entity.pos, 1);
     }
 
-    private World world() {
-        return (World) this.blockEntity.world.world().platformWorld();
-    }
-
-    private Location location() {
-        return new Location(world(), this.blockEntity.pos.x(), this.blockEntity.pos.y(), this.blockEntity.pos.z());
-    }
-
-    private boolean owned() {
-        return this.plugin.isEnabled() && !this.removed && !this.unloaded
-                && this.blockEntity.world != null
-                && Bukkit.isOwnedByCurrentRegion(world(), this.blockEntity.pos.x() >> 4, this.blockEntity.pos.z() >> 4);
-    }
-
-    public ItemStack stored() {
-        return this.stored.isEmpty() ? ItemStack.empty() : this.stored.clone();
+    public ItemStack storedView() {
+        return this.stored.isEmpty() ? ItemStack.empty() : this.stored;
     }
 
     public boolean interact(Player player) {
@@ -76,10 +54,8 @@ public final class CuttingBoardController extends BlockEntityController {
                         || main.getType().name().endsWith("_SHOVEL"));
                 this.stored = main.asOne();
                 this.itemCarved = carve;
-                if (player.getGameMode() != GameMode.CREATIVE) {
-                    main.setAmount(main.getAmount() - 1);
-                }
-                world().playSound(location().add(0.5, 0.15, 0.5),
+                Items.consume(player, main);
+                world().playSound(centered(0.15),
                         carve ? Sound.BLOCK_WOOD_HIT : Sound.BLOCK_WOOD_PLACE, SoundCategory.BLOCKS, 0.8f, 1.0f);
                 changed();
                 render();
@@ -88,10 +64,8 @@ public final class CuttingBoardController extends BlockEntityController {
             if (!off.isEmpty()) {
                 this.stored = off.asOne();
                 this.itemCarved = false;
-                if (player.getGameMode() != GameMode.CREATIVE) {
-                    off.setAmount(off.getAmount() - 1);
-                }
-                world().playSound(location().add(0.5, 0.15, 0.5), Sound.BLOCK_WOOD_PLACE, SoundCategory.BLOCKS, 0.8f, 1.0f);
+                Items.consume(player, off);
+                world().playSound(centered(0.15), Sound.BLOCK_WOOD_PLACE, SoundCategory.BLOCKS, 0.8f, 1.0f);
                 changed();
                 render();
                 return true;
@@ -104,8 +78,8 @@ public final class CuttingBoardController extends BlockEntityController {
             ItemStack out = this.stored.clone();
             this.stored = ItemStack.empty();
             this.itemCarved = false;
-            player.getInventory().addItem(out).values().forEach(left -> world().dropItemNaturally(player.getLocation(), left));
-            world().playSound(location().add(0.5, 0.15, 0.5), Sound.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 0.5f, 1.0f);
+            Items.give(player, out);
+            world().playSound(centered(0.15), Sound.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 0.5f, 1.0f);
             changed();
             render();
             return true;
@@ -118,7 +92,7 @@ public final class CuttingBoardController extends BlockEntityController {
         }
         int fortune = main.getEnchantmentLevel(Enchantment.FORTUNE);
         List<ItemStack> drops = recipe.rollOutputs(fortune);
-        Location dropAt = location().add(0.5, 0.25, 0.5);
+        Location dropAt = centered(0.25);
         ItemStack cutParticleItem = this.stored.clone();
         this.stored = ItemStack.empty();
         this.itemCarved = false;
@@ -131,6 +105,8 @@ public final class CuttingBoardController extends BlockEntityController {
         if (player.getGameMode() != GameMode.CREATIVE) {
             player.damageItemStack(EquipmentSlot.HAND, 1);
         }
+        ict.minesunshineone.farmersdelight.progress.FarmProgress.Counter.CUTS.increment(player);
+        ict.minesunshineone.farmersdelight.progress.FarmProgress.award(player, "use_cutting_board");
         player.swingMainHand();
         changed();
         render();
@@ -165,9 +141,7 @@ public final class CuttingBoardController extends BlockEntityController {
     }
 
     private void changed() {
-        if (this.blockEntity.world != null) {
-            this.blockEntity.world.blockEntityChanged(this.blockEntity.pos);
-        }
+        markBlockEntityChanged();
     }
 
     @Override public boolean hasElement() { return true; }
@@ -194,8 +168,8 @@ public final class CuttingBoardController extends BlockEntityController {
         ItemStack drop = this.stored;
         this.stored = ItemStack.empty();
         this.itemCarved = false;
-        if (this.blockEntity.world != null && !drop.isEmpty() && GameRuleCompat.blockDrops(world())) {
-            world().dropItem(location().add(0.5, 0.25, 0.5), drop);
+        if (!drop.isEmpty()) {
+            dropItemsIfAllowed(List.of(drop), 0.25);
         }
     }
 

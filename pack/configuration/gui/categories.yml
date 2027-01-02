@@ -32,6 +32,7 @@ categories:
       - kaleidoscope_farmersdelight:stove
       - kaleidoscope_farmersdelight:skillet
       - kaleidoscope_farmersdelight:cutting_board
+      - kaleidoscope_farmersdelight:tray
   kaleidoscope_farmersdelight:knives:
     hidden: true
     name: '<!i><white><lang:category.kaleidoscope_farmersdelight.knives>'
@@ -39,6 +40,7 @@ categories:
     list:
       - kaleidoscope_farmersdelight:flint_knife
       - kaleidoscope_farmersdelight:iron_knife
+      - kaleidoscope_farmersdelight:copper_knife
       - kaleidoscope_farmersdelight:golden_knife
       - kaleidoscope_farmersdelight:diamond_knife
       - kaleidoscope_farmersdelight:netherite_knife
@@ -49,7 +51,10 @@ categories:
     list:
       - kaleidoscope_farmersdelight:wooden_basket
       - kaleidoscope_farmersdelight:bamboo_basket
+      - kaleidoscope_farmersdelight:jug
+      - kaleidoscope_farmersdelight:glass_jug
       - kaleidoscope_farmersdelight:oak_cabinet
+      - kaleidoscope_farmersdelight:pale_oak_cabinet
       - kaleidoscope_farmersdelight:spruce_cabinet
       - kaleidoscope_farmersdelight:birch_cabinet
       - kaleidoscope_farmersdelight:jungle_cabinet
@@ -112,6 +117,16 @@ categories:
       - kaleidoscope_farmersdelight:cabbage_crate
       - kaleidoscope_farmersdelight:tomato_crate
       - kaleidoscope_farmersdelight:onion_crate
+      - kaleidoscope_farmersdelight:apple_crate
+      - kaleidoscope_farmersdelight:golden_apple_crate
+      - kaleidoscope_farmersdelight:golden_carrot_crate
+      - kaleidoscope_farmersdelight:chorus_fruit_crate
+      - kaleidoscope_farmersdelight:brown_mushroom_crate
+      - kaleidoscope_farmersdelight:red_mushroom_crate
+      - kaleidoscope_farmersdelight:cocoa_beans_bag
+      - kaleidoscope_farmersdelight:glow_berries_bag
+      - kaleidoscope_farmersdelight:sweet_berries_bag
+      - kaleidoscope_farmersdelight:egg_carton
       - kaleidoscope_farmersdelight:rice_bale
       - kaleidoscope_farmersdelight:rice_bag
       - kaleidoscope_farmersdelight:straw_bale
@@ -134,6 +149,8 @@ categories:
     list:
       - kaleidoscope_farmersdelight:bacon
       - kaleidoscope_farmersdelight:cooked_bacon
+      - kaleidoscope_farmersdelight:meat_skewer
+      - kaleidoscope_farmersdelight:cooked_meat_skewer
       - kaleidoscope_farmersdelight:minced_beef
       - kaleidoscope_farmersdelight:beef_patty
       - kaleidoscope_farmersdelight:chicken_cuts
@@ -152,6 +169,8 @@ categories:
     icon: kaleidoscope_farmersdelight:hamburger
     list:
       - kaleidoscope_farmersdelight:hamburger
+      - kaleidoscope_farmersdelight:vegetable_skewer
+      - kaleidoscope_farmersdelight:cooked_vegetable_skewer
       - kaleidoscope_farmersdelight:egg_sandwich
       - kaleidoscope_farmersdelight:chicken_sandwich
       - kaleidoscope_farmersdelight:bacon_sandwich
